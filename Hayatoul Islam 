@@ -1,5 +1,5 @@
-name: pubspec.yaml
-description: Hayatoul Islam - Rappels, Qibla et Cours
+name:  hayatoul_islam
+description: Hayatoul islam - Rappels, Qibla et Cours
 version: 1.0.0+1
 environment:
   sdk: '>=3.0.0 <4.0.0'
