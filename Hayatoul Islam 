@@ -1,4 +1,4 @@
-pubspec.yamlname: hayatoul_islam
+name: hayatoul_islam
 description: Hayatoul Islam - Rappels, Qibla et Cours
 version: 1.0.0+1
 environment:
