@@ -7,9 +7,12 @@ workflows:
       xcode: latest
       cocoapods: default
     scripts:
+            - name: Recreate Android folder
+        script: |
+          flutter create . --platforms=android
       - name: Get Flutter packages
         script: |
-          flutter packages pub get
+          flutter pub get
       - name: Build APK
         script: |
           flutter build apk --release
