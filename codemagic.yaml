@@ -15,9 +15,11 @@ workflows:
           p = pathlib.Path('android/app/build.gradle.kts')
           t = p.read_text()
           t = t.replace('compileSdk = 35', 'compileSdk = 36')
+          t = t.replace('compileSdk = flutter.compileSdkVersion', 'compileSdk = 36')
           t = t.replace('targetSdk = 35', 'targetSdk = 36')
+          t = t.replace('targetSdk = flutter.targetSdkVersion', 'targetSdk = 36')
           p.write_text(t)
-          print('fixed')
+          print('fixed ok')
           PY
       - name: Get Flutter packages
         script: |
