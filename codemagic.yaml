@@ -8,6 +8,9 @@ workflows:
       - name: Recreate Android folder
         script: |
           flutter create . --platforms=android
+      - name: Fix Android SDK to 36
+        script: |
+          python3 -c "import pathlib; p = pathlib.Path('android/app/build.gradle.kts'); t = p.read_text(); t = t.replace('compileSdk = 35', 'compileSdk = 36').replace('targetSdk = 35', 'targetSdk = 36').replace('compileSdkVersion 35', 'compileSdkVersion 36').replace('targetSdkVersion 35', 'targetSdkVersion 36'); p.write_text(t); print(p.read_text())"
       - name: Get Flutter packages
         script: |
           flutter pub get
