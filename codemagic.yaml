@@ -12,7 +12,16 @@ workflows:
           flutter create --platforms=android .
       - name: Fix Android SDK to 36
         script: |
-          sed -i '' '/kotlin.android/s/version "[^"]*"/version "2.1.0"/' android/settings.gradle.kts
+          cat > android/settings.gradle.kts << 'EOF'
+          plugins {
+          id("dev.flutter.flutter-plugin-loader") version "1.0.0"
+          id("com.android.application") version "8.7.3" apply false
+          id("org.jetbrains.kotlin.android") version "2.1.0" apply false
+          }
+          include(":app")
+          EOF
+          echo "kotlin.version=2.1.0" >> android/gradle.properties
+          echo "android.useAndroidX=true" >> android/gradle.properties
           sed -i '' 's/compileSdk = [0-9]*/compileSdk = 36/' android/app/build.gradle.kts
           grep -q "isCoreLibraryDesugaringEnabled" android/app/build.gradle.kts || sed -i '' 's/compileOptions {/compileOptions {\n        isCoreLibraryDesugaringEnabled = true/' android/app/build.gradle.kts
           grep -q "desugar_jdk_libs" android/app/build.gradle.kts || sed -i '' 's/dependencies {/dependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")/' android/app/build.gradle.kts
