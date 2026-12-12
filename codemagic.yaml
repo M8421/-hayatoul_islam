@@ -1,43 +1,21 @@
 workflows:
   android-workflow:
     name: Android Workflow
-    max_build_duration: 120
+    max_build_duration: 60
+    instance_type: mac_mini_m1
     environment:
+      java: 17
       flutter: stable
     scripts:
       - name: Recreate Android folder
         script: |
-          flutter create . --platforms=android
-              - name: Fix Android SDK to 36
-      script: |
-        python3 << 'PY'
-        import pathlib, re
-
-        # 1. Fix settings.gradle.kts -> Kotlin 2.1.0
-        p = pathlib.Path("android/settings.gradle.kts")
-        t = p.read_text()
-        t = re.sub(r'id\("org.jetbrains.kotlin.android"\) version "[^"]+"', 'id("org.jetbrains.kotlin.android") version "2.1.0"', t)
-        t = re.sub(r'kotlin\s*=\s*"[^"]+"', 'kotlin = "2.1.0"', t)
-        p.write_text(t)
-
-        # 2. Fix app/build.gradle.kts
-        p = pathlib.Path("android/app/build.gradle.kts")
-        t = p.read_text()
-        # compileSdk 36
-        t = re.sub(r'compileSdk\s*=\s*\d+', 'compileSdk = 36', t)
-        t = re.sub(r'compileSdkVersion\s*=\s*\d+', 'compileSdkVersion = 36', t)
-        # desugaring ON
-        if "isCoreLibraryDesugaringEnabled" not in t:
-            t = t.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true")
-        # ajouter la librairie desugar si absente
-        if "desugar_jdk_libs" not in t:
-            if "dependencies {" in t:
-                t = t.replace("dependencies {", "dependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.5\")", 1)
-            else:
-                t += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")\n}\n'
-        p.write_text(t)
-        print("fixed ok")
-        PY
+          flutter create --platforms=android .
+      - name: Fix Android SDK to 36
+        script: |
+          sed -i '' 's/version "[0-9.]*"/version "2.1.0"/' android/settings.gradle.kts
+          sed -i '' 's/compileSdk = [0-9]*/compileSdk = 36/' android/app/build.gradle.kts
+          grep -q "isCoreLibraryDesugaringEnabled" android/app/build.gradle.kts || sed -i '' 's/compileOptions {/compileOptions {\n        isCoreLibraryDesugaringEnabled = true/' android/app/build.gradle.kts
+          grep -q "desugar_jdk_libs" android/app/build.gradle.kts || sed -i '' 's/dependencies {/dependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")/' android/app/build.gradle.kts
       - name: Get Flutter packages
         script: |
           flutter pub get
