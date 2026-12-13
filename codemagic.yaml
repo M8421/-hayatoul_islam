@@ -39,15 +39,19 @@ workflows:
           echo "android.useAndroidX=true" >> android/gradle.properties
           sed -i '' 's/compileSdk = .*/compileSdk = 36/' android/app/build.gradle.kts
                     python3 << 'PY'
-          import pathlib
+          import pathlib, re
           p = pathlib.Path("android/app/build.gradle.kts")
           t = p.read_text()
-          # On supprime le desugaring, c'est lui qui bloque depuis 3 jours
-          t = t.replace("        isCoreLibraryDesugaringEnabled = true\n", "")
-          t = t.replace("    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.5\")\n", "")
-          t = t.replace("isCoreLibraryDesugaringEnabled = true", "isCoreLibraryDesugaringEnabled = false")
+          # On remet le desugaring à true, car flutter_local_notifications en a besoin
+          t = t.replace("isCoreLibraryDesugaringEnabled = false", "isCoreLibraryDesugaringEnabled = true")
+          if "isCoreLibraryDesugaringEnabled" not in t:
+              t = t.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true")
+          # On ajoute la librairie qui manquait
+          if "desugar_jdk_libs" not in t:
+              t = re.sub(r"dependencies\s*\{", "dependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.5\")", t, count=1)
           p.write_text(t)
-          print("desugar removed ok")
+          print("desugar enabled ok")
+          print(t)
           PY
           echo "fixed ok"
           grep "compileSdk = 36" android/app/build.gradle.kts
