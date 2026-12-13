@@ -42,12 +42,12 @@ workflows:
           import pathlib
           p = pathlib.Path("android/app/build.gradle.kts")
           t = p.read_text()
-          if "isCoreLibraryDesugaringEnabled" not in t:
-              t = t.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true")
-          if "desugar_jdk_libs" not in t:
-              t = t.replace("dependencies {", "dependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.5\")", 1)
+          # On supprime le desugaring, c'est lui qui bloque depuis 3 jours
+          t = t.replace("        isCoreLibraryDesugaringEnabled = true\n", "")
+          t = t.replace("    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.5\")\n", "")
+          t = t.replace("isCoreLibraryDesugaringEnabled = true", "isCoreLibraryDesugaringEnabled = false")
           p.write_text(t)
-          print("desugar fixed ok")
+          print("desugar removed ok")
           PY
           echo "fixed ok"
           grep "compileSdk = 36" android/app/build.gradle.kts
