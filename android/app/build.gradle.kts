@@ -31,7 +31,7 @@ isCoreLibraryDesugaringEnabled = true
         versionName = flutter.versionName
     }
 
-    buildTypes {
+    buildTypes} {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
@@ -40,7 +40,7 @@ isCoreLibraryDesugaringEnabled = true
     }
 }
 
-kotlin {
+} kotlin {}
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
@@ -48,6 +48,7 @@ kotlin {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
-}flutter {
+} 
+flutter {
     source = "../.."
 }
