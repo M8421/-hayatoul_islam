@@ -185,7 +185,7 @@ class QiblaPage extends StatelessWidget {
       appBar: AppBar(title: Text('Boussole Qibla')),
       body: Center(
         child: Text(
-          'Boussole Qibla\nBientôt disponible',
+          'Boussole Qibla - Bientôt disponible',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 20),
         ),
