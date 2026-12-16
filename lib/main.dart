@@ -48,15 +48,50 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildHadiths() {
     return ListView.builder(
+      padding: const EdgeInsets.all(12),
       itemCount: hadiths.length,
       itemBuilder: (context, i) {
         final h = hadiths[i];
         return Card(
-          margin: const EdgeInsets.all(8),
-          child: ListTile(
-            title: Text(h.titre, style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text('${h.texte}\n\nSource: ${h.source}'),
-            isThreeLine: true,
+          margin: const EdgeInsets.only(bottom: 12),
+          elevation: 2,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Titre
+                Text(
+                  h.titre,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    color: Colors.green,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                // Texte du hadith - plus de chevauchement
+                Text(
+                  h.texte,
+                  style: const TextStyle(fontSize: 15, height: 1.5),
+                ),
+                const SizedBox(height: 12),
+                const Divider(),
+                const SizedBox(height: 6),
+                // Source
+                Text(
+                  'Source : ${h.source}',
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: Colors.grey[600],
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -67,7 +102,11 @@ class _HomePageState extends State<HomePage> {
     return const Center(
       child: Padding(
         padding: EdgeInsets.all(20),
-        child: Text('Cours à venir : Prière, Ablutions, Jeûne...', textAlign: TextAlign.center, style: TextStyle(fontSize: 18)),
+        child: Text(
+          'Cours à venir : Prière, Ablutions, Jeûne...',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 18),
+        ),
       ),
     );
   }
