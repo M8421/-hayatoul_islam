@@ -7,10 +7,10 @@ environment:
   sdk: ^3.5.0
 
 dependencies:
+flutter_qiblah: ^1.0.0
   flutter:
     sdk: flutter
   adhan: ^2.0.0
-  flutter_compass: ^0.7.0
   flutter_local_notifications: ^17.0.0
   audioplayers: ^6.0.0
   shared_preferences: ^2.2.0
