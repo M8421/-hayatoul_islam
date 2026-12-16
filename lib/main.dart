@@ -181,28 +181,18 @@ class QiblaPage extends StatelessWidget {
   const QiblaPage({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: const Text('Boussole Qibla'), backgroundColor: Colors.green, foregroundColor: Colors.white),
-      body: Center(child: StreamBuilder<CompassEvent>(stream: FlutterCompass.events, builder: (context, snapshot) {
-        if (snapshot.hasError) return const Text('Capteur non disponible');
-        if (snapshot.connectionState == ConnectionState.waiting) return const CircularProgressIndicator();
-        double? direction = snapshot.data!.heading;
-        if (direction == null) return const Text('En attente du capteur...');
-        double qiblaAngle = 68; // Ayorou
-        double rotation = (qiblaAngle - direction) * (math.pi / 180);
-        return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const Text('Tourne ton téléphone', style: TextStyle(fontSize: 20)),
-          const SizedBox(height: 20),
-          Transform.rotate(angle: rotation, child: const Icon(Icons.navigation, size: 200, color: Colors.green)),
-          const SizedBox(height: 20),
-          const Text('Flèche verte = Direction Qibla', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-          Text('Nord : ${direction.toStringAsFixed(0)}° - Qibla : 68°', style: const TextStyle(fontSize: 16)),
-          const SizedBox(height: 10),
-          const Text('Hors-ligne, sans internet', style: TextStyle(color: Colors.grey)),
-        ]);
-      })));
+    return Scaffold(
+      appBar: AppBar(title: Text('Boussole Qibla')),
+      body: Center(
+        child: Text(
+          'Boussole Qibla\nBientôt disponible',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 20),
+        ),
+      ),
+    );
   }
 }
-
 // MOIS SACRES
 class MoisSacresPage extends StatelessWidget {
   const MoisSacresPage({super.key});
