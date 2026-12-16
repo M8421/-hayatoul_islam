@@ -4,6 +4,15 @@ version: 1.0.0+1
 environment:
   sdk: '>=3.0.0 <4.0.0'
 dependencies:
+dependencies:
+  flutter:
+    sdk: flutter
+  adhan: ^2.0.0
+  flutter_compass: ^0.7.0
+  flutter_local_notifications: ^17.0.0
+  audioplayers: ^6.0.0
+  shared_preferences: ^2.2.0
+  share_plus: ^10.0.0
   flutter:
     sdk: flutter
   hijri: ^3.0.0
