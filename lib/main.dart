@@ -46,17 +46,42 @@ class MoisPage extends StatelessWidget { const MoisPage({super.key});
   }
 }
 
+// HADITHS - 35 ARBAOUNE NAWAWI
 class HadithsPage extends StatelessWidget { const HadithsPage({super.key});
   @override Widget build(BuildContext context) {
-    final h = [["Les actions ne valent que par les intentions", "Bukhari - Chaque acte depend de ton intention."], ["Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne", "Bukhari - Apprends et partage."], ["La proprete fait partie de la foi", "Muslim - Garde ton corps et tes habits propres."], ["Dieu est doux et aime la douceur", "Muslim - Parle doucement, sois gentil."], ["Celui qui jeune Ramadan avec foi verra ses peches pardonnes", "Bukhari - Ramadan est un cadeau."]];
-    return Scaffold(appBar: AppBar(title: const Text("Hadiths")), body: ListView.builder(itemCount: h.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(h[i][0], style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(h[i][1]), leading: const Icon(Icons.book, color: Color(0xFF0B6B3A)), onTap: () { showDialog(context: context, builder: (_) => AlertDialog(title: Text(h[i][0]), content: Text(h[i][1]), actions: [ TextButton(onPressed: ()=> Navigator.pop(context), child: const Text("Fermer")) ])); }))));
-  }
-}
-
+    final h = [
+      ["1 - Les intentions", "D'apres Omar ibn Al-Khattab (qu'Allah l'agree), le Prophete (SAW) a dit : Les actes ne valent que par les intentions.", "Bukhari / Muslim"],
+      ["2 - Jibril", "D'apres Omar ibn Al-Khattab (qu'Allah l'agree), nous etions assis chez le Prophete (SAW) quand Jibril est venu nous enseigner notre religion.", "Muslim"],
+      ["3 - Les 5 piliers", "D'apres Abdallah ibn Omar (qu'Allah les agree), le Prophete (SAW) a dit : L'Islam est bati sur cinq.", "Bukhari / Muslim"],
+      ["4 - La creation", "D'apres Abdallah ibn Mas'ud (qu'Allah l'agree), le Prophete (SAW) a dit : Chacun de vous est cree dans le ventre de sa mere.", "Bukhari / Muslim"],
+      ["5 - Rejet des innovations", "D'apres Aicha (qu'Allah l'agree), le Prophete (SAW) a dit : Quiconque introduit dans notre affaire ce qui n'en fait pas partie, cela est rejete.", "Bukhari / Muslim"],
+      ["6 - Halal et Haram", "D'apres An-Nu'man ibn Bachir (qu'Allah l'agree), le Prophete (SAW) a dit : Le Halal est clair et le Haram est clair.", "Bukhari / Muslim"],
+      ["7 - Le conseil", "D'apres Tamim Ad-Dari (qu'Allah l'agree), le Prophete (SAW) a dit : La religion c'est le conseil sincere.", "Muslim"],
+      ["8 - Le sang du musulman", "D'apres Abdallah ibn Mas'ud (qu'Allah l'agree), le Prophete (SAW) a dit : Le sang d'un musulman est sacre sauf dans trois cas.", "Bukhari / Muslim"],
+      ["9 - Ne te charge pas", "D'apres Abu Hurayra (qu'Allah l'agree), le Prophete (SAW) a dit : Ce que je vous ai interdit, eloignez-vous en. Ce que je vous ai ordonne, faites-en ce que vous pouvez.", "Bukhari / Muslim"],
+      ["10 - Le bon gagne-pain", "D'apres Abu Hurayra (qu'Allah l'agree), le Prophete (SAW) a dit : Allah est Bon et n'accepte que le bon.", "Muslim"],
+      ["11 - Eloigne-toi du doute", "D'apres Abu Muhammad Al-Hassan ibn Ali (qu'Allah les agree), le Prophete (SAW
+// COURS FIQH COMPLETS - COMME CONVENU
 class CoursPage extends StatelessWidget { const CoursPage({super.key});
   @override Widget build(BuildContext context) {
-    final cours = [["Les 5 Piliers", "1. Chahada - 2. Priere - 3. Zakat - 4. Jeune Ramadan - 5. Hajj."], ["Les Ablutions - Woudou", "1. Intention - 2. Laver les mains - 3. Bouche - 4. Nez - 5. Visage - 6. Bras - 7. Tete - 8. Oreilles - 9. Pieds."], ["Comment faire la Priere", "1. Takbir - 2. Fatiha - 3. Ruku - 4. Sujud - 5. Tachahoud - 6. Salam."], ["Les 99 Noms d'Allah", "Allah, Ar-Rahman, Ar-Rahim, Al-Malik, Al-Quddus..."], ["Histoire du Prophete", "Le Prophete Muhammad (SAW) est ne a La Mecque en 570."]];
-    return Scaffold(appBar: AppBar(title: const Text("Cours")), body: ListView.builder(itemCount: cours.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(cours[i][0], style: const TextStyle(fontWeight: FontWeight.bold)), trailing: const Icon(Icons.arrow_forward_ios, size: 16), leading: const Icon(Icons.school, color: Color(0xFF0B6B3A)), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => CoursDetail(titre: cours[i][0], texte: cours[i][1]))); }))));
+    final cours = [
+      ["Les 99 Noms d'Allah - Dossier Complet", "PAGE_NOMS"],
+      ["Fiqh - Tahara et Proprete", "Fiqh : La proprete, l'eau pure, les impuretes, comment se purifier."],
+      ["Fiqh - Woudou Ablutions", "Fiqh : Obligations, Sunnas, ce qui annule le Woudou, comment faire."],
+      ["Fiqh - Ghusl Grande Ablution", "Fiqh : Quand le Ghusl est obligatoire : Janaba, regles, accouchement. Comment faire."],
+      ["Fiqh - Tayammum", "Fiqh : Ablution seche quand il n'y a pas d'eau ou quand on est malade."],
+      ["Fiqh - La Priere", "Fiqh : Conditions, piliers, obligations, Sunnas, ce qui annule, priere du voyageur, priere en groupe."],
+      ["Fiqh - Le Jeune Ramadan", "Fiqh : Obligatoire, ce qui annule, exemptions, rattrapage, Kaffara."],
+      ["Fiqh - La Zakat", "Fiqh : 2,5%, Nisab, sur l'argent, l'or, le commerce, les recoltes. A qui donner."],
+      ["Fiqh - Le Hajj et la Omra", "Fiqh : Ihram, Tawaf, Sa'y, Arafat, Mina, sacrifice, conditions."],
+      ["Fiqh - Le Mariage", "Fiqh : Contrat, dot, temoins, droits du mari et de la femme."],
+      ["Fiqh - Le Divorce", "Fiqh : Types de divorce, delai d'attente Idda, reconciliation."],
+      ["Fiqh - L'Heritage", "Fiqh : Parts dans le Coran, Sourate An-Nisa, qui herite."],
+      ["Fiqh - Le Commerce Halal", "Fiqh : Vente interdite : interet Riba, tromperie, vente d'alcool, de porc."],
+      ["Fiqh - La Nourriture Halal", "Fiqh : Ce qui est Halal et Haram, la viande, le sacrifice."],
+      ["Histoire du Prophete", "Ne a La Mecque en 570, revelation a 40 ans, Hijra, mort en 632."],
+    ];
+    return Scaffold(appBar: AppBar(title: const Text("Cours - Fiqh Complet")), body: ListView.builder(itemCount: cours.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(cours[i][0], style: const TextStyle(fontWeight: FontWeight.bold)), trailing: const Icon(Icons.arrow_forward_ios, size: 16), leading: const Icon(Icons.school, color: Color(0xFF0B6B3A)), onTap: () { if(cours[i][1]=="PAGE_NOMS"){ Navigator.push(context, MaterialPageRoute(builder: (_) => const NomsAllahPage())); } else { Navigator.push(context, MaterialPageRoute(builder: (_) => CoursDetail(titre: cours[i][0], texte: cours[i][1]))); } }))));
   }
 }
 class CoursDetail extends StatelessWidget { final String titre; final String texte; const CoursDetail({super.key, required this.titre, required this.texte}); @override Widget build(BuildContext context) { return Scaffold(appBar: AppBar(title: Text(titre)), body: Padding(padding: const EdgeInsets.all(20), child: Text(texte, style: const TextStyle(fontSize: 18, height: 1.6)))); } }
