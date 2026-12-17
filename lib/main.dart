@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:adhan/adhan.dart';
 import 'dart:math' as math;
 import 'package:share_plus/share_plus.dart';
+import 'package:flutter_compass/flutter_compass.dart';
+import 'package:geolocator/geolocator.dart';
 import 'data/hadith_data.dart';
 
 void main() { runApp(const HayatoulIslamApp()); }
@@ -27,9 +29,8 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _index = 0;
-  // Config Azan personnelle - par défaut tout ON
   Map<String, bool> azanOn = {'Fajr': true, 'Dhuhr': true, 'Asr': true, 'Maghrib': true, 'Isha': true};
-  int minutesAvantHadith = 15; // Hadith 15 min avant chaque prière
+  int minutesAvantHadith = 15;
   String choixAzan = 'Azan de la Mecque';
 
   @override
@@ -55,7 +56,6 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // --- DOSSIERS HADITHS - PLUS DE CHEVAUCHEMENT ---
   Widget _buildDossiers() {
     final Map<String, List<Hadith>> dossiers = {};
     for (var h in hadiths) { dossiers.putIfAbsent(h.categorie, () => []).add(h); }
@@ -80,7 +80,6 @@ class _HomePageState extends State<HomePage> {
     ]);
   }
 
-  // --- COURS - NOMS PUDIQUES ---
   Widget _buildCours() {
     final cours = [
       {'t': 'La Prière', 'd': 'Comment prier correctement, étape par étape'},
@@ -106,9 +105,8 @@ class _HomePageState extends State<HomePage> {
     ]);
   }
 
-  // --- PRIERES + AZAN PERSO + HADITH AVANT PRIERE + BOUSSOLE ---
   Widget _buildPrieres() {
-    final coords = Coordinates(14.73, 0.91); // Ayorou
+    final coords = Coordinates(14.73, 0.91);
     final params = CalculationMethod.muslim_world_league.getParameters();
     params.madhab = Madhab.shafi;
     final times = PrayerTimes(coords, DateComponents.from(DateTime.now()), params);
@@ -120,10 +118,8 @@ class _HomePageState extends State<HomePage> {
       {'nom': 'Maghrib', 'heure': fmt(times.maghrib)},
       {'nom': 'Isha', 'heure': fmt(times.isha)},
     ];
-    // Hadith du jour pour la notification : on tourne sur 35
-    int jour = DateTime.now().weekday; // 1-7
-    Hadith hadithDuJour = hadiths[(jour - 1) * 5]; // 1er hadith du jour
-
+    int jour = DateTime.now().weekday;
+    Hadith hadithDuJour = hadiths[(jour - 1) * 5];
     return ListView(padding: const EdgeInsets.all(16), children: [
       const Text('Heures de Prières - Ayorou', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
       const Text('Calcul hors-ligne, sans internet', style: TextStyle(color: Colors.grey)),
@@ -148,13 +144,11 @@ class _HomePageState extends State<HomePage> {
     ]);
   }
 
-  // --- CHAT INTERNATIONAL - ANONYME, SANS CONTACT ---
   Widget _buildChat() {
     return const ChatPage();
   }
 }
 
-// PAGE DOSSIER
 class DossierPage extends StatelessWidget {
   final String titre; final List<Hadith> liste;
   const DossierPage({super.key, required this.titre, required this.liste});
@@ -175,24 +169,89 @@ class DossierPage extends StatelessWidget {
   }
 }
 
-// BOUSSOLE QIBLA - FLECHE VERTE
-class QiblaPage extends StatelessWidget {
+// BOUSSOLE QIBLA - VRAIE BOUSSOLE
+class QiblaPage extends StatefulWidget {
   const QiblaPage({super.key});
+  @override
+  State<QiblaPage> createState() => _QiblaPageState();
+}
+
+class _QiblaPageState extends State<QiblaPage> {
+  double _qiblaBearing = 0;
+  @override
+  void initState() {
+    super.initState();
+    _getQibla();
+  }
+
+  Future<void> _getQibla() async {
+    double lat = 13.5126;
+    double lng = 2.1125;
+    try {
+      bool service = await Geolocator.isLocationServiceEnabled();
+      if (service) {
+        LocationPermission perm = await Geolocator.checkPermission();
+        if (perm == LocationPermission.denied) {
+          perm = await Geolocator.requestPermission();
+        }
+        if (perm != LocationPermission.denied && perm != LocationPermission.deniedForever) {
+          Position pos = await Geolocator.getCurrentPosition();
+          lat = pos.latitude;
+          lng = pos.longitude;
+        }
+      }
+    } catch (_) {}
+    double kaabaLat = 21.422487 * math.pi / 180;
+    double kaabaLng = 39.826206 * math.pi / 180;
+    double userLat = lat * math.pi / 180;
+    double userLng = lng * math.pi / 180;
+    double dLng = kaabaLng - userLng;
+    double y = math.sin(dLng);
+    double x = math.cos(userLat) * math.tan(kaabaLat) - math.sin(userLat) * math.cos(dLng);
+    double bearing = math.atan2(y, x) * 180 / math.pi;
+    setState(() {
+      _qiblaBearing = (bearing + 360) % 360;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Boussole Qibla')),
+      appBar: AppBar(title: const Text('Boussole Qibla'), backgroundColor: const Color(0xFF1B5E20), foregroundColor: Colors.white),
       body: Center(
-        child: Text(
-          'Boussole Qibla - Bientôt disponible',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('Direction Qibla : ${_qiblaBearing.toStringAsFixed(0)}°',
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 20),
+            StreamBuilder<CompassEvent>(
+              stream: FlutterCompass.events,
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) {
+                  return const CircularProgressIndicator();
+                }
+                double heading = snapshot.data!.heading ?? 0;
+                double angle = (_qiblaBearing - heading) * math.pi / 180;
+                return Transform.rotate(
+                  angle: angle,
+                  child: const Icon(Icons.navigation, size: 180, color: Colors.green),
+                );
+              },
+            ),
+            const SizedBox(height: 20),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: Text('Tournez le téléphone jusqu’à ce que la flèche soit en haut',
+                  textAlign: TextAlign.center),
+            ),
+          ],
         ),
       ),
     );
   }
 }
-// MOIS SACRES
+
 class MoisSacresPage extends StatelessWidget {
   const MoisSacresPage({super.key});
   @override
@@ -208,7 +267,6 @@ class MoisSacresPage extends StatelessWidget {
   }
 }
 
-// CHAT ANONYME
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key});
   @override
