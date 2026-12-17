@@ -126,21 +126,54 @@ class PrierePageState extends State<PrierePage> {
     ])));
   }
 }
-
-// CHAT AVEC REPONSE DIRECTE
+// CHAT DISCUSSION - SANS BOT
 class ChatPage extends StatefulWidget { const ChatPage({super.key}); @override State<ChatPage> createState() => ChatPageState(); }
 class ChatPageState extends State<ChatPage> {
   final TextEditingController ctrl = TextEditingController();
-  List<Map<String,String>> msgs = [ {"qui":"Bot", "texte":"Assalamou Aleykoum ! Pose ta question."} ];
+  final TextEditingController nomCtrl = TextEditingController(text: "Moi");
+  List<Map<String,String>> msgs = [ {"qui":"Admin", "texte":"Bienvenue dans la discussion Hayatoul Islam. Posez vos questions, repondez aux autres avec respect."} ];
   String? reponseA;
   void envoyer(){
     String q = ctrl.text; if(q.isEmpty) return;
     setState((){
-      msgs.add({"qui":"Toi", "texte": q, "rep": reponseA ?? ""});
-      if(q.toLowerCase().contains("priere")){ msgs.add({"qui":"Bot", "texte":"La priere est 5 fois par jour."}); }
-      else { msgs.add({"qui":"Bot", "texte":"Bonne question. Fais tes 5 prieres et sois bon avec tes parents."}); }
+      msgs.add({"qui": nomCtrl.text.isEmpty ? "Moi" : nomCtrl.text, "texte": q, "rep": reponseA ?? ""});
       reponseA = null; ctrl.clear();
     });
+  }
+  @override Widget build(BuildContext context) {
+    return Scaffold(appBar: AppBar(title: const Text("Discussion - Communaute")),
+      body: Column(children: [
+        Padding(padding: const EdgeInsets.all(8), child: TextField(controller: nomCtrl, decoration: const InputDecoration(labelText: "Ton prenom", border: OutlineInputBorder()))),
+        Expanded(child: ListView.builder(itemCount: msgs.length, itemBuilder: (c,i){
+          var m = msgs[i];
+          return Card(margin: const EdgeInsets.all(8), child: ListTile(
+            title: Text("${m["qui"]} : ${m["texte"]}"),
+            subtitle: (m["rep"] != null && m["rep"]!.isNotEmpty) ? Text("Reponse a : ${m["rep"]}", style: const TextStyle(color: Colors.teal, fontStyle: FontStyle.italic)) : null,
+            trailing: IconButton(icon: const Icon(Icons.reply, color: Color(0xFF0B6B3A)), onPressed: (){ setState((){ reponseA = "${m["qui"]} : ${m["texte"]}"; }); }),
+          ));
+        })),
+        if(reponseA != null) Container(color: Colors.teal.shade50, padding: const EdgeInsets.all(8), child: Row(children: [ Expanded(child: Text("Tu reponds a : $reponseA")), IconButton(icon: const Icon(Icons.close), onPressed: ()=> setState(()=> reponseA = null)) ])),
+        Padding(padding: const EdgeInsets.all(10), child: Row(children: [ Expanded(child: TextField(controller: ctrl, decoration: const InputDecoration(hintText: "Ecris ton message...", border: OutlineInputBorder()))), IconButton(icon: const Icon(Icons.send, color: Color(0xFF0B6B3A)), onPressed: envoyer) ])),
+      ]));
+  }
+}
+
+// BOUSSOLE QIBLA
+class QiblaPage extends StatelessWidget { const QiblaPage({super.key});
+  @override Widget build(BuildContext context) {
+    return Scaffold(appBar: AppBar(title: const Text("Boussole Qibla")),
+      body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        const Icon(Icons.explore, size: 150, color: Color(0xFF0B6B3A)),
+        const SizedBox(height: 16),
+        const Text("Qibla depuis Ayorou", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+        const Text("Direction : Nord-Est - Environ 78 degres", style: TextStyle(fontSize: 16)),
+        const SizedBox(height: 12),
+        const Text("Tourne ton telephone vers le Nord-Est\npour faire face a la Mecque.", textAlign: TextAlign.center),
+        const SizedBox(height: 20),
+        ElevatedButton(onPressed: (){}, child: const Text("Calibrer la boussole")),
+      ])),
+    );
+  }
   }
   @override Widget build(BuildContext context) {
     return Scaffold(appBar: AppBar(title: const Text("Chat Islamique")),
