@@ -55,6 +55,7 @@ class HomePage extends StatelessWidget { const HomePage({super.key});
         const SizedBox(height: 16),
         ElevatedButton.icon(onPressed: () async { await Share.share("Telecharge Hayatoul Islam - Coran, Hadiths, Cours, Prieres, Chat : https://hayatoul-islam.app"); }, icon: const Icon(Icons.share), label: const Text("Partager l'Appli APK"), style: ElevatedButton.styleFrom(backgroundColor: Colors.orange, foregroundColor: Colors.white, minimumSize: const Size(double.infinity, 50))),
         const SizedBox(height: 16),
+        Card(child: ListTile(leading: const Icon(Icons.explore, color: Color(0xFF0B6B3A)), title: const Text("Boussole Qibla"), subtitle: const Text("Direction de la Mecque depuis Ayorou"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const QiblaPage())); })),
         const Text("Calendrier Hijri - Mois Islamiques", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         Card(child: ListTile(leading: const Icon(Icons.calendar_month, color: Color(0xFF0B6B3A)), title: const Text("Voir les 12 Mois Hijri"), subtitle: const Text("Mouharram, Safar, Rabi... Ramadan"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const MoisPage())); })),
