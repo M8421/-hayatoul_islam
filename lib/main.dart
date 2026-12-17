@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:adhan/adhan.dart';
-import 'package:flutter_qiblah/flutter_qiblah.dart';
+import 'qibla_page.dart';
 import 'dart:math' as math;
 import 'package:share_plus/share_plus.dart';
 import 'data/hadith_data.dart';
