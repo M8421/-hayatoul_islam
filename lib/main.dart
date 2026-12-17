@@ -8,12 +8,7 @@ void main() { runApp(const MyApp()); }
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: "Hayatoul Islam",
-      theme: ThemeData(primaryColor: const Color(0xFF0B6B3A), scaffoldBackgroundColor: const Color(0xFFF7F3E8), useMaterial3: true, appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF0B6B3A), foregroundColor: Colors.white)),
-      home: const MainScreen(),
-    );
+    return MaterialApp(debugShowCheckedModeBanner: false, title: "Hayatoul Islam", theme: ThemeData(primaryColor: const Color(0xFF0B6B3A), scaffoldBackgroundColor: const Color(0xFFF7F3E8), useMaterial3: true, appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF0B6B3A), foregroundColor: Colors.white)), home: const MainScreen());
   }
 }
 
@@ -22,47 +17,25 @@ class MainScreenState extends State<MainScreen> {
   int index = 0;
   final List<Widget> pages = const [ HomePage(), HadithsPage(), CoursPage(), QuranPage(), PrierePage(), ChatPage() ];
   @override Widget build(BuildContext context) {
-    return Scaffold(
-      body: pages[index],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: index, type: BottomNavigationBarType.fixed, selectedItemColor: const Color(0xFF0B6B3A), unselectedItemColor: Colors.grey,
-        onTap: (i) { setState(() { index = i; }); },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Accueil"),
-          BottomNavigationBarItem(icon: Icon(Icons.book), label: "Hadiths"),
-          BottomNavigationBarItem(icon: Icon(Icons.school), label: "Cours"),
-          BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: "Coran"),
-          BottomNavigationBarItem(icon: Icon(Icons.mosque), label: "Prieres"),
-          BottomNavigationBarItem(icon: Icon(Icons.chat), label: "Chat"),
-        ],
-      ),
-    );
+    return Scaffold(body: pages[index], bottomNavigationBar: BottomNavigationBar(currentIndex: index, type: BottomNavigationBarType.fixed, selectedItemColor: const Color(0xFF0B6B3A), unselectedItemColor: Colors.grey, onTap: (i) { setState(() { index = i; }); }, items: const [ BottomNavigationBarItem(icon: Icon(Icons.home), label: "Accueil"), BottomNavigationBarItem(icon: Icon(Icons.book), label: "Hadiths"), BottomNavigationBarItem(icon: Icon(Icons.school), label: "Cours"), BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: "Coran"), BottomNavigationBarItem(icon: Icon(Icons.mosque), label: "Prieres"), BottomNavigationBarItem(icon: Icon(Icons.chat), label: "Chat"), ]));
   }
 }
 
-// ACCUEIL + BOUTON PARTAGER APK
 class HomePage extends StatelessWidget { const HomePage({super.key});
   @override Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Hayatoul Islam"), centerTitle: true),
-      body: SingleChildScrollView(padding: const EdgeInsets.all(16), child: Column(children: [
-        Container(width: double.infinity, padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: const Color(0xFF0B6B3A), borderRadius: BorderRadius.circular(16)), child: const Column(children: [
-          Icon(Icons.mosque, size: 50, color: Colors.white), SizedBox(height: 8),
-          Text("Assalamou Aleykoum", style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
-          Text("Ayorou - Niger", style: TextStyle(color: Colors.white70)),
-          SizedBox(height: 8), Text("17 Decembre 2026 - 27 Joumada Al-Akhira 1447", style: TextStyle(color: Colors.white, fontSize: 13)),
-        ])),
-        const SizedBox(height: 16),
-        ElevatedButton.icon(onPressed: () async { await Share.share("Telecharge Hayatoul Islam - Coran, Hadiths, Cours, Prieres, Chat : https://hayatoul-islam.app"); }, icon: const Icon(Icons.share), label: const Text("Partager l'Appli APK"), style: ElevatedButton.styleFrom(backgroundColor: Colors.orange, foregroundColor: Colors.white, minimumSize: const Size(double.infinity, 50))),
-        const SizedBox(height: 16),
-        Card(child: ListTile(leading: const Icon(Icons.explore, color: Color(0xFF0B6B3A)), title: const Text("Boussole Qibla"), subtitle: const Text("Direction de la Mecque depuis Ayorou"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const QiblaPage())); })),
-        const Text("Calendrier Hijri - Mois Islamiques", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        Card(child: ListTile(leading: const Icon(Icons.calendar_month, color: Color(0xFF0B6B3A)), title: const Text("Voir les 12 Mois Hijri"), subtitle: const Text("Mouharram, Safar, Rabi... Ramadan"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const MoisPage())); })),
-        Card(child: ListTile(leading: const Icon(Icons.menu_book, color: Color(0xFF0B6B3A)), title: const Text("Lire le Coran en Arabe"), subtitle: const Text("114 Sourates completes"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranPage())); })),
-        Card(child: ListTile(leading: const Icon(Icons.volume_up, color: Color(0xFF0B6B3A)), title: const Text("Heures de Priere"), subtitle: const Text("Modifiables - Ayorou"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const PrierePage())); })),
-      ])),
-    );
+    return Scaffold(appBar: AppBar(title: const Text("Hayatoul Islam"), centerTitle: true), body: SingleChildScrollView(padding: const EdgeInsets.all(16), child: Column(children: [
+      Container(width: double.infinity, padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: const Color(0xFF0B6B3A), borderRadius: BorderRadius.circular(16)), child: const Column(children: [ Icon(Icons.mosque, size: 50, color: Colors.white), SizedBox(height: 8), Text("Assalamou Aleykoum", style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)), Text("Ayorou - Niger", style: TextStyle(color: Colors.white70)), SizedBox(height: 8), Text("17 Decembre 2026 - 27 Joumada Al-Akhira 1447", style: TextStyle(color: Colors.white, fontSize: 13)), ])),
+      const SizedBox(height: 16),
+      ElevatedButton.icon(onPressed: () async { await Share.share("Telecharge Hayatoul Islam - Coran, Hadiths, Cours, Prieres, Chat : https://hayatoul-islam.app"); }, icon: const Icon(Icons.share), label: const Text("Partager l'Appli APK"), style: ElevatedButton.styleFrom(backgroundColor: Colors.orange, foregroundColor: Colors.white, minimumSize: const Size(double.infinity, 50))),
+      const SizedBox(height: 16),
+      Card(child: ListTile(leading: const Icon(Icons.explore, color: Color(0xFF0B6B3A)), title: const Text("Boussole Qibla"), subtitle: const Text("Direction de la Mecque depuis Ayorou"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const QiblaPage())); })),
+      const SizedBox(height: 16),
+      const Text("Calendrier Hijri - Mois Islamiques", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 8),
+      Card(child: ListTile(leading: const Icon(Icons.calendar_month, color: Color(0xFF0B6B3A)), title: const Text("Voir les 12 Mois Hijri"), subtitle: const Text("Mouharram, Safar, Rabi... Ramadan"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const MoisPage())); })),
+      Card(child: ListTile(leading: const Icon(Icons.menu_book, color: Color(0xFF0B6B3A)), title: const Text("Lire le Coran en Arabe"), subtitle: const Text("114 Sourates completes"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranPage())); })),
+      Card(child: ListTile(leading: const Icon(Icons.volume_up, color: Color(0xFF0B6B3A)), title: const Text("Heures de Priere"), subtitle: const Text("Modifiables - Ayorou"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const PrierePage())); })),
+    ])));
   }
 }
 
@@ -75,26 +48,14 @@ class MoisPage extends StatelessWidget { const MoisPage({super.key});
 
 class HadithsPage extends StatelessWidget { const HadithsPage({super.key});
   @override Widget build(BuildContext context) {
-    final h = [
-      ["Les actions ne valent que par les intentions", "Bukhari - Chaque acte depend de ton intention."],
-      ["Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne", "Bukhari - Apprends et partage."],
-      ["La proprete fait partie de la foi", "Muslim - Garde ton corps et tes habits propres."],
-      ["Dieu est doux et aime la douceur", "Muslim - Parle doucement, sois gentil."],
-      ["Celui qui jeune Ramadan avec foi verra ses peches pardonnes", "Bukhari - Ramadan est un cadeau."],
-    ];
+    final h = [["Les actions ne valent que par les intentions", "Bukhari - Chaque acte depend de ton intention."], ["Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne", "Bukhari - Apprends et partage."], ["La proprete fait partie de la foi", "Muslim - Garde ton corps et tes habits propres."], ["Dieu est doux et aime la douceur", "Muslim - Parle doucement, sois gentil."], ["Celui qui jeune Ramadan avec foi verra ses peches pardonnes", "Bukhari - Ramadan est un cadeau."]];
     return Scaffold(appBar: AppBar(title: const Text("Hadiths")), body: ListView.builder(itemCount: h.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(h[i][0], style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(h[i][1]), leading: const Icon(Icons.book, color: Color(0xFF0B6B3A)), onTap: () { showDialog(context: context, builder: (_) => AlertDialog(title: Text(h[i][0]), content: Text(h[i][1]), actions: [ TextButton(onPressed: ()=> Navigator.pop(context), child: const Text("Fermer")) ])); }))));
   }
 }
 
 class CoursPage extends StatelessWidget { const CoursPage({super.key});
   @override Widget build(BuildContext context) {
-    final cours = [
-      ["Les 5 Piliers", "1. Chahada - 2. Priere - 3. Zakat - 4. Jeune Ramadan - 5. Hajj. Ce sont les bases de l'Islam."],
-      ["Les Ablutions - Woudou", "1. Intention - 2. Laver les mains - 3. Bouche - 4. Nez - 5. Visage - 6. Bras - 7. Tete - 8. Oreilles - 9. Pieds."],
-      ["Comment faire la Priere", "1. Takbir - 2. Fatiha - 3. Ruku - 4. Sujud - 5. Tachahoud - 6. Salam. Prie 5 fois par jour."],
-      ["Les 99 Noms d'Allah", "Allah, Ar-Rahman, Ar-Rahim, Al-Malik, Al-Quddus... Apprends-les et invoque Allah avec."],
-      ["Histoire du Prophete", "Le Prophete Muhammad (SAW) est ne a La Mecque en 570. Il a recu la revelation a 40 ans."],
-    ];
+    final cours = [["Les 5 Piliers", "1. Chahada - 2. Priere - 3. Zakat - 4. Jeune Ramadan - 5. Hajj."], ["Les Ablutions - Woudou", "1. Intention - 2. Laver les mains - 3. Bouche - 4. Nez - 5. Visage - 6. Bras - 7. Tete - 8. Oreilles - 9. Pieds."], ["Comment faire la Priere", "1. Takbir - 2. Fatiha - 3. Ruku - 4. Sujud - 5. Tachahoud - 6. Salam."], ["Les 99 Noms d'Allah", "Allah, Ar-Rahman, Ar-Rahim, Al-Malik, Al-Quddus..."], ["Histoire du Prophete", "Le Prophete Muhammad (SAW) est ne a La Mecque en 570."]];
     return Scaffold(appBar: AppBar(title: const Text("Cours")), body: ListView.builder(itemCount: cours.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(cours[i][0], style: const TextStyle(fontWeight: FontWeight.bold)), trailing: const Icon(Icons.arrow_forward_ios, size: 16), leading: const Icon(Icons.school, color: Color(0xFF0B6B3A)), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => CoursDetail(titre: cours[i][0], texte: cours[i][1]))); }))));
   }
 }
@@ -127,18 +88,20 @@ class PrierePageState extends State<PrierePage> {
     ])));
   }
 }
-// CHAT DISCUSSION - SANS BOT
+
 class ChatPage extends StatefulWidget { const ChatPage({super.key}); @override State<ChatPage> createState() => ChatPageState(); }
 class ChatPageState extends State<ChatPage> {
   final TextEditingController ctrl = TextEditingController();
   final TextEditingController nomCtrl = TextEditingController(text: "Moi");
   List<Map<String,String>> msgs = [ {"qui":"Admin", "texte":"Bienvenue dans la discussion Hayatoul Islam. Posez vos questions, repondez aux autres avec respect."} ];
   String? reponseA;
-  void envoyer(){
-    String q = ctrl.text; if(q.isEmpty) return;
-    setState((){
+  void envoyer() {
+    String q = ctrl.text;
+    if (q.isEmpty) return;
+    setState(() {
       msgs.add({"qui": nomCtrl.text.isEmpty ? "Moi" : nomCtrl.text, "texte": q, "rep": reponseA ?? ""});
-      reponseA = null; ctrl.clear();
+      reponseA = null;
+      ctrl.clear();
     });
   }
   @override Widget build(BuildContext context) {
@@ -153,42 +116,14 @@ class ChatPageState extends State<ChatPage> {
             trailing: IconButton(icon: const Icon(Icons.reply, color: Color(0xFF0B6B3A)), onPressed: (){ setState((){ reponseA = "${m["qui"]} : ${m["texte"]}"; }); }),
           ));
         })),
-        if(reponseA != null) Container(color: Colors.teal.shade50, padding: const EdgeInsets.all(8), child: Row(children: [ Expanded(child: Text("Tu reponds a : $reponseA")), IconButton(icon: const Icon(Icons.close), onPressed: ()=> setState(()=> reponseA = null)) ])),
+        if (reponseA != null) Container(color: Colors.teal.shade50, padding: const EdgeInsets.all(8), child: Row(children: [ Expanded(child: Text("Tu reponds a : $reponseA")), IconButton(icon: const Icon(Icons.close), onPressed: ()=> setState(()=> reponseA = null)) ])),
         Padding(padding: const EdgeInsets.all(10), child: Row(children: [ Expanded(child: TextField(controller: ctrl, decoration: const InputDecoration(hintText: "Ecris ton message...", border: OutlineInputBorder()))), IconButton(icon: const Icon(Icons.send, color: Color(0xFF0B6B3A)), onPressed: envoyer) ])),
       ]));
   }
 }
 
-// BOUSSOLE QIBLA
 class QiblaPage extends StatelessWidget { const QiblaPage({super.key});
   @override Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: const Text("Boussole Qibla")),
-      body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        const Icon(Icons.explore, size: 150, color: Color(0xFF0B6B3A)),
-        const SizedBox(height: 16),
-        const Text("Qibla depuis Ayorou", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-        const Text("Direction : Nord-Est - Environ 78 degres", style: TextStyle(fontSize: 16)),
-        const SizedBox(height: 12),
-        const Text("Tourne ton telephone vers le Nord-Est\npour faire face a la Mecque.", textAlign: TextAlign.center),
-        const SizedBox(height: 20),
-        ElevatedButton(onPressed: (){}, child: const Text("Calibrer la boussole")),
-      ])),
-    );
-  }
-  }
-  @override Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: const Text("Chat Islamique")),
-      body: Column(children: [
-        Expanded(child: ListView.builder(itemCount: msgs.length, itemBuilder: (c,i){
-          var m = msgs[i];
-          return Card(margin: const EdgeInsets.all(8), child: ListTile(
-            title: Text("${m["qui"]} : ${m["texte"]}"),
-            subtitle: (m["rep"] != null && m["rep"]!.isNotEmpty) ? Text("Reponse a : ${m["rep"]}", style: const TextStyle(color: Colors.teal, fontStyle: FontStyle.italic)) : null,
-            trailing: IconButton(icon: const Icon(Icons.reply, color: Color(0xFF0B6B3A)), onPressed: (){ setState((){ reponseA = m["texte"]; }); }),
-          ));
-        })),
-        if(reponseA != null) Container(color: Colors.teal.shade50, padding: const EdgeInsets.all(8), child: Row(children: [ Expanded(child: Text("Tu reponds a : $reponseA")), IconButton(icon: const Icon(Icons.close), onPressed: ()=> setState(()=> reponseA = null)) ])),
-        Padding(padding: const EdgeInsets.all(10), child: Row(children: [ Expanded(child: TextField(controller: ctrl, decoration: const InputDecoration(hintText: "Ecris ta reponse...", border: OutlineInputBorder()))), IconButton(icon: const Icon(Icons.send, color: Color(0xFF0B6B3A)), onPressed: envoyer) ])),
-      ]));
+    return Scaffold(appBar: AppBar(title: const Text("Boussole Qibla")), body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [ const Icon(Icons.explore, size: 150, color: Color(0xFF0B6B3A)), const SizedBox(height: 16), const Text("Qibla depuis Ayorou", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)), const Text("Direction : Nord-Est - Environ 78 degres", style: TextStyle(fontSize: 16)), const SizedBox(height: 12), const Text("Tourne ton telephone vers le Nord-Est\npour faire face a la Mecque.", textAlign: TextAlign.center), const SizedBox(height: 20), ElevatedButton(onPressed: (){}, child: const Text("Calibrer la boussole")), ])));
   }
 }
