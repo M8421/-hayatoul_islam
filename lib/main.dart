@@ -1,13 +1,13 @@
 import "package:flutter/material.dart";
 import "package:audioplayers/audioplayers.dart";
 import "package:quran/quran.dart" as quran;
+import "package:share_plus/share_plus.dart";
 
 void main() { runApp(const MyApp()); }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-  @override
-  Widget build(BuildContext context) {
+  @override Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: "Hayatoul Islam",
@@ -40,7 +40,7 @@ class MainScreenState extends State<MainScreen> {
   }
 }
 
-// ACCUEIL
+// ACCUEIL + BOUTON PARTAGER APK
 class HomePage extends StatelessWidget { const HomePage({super.key});
   @override Widget build(BuildContext context) {
     return Scaffold(
@@ -50,57 +50,55 @@ class HomePage extends StatelessWidget { const HomePage({super.key});
           Icon(Icons.mosque, size: 50, color: Colors.white), SizedBox(height: 8),
           Text("Assalamou Aleykoum", style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
           Text("Ayorou - Niger", style: TextStyle(color: Colors.white70)),
-          SizedBox(height: 8), Text("17 Decembre 2026  -  27 Joumada Al-Akhira 1447", style: TextStyle(color: Colors.white, fontSize: 13)),
+          SizedBox(height: 8), Text("17 Decembre 2026 - 27 Joumada Al-Akhira 1447", style: TextStyle(color: Colors.white, fontSize: 13)),
         ])),
+        const SizedBox(height: 16),
+        ElevatedButton.icon(onPressed: () async { await Share.share("Telecharge Hayatoul Islam - Coran, Hadiths, Cours, Prieres, Chat : https://hayatoul-islam.app"); }, icon: const Icon(Icons.share), label: const Text("Partager l'Appli APK"), style: ElevatedButton.styleFrom(backgroundColor: Colors.orange, foregroundColor: Colors.white, minimumSize: const Size(double.infinity, 50))),
         const SizedBox(height: 16),
         const Text("Calendrier Hijri - Mois Islamiques", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         Card(child: ListTile(leading: const Icon(Icons.calendar_month, color: Color(0xFF0B6B3A)), title: const Text("Voir les 12 Mois Hijri"), subtitle: const Text("Mouharram, Safar, Rabi... Ramadan"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const MoisPage())); })),
-        Card(child: ListTile(leading: const Icon(Icons.menu_book, color: Color(0xFF0B6B3A)), title: const Text("Lire le Coran en Arabe"), subtitle: const Text("114 Sourates complètes"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranPage())); })),
-        Card(child: ListTile(leading: const Icon(Icons.volume_up, color: Color(0xFF0B6B3A)), title: const Text("Heures de Prière"), subtitle: const Text("Modifiables - Ayorou"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const PrierePage())); })),
+        Card(child: ListTile(leading: const Icon(Icons.menu_book, color: Color(0xFF0B6B3A)), title: const Text("Lire le Coran en Arabe"), subtitle: const Text("114 Sourates completes"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranPage())); })),
+        Card(child: ListTile(leading: const Icon(Icons.volume_up, color: Color(0xFF0B6B3A)), title: const Text("Heures de Priere"), subtitle: const Text("Modifiables - Ayorou"), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const PrierePage())); })),
       ])),
     );
   }
 }
 
-// MOIS HIJRI
 class MoisPage extends StatelessWidget { const MoisPage({super.key});
   @override Widget build(BuildContext context) {
-    final mois = ["1. Mouharram - Mois sacré", "2. Safar", "3. Rabi Al-Awwal - Naissance du Prophète", "4. Rabi Al-Thani", "5. Joumada Al-Oula", "6. Joumada Al-Akhira", "7. Rajab - Mois sacré", "8. Chabane", "9. Ramadan - Mois du Jeûne", "10. Chawwal - Fête Aid El-Fitr", "11. Dhoul Qida - Mois sacré", "12. Dhoul Hijja - Hajj - Aid El-Adha"];
+    final mois = ["1. Mouharram - Mois sacre", "2. Safar", "3. Rabi Al-Awwal - Naissance du Prophete", "4. Rabi Al-Thani", "5. Joumada Al-Oula", "6. Joumada Al-Akhira", "7. Rajab - Mois sacre", "8. Chabane", "9. Ramadan - Mois du Jeune", "10. Chawwal - Fete Aid El-Fitr", "11. Dhoul Qida - Mois sacre", "12. Dhoul Hijja - Hajj - Aid El-Adha"];
     return Scaffold(appBar: AppBar(title: const Text("Calendrier Hijri - 12 Mois")), body: ListView.builder(itemCount: mois.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(8), child: ListTile(title: Text(mois[i]), leading: CircleAvatar(backgroundColor: const Color(0xFF0B6B3A), child: Text("${i+1}", style: const TextStyle(color: Colors.white)))))));
   }
 }
 
-// HADITHS
 class HadithsPage extends StatelessWidget { const HadithsPage({super.key});
   @override Widget build(BuildContext context) {
     final h = [
-      ["Les actions ne valent que par les intentions", "Bukhari - Chaque acte dépend de ton intention."],
+      ["Les actions ne valent que par les intentions", "Bukhari - Chaque acte depend de ton intention."],
       ["Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne", "Bukhari - Apprends et partage."],
-      ["La propreté fait partie de la foi", "Muslim - Garde ton corps et tes habits propres."],
+      ["La proprete fait partie de la foi", "Muslim - Garde ton corps et tes habits propres."],
       ["Dieu est doux et aime la douceur", "Muslim - Parle doucement, sois gentil."],
-      ["Celui qui jeûne Ramadan avec foi verra ses péchés pardonnés", "Bukhari - Ramadan est un cadeau."],
+      ["Celui qui jeune Ramadan avec foi verra ses peches pardonnes", "Bukhari - Ramadan est un cadeau."],
     ];
     return Scaffold(appBar: AppBar(title: const Text("Hadiths")), body: ListView.builder(itemCount: h.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(h[i][0], style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(h[i][1]), leading: const Icon(Icons.book, color: Color(0xFF0B6B3A)), onTap: () { showDialog(context: context, builder: (_) => AlertDialog(title: Text(h[i][0]), content: Text(h[i][1]), actions: [ TextButton(onPressed: ()=> Navigator.pop(context), child: const Text("Fermer")) ])); }))));
   }
 }
 
-// COURS
 class CoursPage extends StatelessWidget { const CoursPage({super.key});
   @override Widget build(BuildContext context) {
     final cours = [
-      ["Les 5 Piliers", "1. Chahada - 2. Prière - 3. Zakat - 4. Jeûne Ramadan - 5. Hajj. Ce sont les bases de l'Islam."],
-      ["Les Ablutions - Woudou", "1. Intention - 2. Laver les mains - 3. Bouche - 4. Nez - 5. Visage - 6. Bras - 7. Tête - 8. Oreilles - 9. Pieds."],
-      ["Comment faire la Prière", "1. Takbir - 2. Fatiha - 3. Ruku - 4. Sujud - 5. Tachahoud - 6. Salam. Prie 5 fois par jour."],
+      ["Les 5 Piliers", "1. Chahada - 2. Priere - 3. Zakat - 4. Jeune Ramadan - 5. Hajj. Ce sont les bases de l'Islam."],
+      ["Les Ablutions - Woudou", "1. Intention - 2. Laver les mains - 3. Bouche - 4. Nez - 5. Visage - 6. Bras - 7. Tete - 8. Oreilles - 9. Pieds."],
+      ["Comment faire la Priere", "1. Takbir - 2. Fatiha - 3. Ruku - 4. Sujud - 5. Tachahoud - 6. Salam. Prie 5 fois par jour."],
       ["Les 99 Noms d'Allah", "Allah, Ar-Rahman, Ar-Rahim, Al-Malik, Al-Quddus... Apprends-les et invoque Allah avec."],
-      ["Histoire du Prophète", "Le Prophète Muhammad (SAW) est né à La Mecque en 570. Il a reçu la révélation à 40 ans."],
+      ["Histoire du Prophete", "Le Prophete Muhammad (SAW) est ne a La Mecque en 570. Il a recu la revelation a 40 ans."],
     ];
     return Scaffold(appBar: AppBar(title: const Text("Cours")), body: ListView.builder(itemCount: cours.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(cours[i][0], style: const TextStyle(fontWeight: FontWeight.bold)), trailing: const Icon(Icons.arrow_forward_ios, size: 16), leading: const Icon(Icons.school, color: Color(0xFF0B6B3A)), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => CoursDetail(titre: cours[i][0], texte: cours[i][1]))); }))));
   }
 }
 class CoursDetail extends StatelessWidget { final String titre; final String texte; const CoursDetail({super.key, required this.titre, required this.texte}); @override Widget build(BuildContext context) { return Scaffold(appBar: AppBar(title: Text(titre)), body: Padding(padding: const EdgeInsets.all(20), child: Text(texte, style: const TextStyle(fontSize: 18, height: 1.6)))); } }
 
-// CORAN
 class QuranPage extends StatelessWidget { const QuranPage({super.key});
   @override Widget build(BuildContext context) {
     return Scaffold(appBar: AppBar(title: const Text("Coran - Texte Arabe")), body: ListView.builder(itemCount: 114, itemBuilder: (context,i){ int n=i+1; return Card(margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), child: ListTile(leading: CircleAvatar(backgroundColor: const Color(0xFF0B6B3A), child: Text("$n", style: const TextStyle(color: Colors.white))), title: Text(quran.getSurahNameEnglish(n), style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text("Versets : ${quran.getVerseCount(n)}"), trailing: Text(quran.getSurahName(n), style: const TextStyle(fontSize: 22)), onTap: (){ Navigator.push(context, MaterialPageRoute(builder: (_) => SurahPage(num: n, name: quran.getSurahNameEnglish(n)))); })); }));
@@ -110,7 +108,6 @@ class SurahPage extends StatelessWidget { final int num; final String name; cons
   @override Widget build(BuildContext context) { int count=quran.getVerseCount(num); return Scaffold(appBar: AppBar(title: Text(name)), body: ListView.builder(padding: const EdgeInsets.all(16), itemCount: count, itemBuilder: (c,i){ int v=i+1; return Padding(padding: const EdgeInsets.only(bottom: 14), child: Text("${quran.getVerse(num, v)}  [$v]", textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 22, height: 1.8))); })); }
 }
 
-// PRIERES - MODIFIABLES + AZAN AUTO
 class PrierePage extends StatefulWidget { const PrierePage({super.key}); @override State<PrierePage> createState() => PrierePageState(); }
 class PrierePageState extends State<PrierePage> {
   String ville = "Ayorou";
@@ -130,11 +127,34 @@ class PrierePageState extends State<PrierePage> {
   }
 }
 
-// CHAT
+// CHAT AVEC REPONSE DIRECTE
 class ChatPage extends StatefulWidget { const ChatPage({super.key}); @override State<ChatPage> createState() => ChatPageState(); }
 class ChatPageState extends State<ChatPage> {
   final TextEditingController ctrl = TextEditingController();
-  List<String> msgs = ["Assalamou Aleykoum ! Pose ta question sur l'Islam."];
-  void envoyer(){ String q=ctrl.text; if(q.isEmpty) return; setState((){ msgs.add("Toi : $q"); if(q.toLowerCase().contains("priere")){ msgs.add("Bot : La prière est 5 fois par jour : Fajr, Dhuhr, Asr, Maghrib, Isha."); } else if(q.toLowerCase().contains("ramadan")){ msgs.add("Bot : Ramadan est le mois du jeûne, 9ème mois Hijri."); } else { msgs.add("Bot : Très bonne question. Apprends le Coran, fais tes 5 prières, et sois bon avec tes parents."); } ctrl.clear(); }); }
-  @override Widget build(BuildContext context) { return Scaffold(appBar: AppBar(title: const Text("Chat Islamique")), body: Column(children: [ Expanded(child: ListView.builder(itemCount: msgs.length, itemBuilder: (c,i)=> Padding(padding: const EdgeInsets.all(10), child: Text(msgs[i], style: const TextStyle(fontSize: 16))))), Padding(padding: const EdgeInsets.all(10), child: Row(children: [ Expanded(child: TextField(controller: ctrl, decoration: const InputDecoration(hintText: "Pose ta question...", border: OutlineInputBorder()))), IconButton(icon: const Icon(Icons.send, color: Color(0xFF0B6B3A)), onPressed: envoyer) ])) ])); }
+  List<Map<String,String>> msgs = [ {"qui":"Bot", "texte":"Assalamou Aleykoum ! Pose ta question."} ];
+  String? reponseA;
+  void envoyer(){
+    String q = ctrl.text; if(q.isEmpty) return;
+    setState((){
+      msgs.add({"qui":"Toi", "texte": q, "rep": reponseA ?? ""});
+      if(q.toLowerCase().contains("priere")){ msgs.add({"qui":"Bot", "texte":"La priere est 5 fois par jour."}); }
+      else { msgs.add({"qui":"Bot", "texte":"Bonne question. Fais tes 5 prieres et sois bon avec tes parents."}); }
+      reponseA = null; ctrl.clear();
+    });
+  }
+  @override Widget build(BuildContext context) {
+    return Scaffold(appBar: AppBar(title: const Text("Chat Islamique")),
+      body: Column(children: [
+        Expanded(child: ListView.builder(itemCount: msgs.length, itemBuilder: (c,i){
+          var m = msgs[i];
+          return Card(margin: const EdgeInsets.all(8), child: ListTile(
+            title: Text("${m["qui"]} : ${m["texte"]}"),
+            subtitle: (m["rep"] != null && m["rep"]!.isNotEmpty) ? Text("Reponse a : ${m["rep"]}", style: const TextStyle(color: Colors.teal, fontStyle: FontStyle.italic)) : null,
+            trailing: IconButton(icon: const Icon(Icons.reply, color: Color(0xFF0B6B3A)), onPressed: (){ setState((){ reponseA = m["texte"]; }); }),
+          ));
+        })),
+        if(reponseA != null) Container(color: Colors.teal.shade50, padding: const EdgeInsets.all(8), child: Row(children: [ Expanded(child: Text("Tu reponds a : $reponseA")), IconButton(icon: const Icon(Icons.close), onPressed: ()=> setState(()=> reponseA = null)) ])),
+        Padding(padding: const EdgeInsets.all(10), child: Row(children: [ Expanded(child: TextField(controller: ctrl, decoration: const InputDecoration(hintText: "Ecris ta reponse...", border: OutlineInputBorder()))), IconButton(icon: const Icon(Icons.send, color: Color(0xFF0B6B3A)), onPressed: envoyer) ])),
+      ]));
+  }
 }
