@@ -2,8 +2,17 @@ import "package:flutter/material.dart";
 import "package:audioplayers/audioplayers.dart";
 import "package:quran/quran.dart" as quran;
 import "package:share_plus/share_plus.dart";
+import "dart:math" as math;
+import "package:flutter_compass/flutter_compass.dart";
+import "package:firebase_core/firebase_core.dart";
+import "package:cloud_firestore/cloud_firestore.dart";
 
-void main() { runApp(const MyApp()); }
+// === 1. CHANGEMENT ICI : on démarre Firebase ===
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -24,6 +33,8 @@ class MainScreenState extends State<MainScreen> {
 class HomePage extends StatelessWidget { const HomePage({super.key});
   @override Widget build(BuildContext context) {
     return Scaffold(appBar: AppBar(title: const Text("Hayatoul Islam"), centerTitle: true), body: SingleChildScrollView(padding: const EdgeInsets.all(16), child: Column(children: [
+      ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset("assets/cover_niger.jpg", width: double.infinity, height: 200, fit: BoxFit.cover)),
+      const SizedBox(height: 16),
       Container(width: double.infinity, padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: const Color(0xFF0B6B3A), borderRadius: BorderRadius.circular(16)), child: const Column(children: [ Icon(Icons.mosque, size: 50, color: Colors.white), SizedBox(height: 8), Text("Assalamou Aleykoum", style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)), Text("Ayorou - Niger", style: TextStyle(color: Colors.white70)), SizedBox(height: 8), Text("17 Decembre 2026 - 27 Joumada Al-Akhira 1447", style: TextStyle(color: Colors.white, fontSize: 13)), ])),
       const SizedBox(height: 16),
       ElevatedButton.icon(onPressed: () async { await Share.share("Telecharge Hayatoul Islam - Coran, Hadiths, Cours, Prieres, Chat : https://hayatoul-islam.app"); }, icon: const Icon(Icons.share), label: const Text("Partager l'Appli APK"), style: ElevatedButton.styleFrom(backgroundColor: Colors.orange, foregroundColor: Colors.white, minimumSize: const Size(double.infinity, 50))),
@@ -45,7 +56,7 @@ class MoisPage extends StatelessWidget { const MoisPage({super.key});
     return Scaffold(appBar: AppBar(title: const Text("Calendrier Hijri - 12 Mois")), body: ListView.builder(itemCount: mois.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(8), child: ListTile(title: Text(mois[i]), leading: CircleAvatar(backgroundColor: const Color(0xFF0B6B3A), child: Text("${i+1}", style: const TextStyle(color: Colors.white)))))));
   }
 }
-// HADITHS - 35 ARBAOUNE NAWAWI
+
 class HadithsPage extends StatelessWidget { const HadithsPage({super.key});
   @override Widget build(BuildContext context) {
     final h = [
@@ -67,7 +78,7 @@ class HadithsPage extends StatelessWidget { const HadithsPage({super.key});
       ["16 - Ne te mets pas en colere", "D'apres Abu Hurayra, un homme a dit : Conseille-moi. Le Prophete (SAW) a dit : Ne te mets pas en colere.", "Bukhari"],
       ["17 - La bienfaisance", "D'apres Chaddad ibn Aws, le Prophete (SAW) a dit : Allah a prescrit la bienfaisance en toute chose.", "Muslim"],
       ["18 - Crains Allah", "D'apres Abu Dharr et Mu'adh ibn Jabal, le Prophete (SAW) a dit : Crains Allah ou que tu sois, fais suivre la mauvaise action par une bonne, et comporte-toi bien avec les gens.", "Tirmidhi"],
-            ["19 - Garde Allah", "D'apres Abdallah ibn Abbas, le Prophete (SAW) a dit : Garde Allah, Allah te gardera. Garde Allah, tu Le trouveras devant toi.", "Tirmidhi"],
+      ["19 - Garde Allah", "D'apres Abdallah ibn Abbas, le Prophete (SAW) a dit : Garde Allah, Allah te gardera. Garde Allah, tu Le trouveras devant toi.", "Tirmidhi"],
       ["20 - La pudeur", "D'apres Abu Mas'ud Uqba ibn Amr, le Prophete (SAW) a dit : Parmi les paroles de la premiere prophetie : Si tu n'as pas de pudeur, fais ce que tu veux.", "Bukhari"],
       ["21 - Dis : Je crois en Allah, puis reste droit", "D'apres Sufyan ibn Abdallah, j'ai dit : O Messager d'Allah, dis-moi une parole. Il a dit : Dis : Je crois en Allah, puis reste droit.", "Muslim"],
       ["22 - Le chemin du Paradis", "D'apres Jabir ibn Abdallah, un homme a dit : Si je fais les prieres obligatoires, je jeune Ramadan, et je rends Halal le Halal et Haram le Haram, j'entre au Paradis ? Il a dit : Oui.", "Muslim"],
@@ -141,59 +152,41 @@ class PrierePageState extends State<PrierePage> {
   }
 }
 
-class ChatPage extends StatefulWidget { const ChatPage({super.key}); @override State<ChatPage> createState() => ChatPageState(); }
-class ChatPageState extends State<ChatPage> {
-  final TextEditingController ctrl = TextEditingController();
-  final TextEditingController nomCtrl = TextEditingController(text: "Moi");
-  List<Map<String,String>> msgs = [ {"qui":"Admin", "texte":"Bienvenue dans la discussion Hayatoul Islam. Posez vos questions, repondez aux autres avec respect."} ];
-  String? reponseA;
-  void envoyer() {
-    String q = ctrl.text;
-    if (q.isEmpty) return;
-    setState(() {
-      msgs.add({"qui": nomCtrl.text.isEmpty ? "Moi" : nomCtrl.text, "texte": q, "rep": reponseA ?? ""});
-      reponseA = null;
-      ctrl.clear();
-    });
-  }
+// ===== 2. BOUSSOLE QUI TOURNE =====
+class QiblaPage extends StatelessWidget { const QiblaPage({super.key});
   @override Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: const Text("Discussion - Communaute")),
-      body: Column(children: [
-        Padding(padding: const EdgeInsets.all(8), child: TextField(controller: nomCtrl, decoration: const InputDecoration(labelText: "Ton prenom", border: OutlineInputBorder()))),
-        Expanded(child: ListView.builder(itemCount: msgs.length, itemBuilder: (c,i){
-          var m = msgs[i];
-          return Card(margin: const EdgeInsets.all(8), child: ListTile(
-            title: Text("${m["qui"]} : ${m["texte"]}"),
-            subtitle: (m["rep"] != null && m["rep"]!.isNotEmpty) ? Text("Reponse a : ${m["rep"]}", style: const TextStyle(color: Colors.teal, fontStyle: FontStyle.italic)) : null,
-            trailing: IconButton(icon: const Icon(Icons.reply, color: Color(0xFF0B6B3A)), onPressed: (){ setState((){ reponseA = "${m["qui"]} : ${m["texte"]}"; }); }),
-          ));
-        })),
-        if (reponseA != null) Container(color: Colors.teal.shade50, padding: const EdgeInsets.all(8), child: Row(children: [ Expanded(child: Text("Tu reponds a : $reponseA")), IconButton(icon: const Icon(Icons.close), onPressed: ()=> setState(()=> reponseA = null)) ])),
-        Padding(padding: const EdgeInsets.all(10), child: Row(children: [ Expanded(child: TextField(controller: ctrl, decoration: const InputDecoration(hintText: "Ecris ton message...", border: OutlineInputBorder()))), IconButton(icon: const Icon(Icons.send, color: Color(0xFF0B6B3A)), onPressed: envoyer) ])),
-      ]));
+    return Scaffold(appBar: AppBar(title: const Text("Boussole Qibla - Mecque")),
+      body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        const Text("Tourne ton téléphone, la flèche suit la Mecque", textAlign: TextAlign.center, style: TextStyle(fontSize: 16)),
+        const SizedBox(height: 20),
+        StreamBuilder<CompassEvent>(
+          stream: FlutterCompass.events,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) return const Text("Erreur capteur boussole");
+            if (snapshot.connectionState == ConnectionState.waiting) return const CircularProgressIndicator();
+            double? heading = snapshot.data!.heading;
+            if (heading == null) return const Text("Ton téléphone n'a pas de capteur boussole");
+            double qiblaAngle = 68.0;
+            double angle = (heading - qiblaAngle) * (math.pi / 180) * -1;
+            return Column(children: [
+              Transform.rotate(
+                angle: angle,
+                child: Container(width: 260, height: 260, decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white, border: Border.all(color: const Color(0xFF0B6B3A), width: 3)),
+                  child: Stack(alignment: Alignment.center, children: [
+                    const Icon(Icons.navigation, size: 120, color: Color(0xFF0B6B3A)),
+                    Positioned(top: 10, child: Text("N", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: Colors.red[700]))),
+                    Positioned(bottom: 10, child: const Text("QIBLA", style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF0B6B3A)))),
+                  ])),
+              ),
+              const SizedBox(height: 20),
+              Text("Cap : ${heading.toStringAsFixed(0)}°  |  Qibla : 68° depuis Ayorou", style: const TextStyle(fontWeight: FontWeight.bold)),
+              const Text("Quand la flèche verte est en haut, tu es face à la Mecque"),
+            ]);
+          },
+        ),
+      ])),
+    );
   }
 }
 
-class QiblaPage extends StatelessWidget { const QiblaPage({super.key});
-  @override Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: const Text("Boussole Qibla")), body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [ const Icon(Icons.explore, size: 150, color: Color(0xFF0B6B3A)), const SizedBox(height: 16), const Text("Qibla depuis Ayorou", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)), const Text("Direction : Nord-Est - Environ 78 degres", style: TextStyle(fontSize: 16)), const SizedBox(height: 12), const Text("Tourne ton telephone vers le Nord-Est\npour faire face a la Mecque.", textAlign: TextAlign.center), const SizedBox(height: 20), ElevatedButton(onPressed: (){}, child: const Text("Calibrer la boussole")), ])));
-  }
-}
-// LES 99 NOMS D'ALLAH - COMPLETS
-class NomsAllahPage extends StatelessWidget { const NomsAllahPage({super.key});
-  @override Widget build(BuildContext context) {
-    final noms = [
-      "1. Allah - Dieu", "2. Ar-Rahman - Le Tres Misericordieux", "3. Ar-Rahim - Le Tres Misericordieux", "4. Al-Malik - Le Roi", "5. Al-Quddus - Le Saint", "6. As-Salam - La Paix", "7. Al-Mu'min - Le Croyant", "8. Al-Muhaymin - Le Protecteur", "9. Al-Aziz - Le Puissant", "10. Al-Jabbar - Le Contraignant",
-      "11. Al-Mutakabbir - Le Superbe", "12. Al-Khaliq - Le Createur", "13. Al-Bari - Le Createur", "14. Al-Musawwir - Le Formateur", "15. Al-Ghaffar - Le Pardonneur", "16. Al-Qahhar - Le Dominateur", "17. Al-Wahhab - Le Donateur", "18. Ar-Razzaq - Le Pourvoyeur", "19. Al-Fattah - Le Juge", "20. Al-Alim - L'Omniscient",
-      "21. Al-Qabid - Celui qui resserre", "22. Al-Basit - Celui qui etend", "23. Al-Khafid - Celui qui abaisse", "24. Ar-Rafi - Celui qui eleve", "25. Al-Mu'izz - Celui qui honore", "26. Al-Mudhill - Celui qui humilie", "27. As-Sami - Celui qui entend", "28. Al-Basir - Celui qui voit", "29. Al-Hakam - Le Juge", "30. Al-Adl - Le Juste",
-      "31. Al-Latif - Le Subtil", "32. Al-Khabir - Le Bien Informe", "33. Al-Halim - Le Doux", "34. Al-Azim - Le Grand", "35. Al-Ghafur - Le Pardonneur", "36. Ash-Shakur - Le Reconnaissant", "37. Al-Aliyy - Le Tres Haut", "38. Al-Kabir - Le Grand", "39. Al-Hafiz - Le Gardien", "40. Al-Muqit - Le Nourricier",
-      "41. Al-Hasib - Le Comptable", "42. Al-Jalil - Le Majestueux", "43. Al-Karim - Le Genereux", "44. Ar-Raqib - Le Surveillant", "45. Al-Mujib - Celui qui exauce", "46. Al-Wasi - L'Immense", "47. Al-Hakim - Le Sage", "48. Al-Wadud - Le Bien-Aime", "49. Al-Majid - Le Glorieux", "50. Al-Ba'ith - Celui qui ressuscite",
-      "51. Ash-Shahid - Le Temoin", "52. Al-Haqq - La Verite", "53. Al-Wakil - Le Garant", "54. Al-Qawiyy - Le Fort", "55. Al-Matin - Le Solide", "56. Al-Waliyy - Le Protecteur", "57. Al-Hamid - Le Loue", "58. Al-Muhsi - Celui qui compte", "59. Al-Mubdi - Le Createur initial", "60. Al-Mu'id - Celui qui ramene",
-      "61. Al-Muhyi - Celui qui donne la vie", "62. Al-Mumit - Celui qui donne la mort", "63. Al-Hayy - Le Vivant", "64. Al-Qayyum - Le Subsistant", "65. Al-Wajid - Celui qui trouve", "66. Al-Majid - Le Glorieux", "67. Al-Wahid - L'Unique", "68. As-Samad - L'Absolu", "69. Al-Qadir - Le Capable", "70. Al-Muqtadir - Le Puissant",
-      "71. Al-Muqaddim - Celui qui avance", "72. Al-Mu'akhkhir - Celui qui retarde", "73. Al-Awwal - Le Premier", "74. Al-Akhir - Le Dernier", "75. Az-Zahir - L'Apparent", "76. Al-Batin - Le Cache", "77. Al-Wali - Le Gouverneur", "78. Al-Muta'ali - Le Tres Exalte", "79. Al-Barr - Le Bienfaiteur", "80. At-Tawwab - Celui qui accepte le repentir",
-      "81. Al-Muntaqim - Le Vengeur", "82. Al-Afuww - Le Pardonneur", "83. Ar-Ra'uf - Le Bienveillant", "84. Malik-ul-Mulk - Maitre du Royaume", "85. Dhul-Jalali-wal-Ikram - Plein de Majeste", "86. Al-Muqsit - L'Equitable", "87. Al-Jami - Celui qui rassemble", "88. Al-Ghaniyy - Le Riche", "89. Al-Mughni - Celui qui enrichit", "90. Al-Mani - Celui qui empeche",
-      "91. Ad-Darr - Celui qui nuit", "92. An-Nafi - Celui qui profite", "93. An-Nur - La Lumiere", "94. Al-Hadi - Le Guide", "95. Al-Badi - L'Innovateur", "96. Al-Baqi - Le Permanent", "97. Al-Warith - L'Heritier", "98. Ar-Rashid - Le Guide", "99. As-Sabur - Le Patient",
-    ];
-    return Scaffold(appBar: AppBar(title: const Text("Les 99 Noms d'Allah")), body: ListView.builder(itemCount: noms.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(8), child: ListTile(title: Text(noms[i]), leading: CircleAvatar(backgroundColor: const Color(0xFF0B6B3A), child: Text("${i+1}", style: const TextStyle(color: Colors.white, fontSize: 12)))))));
-  }
-                                            }
+// ===== 3. CHAT MONDIAL 24H -
