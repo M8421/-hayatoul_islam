@@ -69,6 +69,11 @@ workflows:
       - name: Get Flutter packages
         script: |
           flutter pub get
+                - name: Fix home_widget Java 17
+        script: |
+          find $HOME/.pub-cache -path "*home_widget*/android/build.gradle*" -exec sed -i '' 's/1\.8/17/g' {} \;
+          find $HOME/.pub-cache -path "*home_widget*/android/build.gradle.kts" -exec sed -i '' 's/1\.8/17/g' {} \;
+          echo "home_widget patched"
       - name: Build APK
         script: |
           flutter build apk --release
