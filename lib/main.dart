@@ -6,11 +6,13 @@ import "dart:math" as math;
 import "package:flutter_compass/flutter_compass.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:cloud_firestore/cloud_firestore.dart";
+import "azan_service.dart";
 
 // === 1. CHANGEMENT ICI : on démarre Firebase ===
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+    await initAzanService();
   runApp(const MyApp());
 }
 
