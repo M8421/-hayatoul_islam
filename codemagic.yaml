@@ -53,6 +53,17 @@ workflows:
           print("desugar enabled ok")
           print(t)
           PY
+                    python3 << 'PY2'
+          import pathlib
+          p = pathlib.Path("android/app/build.gradle.kts")
+          t = p.read_text()
+          t = t.replace("JavaVersion.VERSION_1_8", "JavaVersion.VERSION_17")
+          t = t.replace('JvmTarget.fromTarget("1.8")', 'JvmTarget.fromTarget("17")')
+          t = t.replace('jvmTarget = "1.8"', 'jvmTarget = "17"')
+          t = t.replace("VERSION_11", "VERSION_17")
+          p.write_text(t)
+          print("jvm fixed ok")
+          PY2
           echo "fixed ok"
           grep "compileSdk = 36" android/app/build.gradle.kts
       - name: Get Flutter packages
