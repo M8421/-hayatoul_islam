@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "893046750805",
+    "project_id": "hayatoul-islam",
+    "storage_bucket": "hayatoul-islam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:893046750805:android:0a120a3b554963e06c9edc",
+        "android_client_info": {
+          "package_name": "com.hayatoulislam.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUiitrSrtn7zved1-rmwpy5lR2wtv9Awo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
