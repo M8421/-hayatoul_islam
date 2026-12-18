@@ -7,9 +7,6 @@ workflows:
       java: 17
       flutter: stable
     scripts:
-      - name: Recreate Android folder
-        script: |
-          flutter create --platforms=android .
       - name: Fix Android SDK to 36
         script: |
           cat > android/settings.gradle.kts << 'EOF'
