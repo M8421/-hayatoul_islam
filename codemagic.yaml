@@ -1,3 +1,5 @@
+name: Android Workflow
+
 workflows:
   android-workflow:
     name: Android Workflow
@@ -35,7 +37,7 @@ workflows:
           echo "kotlin.version=2.4.20" >> android/gradle.properties
           echo "android.useAndroidX=true" >> android/gradle.properties
           sed -i '' 's/compileSdk = .*/compileSdk = 36/' android/app/build.gradle.kts
-                    python3 << 'PY'
+          python3 << 'PY'
           import pathlib, re
           p = pathlib.Path("android/app/build.gradle.kts")
           t = p.read_text()
