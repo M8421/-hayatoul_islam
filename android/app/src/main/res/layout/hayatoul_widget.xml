@@ -1,1 +1,44 @@
 
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B6B3A"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hayatoul Islam"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/date_greg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Date Gregorien"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/date_hijri"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Date Hijri"
+        android:textColor="#FFD700"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/prochaine_priere"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Prochaine priere"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
+
+</LinearLayout>
