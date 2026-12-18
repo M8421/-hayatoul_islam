@@ -45,23 +45,50 @@ class MoisPage extends StatelessWidget { const MoisPage({super.key});
     return Scaffold(appBar: AppBar(title: const Text("Calendrier Hijri - 12 Mois")), body: ListView.builder(itemCount: mois.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(8), child: ListTile(title: Text(mois[i]), leading: CircleAvatar(backgroundColor: const Color(0xFF0B6B3A), child: Text("${i+1}", style: const TextStyle(color: Colors.white)))))));
   }
 }
-
 // HADITHS - 35 ARBAOUNE NAWAWI
 class HadithsPage extends StatelessWidget { const HadithsPage({super.key});
   @override Widget build(BuildContext context) {
     final h = [
-      ["1 - Les intentions", "D'apres Omar ibn Al-Khattab (qu'Allah l'agree), le Prophete (SAW) a dit : Les actes ne valent que par les intentions.", "Bukhari / Muslim"],
-      ["2 - Jibril", "D'apres Omar ibn Al-Khattab (qu'Allah l'agree), nous etions assis chez le Prophete (SAW) quand Jibril est venu nous enseigner notre religion.", "Muslim"],
-      ["3 - Les 5 piliers", "D'apres Abdallah ibn Omar (qu'Allah les agree), le Prophete (SAW) a dit : L'Islam est bati sur cinq.", "Bukhari / Muslim"],
-      ["4 - La creation", "D'apres Abdallah ibn Mas'ud (qu'Allah l'agree), le Prophete (SAW) a dit : Chacun de vous est cree dans le ventre de sa mere.", "Bukhari / Muslim"],
-      ["5 - Rejet des innovations", "D'apres Aicha (qu'Allah l'agree), le Prophete (SAW) a dit : Quiconque introduit dans notre affaire ce qui n'en fait pas partie, cela est rejete.", "Bukhari / Muslim"],
-      ["6 - Halal et Haram", "D'apres An-Nu'man ibn Bachir (qu'Allah l'agree), le Prophete (SAW) a dit : Le Halal est clair et le Haram est clair.", "Bukhari / Muslim"],
-      ["7 - Le conseil", "D'apres Tamim Ad-Dari (qu'Allah l'agree), le Prophete (SAW) a dit : La religion c'est le conseil sincere.", "Muslim"],
-      ["8 - Le sang du musulman", "D'apres Abdallah ibn Mas'ud (qu'Allah l'agree), le Prophete (SAW) a dit : Le sang d'un musulman est sacre sauf dans trois cas.", "Bukhari / Muslim"],
-      ["9 - Ne te charge pas", "D'apres Abu Hurayra (qu'Allah l'agree), le Prophete (SAW) a dit : Ce que je vous ai interdit, eloignez-vous en. Ce que je vous ai ordonne, faites-en ce que vous pouvez.", "Bukhari / Muslim"],
-      ["10 - Le bon gagne-pain", "D'apres Abu Hurayra (qu'Allah l'agree), le Prophete (SAW) a dit : Allah est Bon et n'accepte que le bon.", "Muslim"],
-      ["11 - Eloigne-toi du doute", "D'apres Abu Muhammad Al-Hassan ibn Ali (qu'Allah les agree), le Prophete (SAW
-// COURS FIQH COMPLETS - COMME CONVENU
+      ["1 - Les intentions", "D'apres Omar ibn Al-Khattab, le Prophete (SAW) a dit : Les actes ne valent que par les intentions.", "Bukhari / Muslim"],
+      ["2 - Jibril", "D'apres Omar ibn Al-Khattab, nous etions assis chez le Prophete (SAW) quand Jibril est venu nous enseigner notre religion.", "Muslim"],
+      ["3 - Les 5 piliers", "D'apres Abdallah ibn Omar, le Prophete (SAW) a dit : L'Islam est bati sur cinq.", "Bukhari / Muslim"],
+      ["4 - La creation", "D'apres Abdallah ibn Mas'ud, le Prophete (SAW) a dit : Chacun de vous est cree dans le ventre de sa mere.", "Bukhari / Muslim"],
+      ["5 - Rejet des innovations", "D'apres Aicha, le Prophete (SAW) a dit : Quiconque introduit dans notre affaire ce qui n'en fait pas partie, cela est rejete.", "Bukhari / Muslim"],
+      ["6 - Halal et Haram", "D'apres An-Nu'man ibn Bachir, le Prophete (SAW) a dit : Le Halal est clair et le Haram est clair.", "Bukhari / Muslim"],
+      ["7 - Le conseil", "D'apres Tamim Ad-Dari, le Prophete (SAW) a dit : La religion c'est le conseil sincere.", "Muslim"],
+      ["8 - Le sang du musulman", "D'apres Abdallah ibn Mas'ud, le Prophete (SAW) a dit : Le sang d'un musulman est sacre sauf dans trois cas.", "Bukhari / Muslim"],
+      ["9 - Ne te charge pas", "D'apres Abu Hurayra, le Prophete (SAW) a dit : Ce que je vous ai interdit, eloignez-vous en. Ce que je vous ai ordonne, faites-en ce que vous pouvez.", "Bukhari / Muslim"],
+      ["10 - Le bon gagne-pain", "D'apres Abu Hurayra, le Prophete (SAW) a dit : Allah est Bon et n'accepte que le bon.", "Muslim"],
+      ["11 - Eloigne-toi du doute", "D'apres Al-Hassan ibn Ali, le Prophete (SAW) a dit : Laisse ce qui te fait douter pour ce qui ne te fait pas douter.", "Tirmidhi"],
+      ["12 - Ne t'occupe pas de ce qui ne te regarde pas", "D'apres Abu Hurayra, le Prophete (SAW) a dit : Parmi la beaute de l'Islam de l'homme, il y a le fait de delaisser ce qui ne le regarde pas.", "Tirmidhi"],
+      ["13 - Aimer pour son frere", "D'apres Anas ibn Malik, le Prophete (SAW) a dit : Aucun de vous ne croit tant qu'il n'aime pas pour son frere ce qu'il aime pour lui-meme.", "Bukhari / Muslim"],
+      ["14 - Les trois cas", "D'apres Abdallah ibn Mas'ud, le Prophete (SAW) a dit : Le sang du musulman n'est licite que dans trois cas.", "Bukhari / Muslim"],
+      ["15 - Voisin et invite", "D'apres Abu Hurayra, le Prophete (SAW) a dit : Celui qui croit en Allah et au Jour Dernier, qu'il honore son voisin et son invite, et qu'il dise du bien ou se taise.", "Bukhari / Muslim"],
+      ["16 - Ne te mets pas en colere", "D'apres Abu Hurayra, un homme a dit : Conseille-moi. Le Prophete (SAW) a dit : Ne te mets pas en colere.", "Bukhari"],
+      ["17 - La bienfaisance", "D'apres Chaddad ibn Aws, le Prophete (SAW) a dit : Allah a prescrit la bienfaisance en toute chose.", "Muslim"],
+      ["18 - Crains Allah", "D'apres Abu Dharr et Mu'adh ibn Jabal, le Prophete (SAW) a dit : Crains Allah ou que tu sois, fais suivre la mauvaise action par une bonne, et comporte-toi bien avec les gens.", "Tirmidhi"],
+            ["19 - Garde Allah", "D'apres Abdallah ibn Abbas, le Prophete (SAW) a dit : Garde Allah, Allah te gardera. Garde Allah, tu Le trouveras devant toi.", "Tirmidhi"],
+      ["20 - La pudeur", "D'apres Abu Mas'ud Uqba ibn Amr, le Prophete (SAW) a dit : Parmi les paroles de la premiere prophetie : Si tu n'as pas de pudeur, fais ce que tu veux.", "Bukhari"],
+      ["21 - Dis : Je crois en Allah, puis reste droit", "D'apres Sufyan ibn Abdallah, j'ai dit : O Messager d'Allah, dis-moi une parole. Il a dit : Dis : Je crois en Allah, puis reste droit.", "Muslim"],
+      ["22 - Le chemin du Paradis", "D'apres Jabir ibn Abdallah, un homme a dit : Si je fais les prieres obligatoires, je jeune Ramadan, et je rends Halal le Halal et Haram le Haram, j'entre au Paradis ? Il a dit : Oui.", "Muslim"],
+      ["23 - La purete", "D'apres Abu Malik Al-Harith, le Prophete (SAW) a dit : La purete est la moitie de la foi. Alhamdoulillah remplit la balance.", "Muslim"],
+      ["24 - O Mes serviteurs", "D'apres Abu Dharr, le Prophete (SAW) a dit, d'apres Allah : O Mes serviteurs, Je Me suis interdit l'injustice, ne soyez pas injustes entre vous.", "Muslim"],
+      ["25 - Chaque bien est une aumone", "D'apres Abu Dharr, le Prophete (SAW) a dit : Chaque tasbih est une aumone, chaque takbir est une aumone, ordonner le bien est une aumone.", "Muslim"],
+      ["26 - Chaque articulation", "D'apres Abu Hurayra, le Prophete (SAW) a dit : Chaque articulation doit une aumone chaque jour ou le soleil se leve.", "Bukhari / Muslim"],
+      ["27 - Consulte ton coeur", "D'apres An-Nawwas ibn Sam'an, le Prophete (SAW) a dit : La vertu c'est le bon comportement. Le peche c'est ce qui gene ton coeur.", "Muslim"],
+      ["28 - Attachez-vous a ma Sunna", "D'apres Al-Irbad ibn Sariya, le Prophete (SAW) nous a fait un sermon qui a fait pleurer les yeux. Il a dit : Attachez-vous a ma Sunna et a celle des califes bien guides.", "Abu Dawud / Tirmidhi"],
+      ["29 - Les portes du bien", "D'apres Mu'adh ibn Jabal, le Prophete (SAW) a dit : Je vais t'indiquer les portes du bien : le jeune est un bouclier, l'aumone eteint le peche comme l'eau eteint le feu.", "Tirmidhi"],
+      ["30 - Les limites d'Allah", "D'apres Abu Tha'laba Al-Khushani, le Prophete (SAW) a dit : Allah a prescrit des obligations, ne les negligez pas. Il a fixe des limites, ne les depassez pas.", "Darqutni"],
+      ["31 - Renonce au monde", "D'apres Sahl ibn Sa'd, un homme a dit : O Messager d'Allah, indique-moi une action qui me fera aimer par Allah et par les gens. Il a dit : Renonce au monde, Allah t'aimera.", "Ibn Majah"],
+      ["32 - Pas de tort", "D'apres Abu Sa'id Al-Khudri, le Prophete (SAW) a dit : Pas de tort ni de tort en retour.", "Ibn Majah"],
+      ["33 - La preuve", "D'apres Abdallah ibn Abbas, le Prophete (SAW) a dit : La preuve incombe a celui qui pretend, le serment a celui qui nie.", "Bayhaqi"],
+      ["34 - Change le mal", "D'apres Abu Sa'id Al-Khudri, le Prophete (SAW) a dit : Celui qui voit un mal, qu'il le change avec sa main, sinon avec sa langue, sinon avec son coeur.", "Muslim"],
+      ["35 - Ne vous enviez pas", "D'apres Abu Hurayra, le Prophete (SAW) a dit : Ne vous enviez pas, ne vous detournez pas les uns des autres, soyez freres, serviteurs d'Allah.", "Bukhari / Muslim"],
+    ];
+    return Scaffold(appBar: AppBar(title: const Text("Hadiths - 35 Arbaoune")), body: ListView.builder(itemCount: h.length, itemBuilder: (c,i)=> Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(h[i][0], style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text("${h[i][1]}\nSource : ${h[i][2]}"), leading: CircleAvatar(backgroundColor: const Color(0xFF0B6B3A), child: Text("${i+1}", style: const TextStyle(color: Colors.white))), onTap: () { showDialog(context: context, builder: (_) => AlertDialog(title: Text(h[i][0]), content: Text("${h[i][1]}\n\nSource : ${h[i][2]}"), actions: [ TextButton(onPressed: ()=> Navigator.pop(context), child: const Text("Fermer")) ])); }))));
+  }
+}
+
 class CoursPage extends StatelessWidget { const CoursPage({super.key});
   @override Widget build(BuildContext context) {
     final cours = [
