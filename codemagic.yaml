@@ -42,11 +42,9 @@ workflows:
           import pathlib, re
           p = pathlib.Path("android/app/build.gradle.kts")
           t = p.read_text()
-          # On remet le desugaring à true, car flutter_local_notifications en a besoin
           t = t.replace("isCoreLibraryDesugaringEnabled = false", "isCoreLibraryDesugaringEnabled = true")
           if "isCoreLibraryDesugaringEnabled" not in t:
               t = t.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true")
-          # On ajoute la librairie qui manquait
           if "desugar_jdk_libs" not in t:
               t = re.sub(r"dependencies\s*\{", "dependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.5\")", t, count=1)
           p.write_text(t)
@@ -61,21 +59,3 @@ workflows:
           t = t.replace('JvmTarget.fromTarget("1.8")', 'JvmTarget.fromTarget("17")')
           t = t.replace('jvmTarget = "1.8"', 'jvmTarget = "17"')
           t = t.replace("VERSION_11", "VERSION_17")
-          p.write_text(t)
-          print("jvm fixed ok")
-          PY2
-          echo "fixed ok"
-          grep "compileSdk = 36" android/app/build.gradle.kts
-      - name: Get Flutter packages
-        script: |
-          flutter pub get
-            - name: Fix home_widget Java 17
-        script: |
-          find $HOME/.pub-cache -path "*home_widget*/android/build.gradle*" -exec sed -i '' -e 's/VERSION_1_8/VERSION_17/g' -e 's/1\.8/17/g' -e "s/'1\.8'/'17'/g" -e 's/"1\.8"/"17"/g' {} \;
-          find $HOME/.pub-cache -path "*home_widget*/android/build.gradle.kts" -exec sed -i '' -e 's/VERSION_1_8/VERSION_17/g' -e 's/1\.8/17/g' -e "s/'1\.8'/'17'/g" -e 's/"1\.8"/"17"/g' {} \;
-          echo "home_widget patched"
-      - name: Build APK
-        script: |
-          flutter build apk --release
-    artifacts:
-      - build/app/outputs/flutter-apk/app-release.apk
