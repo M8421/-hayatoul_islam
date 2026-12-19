@@ -59,3 +59,20 @@ workflows:
           t = t.replace('JvmTarget.fromTarget("1.8")', 'JvmTarget.fromTarget("17")')
           t = t.replace('jvmTarget = "1.8"', 'jvmTarget = "17"')
           t = t.replace("VERSION_11", "VERSION_17")
+                    p.write_text(t)
+          print("jvm fixed ok")
+          PY2
+          echo "fixed ok"
+          grep "compileSdk = 36" android/app/build.gradle.kts
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Fix home_widget Java 17
+        script: |
+          find $HOME/.pub-cache -path "*home_widget*/android/build.gradle*" -exec sed -i '' -e 's/VERSION_1_8/VERSION_17/g' -e 's/1\.8/17/g' {} \;
+          echo "home_widget patched"
+      - name: Build APK
+        script: |
+          flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
