@@ -11,13 +11,14 @@ class ChatPage extends StatefulWidget {
 class _ChatPageState extends State<ChatPage> {
   final TextEditingController _messageController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _prenomController = TextEditingController();
   String? _userName;
   String? _userLocation;
+  String? _userFlag;
+  String? _userCode;
 
-  // === LISTE COMPLETE - NIGER 8 REGIONS + PAYS MUSULMANS ===
-  // On n'a rien supprimé, on a juste ajouté la liste
+  // === NIGER 8 REGIONS + PAYS MUSULMANS ===
   final List<String> locations = [
-    // Niger - 8 Régions
     'Niamey, Niger',
     'Tillabéri, Niger',
     'Dosso, Niger',
@@ -26,7 +27,6 @@ class _ChatPageState extends State<ChatPage> {
     'Zinder, Niger',
     'Diffa, Niger',
     'Agadez, Niger',
-    // Voisins
     'Dakar, Sénégal',
     'Bamako, Mali',
     'Ouagadougou, Burkina Faso',
@@ -42,7 +42,6 @@ class _ChatPageState extends State<ChatPage> {
     'Cotonou, Bénin',
     'Lomé, Togo',
     'Yaoundé, Cameroun',
-    // Monde musulman
     'La Mecque, Arabie Saoudite',
     'Médine, Arabie Saoudite',
     'Istanbul, Turquie',
@@ -64,6 +63,45 @@ class _ChatPageState extends State<ChatPage> {
     'Nairobi, Kenya',
   ];
 
+  // === DRAPEAU + INDICATIF AUTOMATIQUE ===
+  Map<String, String> getCountryInfo(String location) {
+    if (location.contains('Niger')) return {'flag': '🇳🇪', 'code': '+227'};
+    if (location.contains('Sénégal')) return {'flag': '🇸🇳', 'code': '+221'};
+    if (location.contains('Mali')) return {'flag': '🇲🇱', 'code': '+223'};
+    if (location.contains('Burkina')) return {'flag': '🇧🇫', 'code': '+226'};
+    if (location.contains('Nigeria')) return {'flag': '🇳🇬', 'code': '+234'};
+    if (location.contains('Tchad')) return {'flag': '🇹🇩', 'code': '+235'};
+    if (location.contains('Algérie')) return {'flag': '🇩🇿', 'code': '+213'};
+    if (location.contains('Libye')) return {'flag': '🇱🇾', 'code': '+218'};
+    if (location.contains('Égypte')) return {'flag': '🇪🇬', 'code': '+20'};
+    if (location.contains('Maroc')) return {'flag': '🇲🇦', 'code': '+212'};
+    if (location.contains('Mauritanie')) return {'flag': '🇲🇷', 'code': '+222'};
+    if (location.contains('Guinée')) return {'flag': '🇬🇳', 'code': '+224'};
+    if (location.contains('Côte')) return {'flag': '🇨🇮', 'code': '+225'};
+    if (location.contains('Bénin')) return {'flag': '🇧🇯', 'code': '+229'};
+    if (location.contains('Togo')) return {'flag': '🇹🇬', 'code': '+228'};
+    if (location.contains('Cameroun')) return {'flag': '🇨🇲', 'code': '+237'};
+    if (location.contains('Arabie')) return {'flag': '🇸🇦', 'code': '+966'};
+    if (location.contains('Turquie')) return {'flag': '🇹🇷', 'code': '+90'};
+    if (location.contains('Émirats')) return {'flag': '🇦🇪', 'code': '+971'};
+    if (location.contains('Qatar')) return {'flag': '🇶🇦', 'code': '+974'};
+    if (location.contains('Koweït')) return {'flag': '🇰🇼', 'code': '+965'};
+    if (location.contains('Indonésie')) return {'flag': '🇮🇩', 'code': '+62'};
+    if (location.contains('Malaisie')) return {'flag': '🇲🇾', 'code': '+60'};
+    if (location.contains('Pakistan')) return {'flag': '🇵🇰', 'code': '+92'};
+    if (location.contains('Bangladesh')) return {'flag': '🇧🇩', 'code': '+880'};
+    if (location.contains('Iran')) return {'flag': '🇮🇷', 'code': '+98'};
+    if (location.contains('Irak')) return {'flag': '🇮🇶', 'code': '+964'};
+    if (location.contains('Jordanie')) return {'flag': '🇯🇴', 'code': '+962'};
+    if (location.contains('Liban')) return {'flag': '🇱🇧', 'code': '+961'};
+    if (location.contains('Palestine')) return {'flag': '🇵🇸', 'code': '+970'};
+    if (location.contains('Tunisie')) return {'flag': '🇹🇳', 'code': '+216'};
+    if (location.contains('Soudan')) return {'flag': '🇸🇩', 'code': '+249'};
+    if (location.contains('Éthiopie')) return {'flag': '🇪🇹', 'code': '+251'};
+    if (location.contains('Kenya')) return {'flag': '🇰🇪', 'code': '+254'};
+    return {'flag': '🌍', 'code': ''};
+  }
+
   void _sendMessage() async {
     if (_messageController.text.trim().isEmpty) return;
     if (_userName == null) return;
@@ -72,6 +110,8 @@ class _ChatPageState extends State<ChatPage> {
       'text': _messageController.text.trim(),
       'name': _userName,
       'location': _userLocation ?? '',
+      'flag': _userFlag ?? '',
+      'code': _userCode ?? '',
       'time': FieldValue.serverTimestamp(),
     });
     _messageController.clear();
@@ -79,7 +119,6 @@ class _ChatPageState extends State<ChatPage> {
 
   @override
   Widget build(BuildContext context) {
-    // Si pas encore de prénom, on demande prénom + région / pays
     if (_userName == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Chat Communauté')),
@@ -97,7 +136,16 @@ class _ChatPageState extends State<ChatPage> {
               TextField(
                 controller: _nameController,
                 decoration: const InputDecoration(
-                  labelText: 'Ton prénom',
+                  labelText: 'Nom',
+                  hintText: 'Ex: Diallo',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _prenomController,
+                decoration: const InputDecoration(
+                  labelText: 'Prénom',
                   hintText: 'Ex: Moussa',
                   border: OutlineInputBorder(),
                 ),
@@ -110,21 +158,44 @@ class _ChatPageState extends State<ChatPage> {
                   border: OutlineInputBorder(),
                 ),
                 items: locations.map((loc) {
-                  return DropdownMenuItem(value: loc, child: Text(loc));
+                  final info = getCountryInfo(loc);
+                  return DropdownMenuItem(
+                    value: loc,
+                    child: Text('${info['flag']} ${info['code']} - $loc'),
+                  );
                 }).toList(),
                 onChanged: (value) {
+                  final info = getCountryInfo(value!);
                   setState(() {
                     _userLocation = value;
+                    _userFlag = info['flag'];
+                    _userCode = info['code'];
                   });
                 },
               ),
+              if (_userLocation != null) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.green[50],
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    '$_userFlag  $_userCode - $_userLocation',
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
               const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () {
                   if (_nameController.text.trim().isNotEmpty &&
+                      _prenomController.text.trim().isNotEmpty &&
                       _userLocation != null) {
                     setState(() {
-                      _userName = _nameController.text.trim();
+                      _userName =
+                          '${_prenomController.text.trim()} ${_nameController.text.trim()}';
                     });
                   }
                 },
@@ -136,9 +207,8 @@ class _ChatPageState extends State<ChatPage> {
       );
     }
 
-    // Sinon on affiche le chat
     return Scaffold(
-      appBar: AppBar(title: Text('Chat - $_userName ($_userLocation)')),
+      appBar: AppBar(title: Text('Chat - $_userFlag $_userName')),
       body: Column(
         children: [
           Expanded(
@@ -171,7 +241,7 @@ class _ChatPageState extends State<ChatPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${data['name'] ?? 'Anonyme'} - ${data['location'] ?? ''}',
+                              '${data['flag'] ?? ''} ${data['name'] ?? 'Anonyme'} ${data['code'] ?? ''} - ${data['location'] ?? ''}',
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                             ),
                             Text(data['text'] ?? ''),
