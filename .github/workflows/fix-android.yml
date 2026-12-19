@@ -1,26 +1,24 @@
-name: Fix Android Folder
+name: Build APK
 
 on:
   workflow_dispatch:
 
 jobs:
-  fix:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
-          channel: stable
-      - name: Create Android folder
-        run: flutter create . --platforms=android
-      - name: Push Android folder
-        run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git add android
-          git commit -m "Add android folder" || echo "No changes"
-          git push
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.4'
+          channel: 'stable'
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hayatoul-islam-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
