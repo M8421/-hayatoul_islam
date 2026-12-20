@@ -53,4 +53,29 @@ class NotificationService {
     int id = 0;
     prieres.forEach((nom, heure) {
       final rappel = heure.subtract(const Duration(minutes: 10));
-      if (rappel
+      if (rappelif (rappel.isAfter(now)) {
+        final hadith = hadiths[(jour + id) % hadiths.length];
+        _planifier(id, nom, rappel, hadith);
+        id++;
+      }
+    });
+  }
+
+  static Future<void> _planifier(int id, String nom, DateTime heure, String hadith) async {
+    await _plugin.zonedSchedule(
+      id,
+      '$nom dans 10 minutes',
+      hadith,
+      tz.TZDateTime.from(heure, tz.local),
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'priere_channel',
+          'Heures de prière',
+          importance: Importance.max,
+          priority: Priority.high,
+        ),
+      ),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+    );
+  }
+                    }
