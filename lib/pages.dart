@@ -146,7 +146,6 @@ class MoisPage extends StatelessWidget {
     );
   }
 }
-
 class HadithsPage extends StatelessWidget {
   const HadithsPage({super.key});
   @override
@@ -158,12 +157,6 @@ class HadithsPage extends StatelessWidget {
       ["4 - La creation", "D apres Abdallah ibn Masoud, le Prophete (SAW) a dit : Chacun de vous est cree dans le ventre de sa mere.", "Bukhari / Muslim"],
       ["5 - Rejet des innovations", "D apres Aicha, le Prophete (SAW) a dit : Quiconque introduit dans notre affaire ce qui n en fait pas partie, cela est rejete.", "Bukhari / Muslim"],
       ["6 - Halal et Haram", "D apres An-Numan ibn Bachir, le Prophete (SAW) a dit : Le Halal est clair et le Haram est clair.", "Bukhari / Muslim"],
-      ["7 - Le conseil", "D apres Tamim Ad-Dari, le Prophete (SAW) a dit : La religion c est le conseil sincere.", "Muslim"],
-      ["8 - Le sang du musulman", "D apres Abdallah ibn Masoud, le Prophete (SAW) a dit : Le sang d un musulman est sacre sauf dans trois cas.", "Bukhari / Muslim"],
-      ["9 - Ne te charge pas", "D apres Abu Hurayra, le Prophete (SAW) a dit : Ce que je vous ai interdit, eloignez-vous en.", "Bukhari / Muslim"],
-      ["10 - Le bon gagne-pain", "D apres Abu Hurayra, le Prophete (SAW) a dit : Allah est Bon et n accepte que le bon.", "Muslim"],
-      ["11 - Eloigne-toi du doute", "D apres Al-Hassan ibn Ali, le Prophete (SAW) a dit : Laisse ce qui te fait douter pour ce qui ne te fait pas douter.", "Tirmidhi"],
-      ["12 - La pudeur", "D apres Abu Masoud, le Prophete (SAW) a dit : Si tu n as pas de pudeur, fais ce que tu veux.", "Bukhari"],
     ];
     return Scaffold(
       appBar: AppBar(title: const Text("Hadiths - 40 Nawawi")),
@@ -186,15 +179,15 @@ class CoursPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cours = [
-      ["Le Tawhid", "L unicite d Allah, base de l Islam."],
-      ["La Priere", "Comment faire les ablutions et la priere."],
-      ["Le Jeune", "Le Ramadan, ses regles et ses merites."],
-      ["La Zakat", "L aumone obligatoire pour les pauvres."],
-      ["Le Hajj", "Le pelerinage a La Mecque."],
-      ["La Vie du Prophete", "De La Mecque a Medine."],
+      ["Le Tawhid", "L unicite d Allah, base de l Islam. Clique pour lire le cours complet.", "Le Tawhid, c est croire qu Allah est Unique, sans associe. C est le premier pilier. Il y a 3 types : Tawhid Rouboubiya (Allah est le Createur), Tawhid Oulouhiya (Allah seul merite l adoration), Tawhid Asma wa Sifat (Les Noms et Attributs d Allah). Sans Tawhid, aucune action n est acceptee."],
+      ["La Priere", "Comment faire les ablutions et la priere. Clique pour lire.", "1. Faire les ablutions. 2. Faire l intention. 3. Dire Allahu Akbar. 4. Lire Al-Fatiha. 5. Faire le Ruku. 6. Se relever. 7. Faire le Sujoud 2 fois. 8. S asseoir pour le Tachahoud. 9. Dire Salam. Il y a 5 prieres par jour : Fajr 2, Dhuhr 4, Asr 4, Maghrib 3, Icha 4."],
+      ["Le Jeune - Ramadan", "Le Ramadan, ses regles et ses merites. Clique pour lire.", "Le jeune du Ramadan est obligatoire. On s abstient de manger, boire, et relations de Fajr a Maghrib. Le but est la Taqwa, la crainte d Allah. Celui qui jeune avec foi, Allah pardonne ses peches passes. Il faut aussi eviter les mauvais propos, la colere, le mensonge."],
+      ["La Zakat", "L aumone obligatoire pour les pauvres. Clique pour lire.", "La Zakat est 2,5% de l epargne qui a depasse 1 an. Elle purifie la richesse. Elle est donnee aux pauvres, aux orphelins, aux voyageurs. Celui qui refuse la Zakat, sa richesse n est pas benie."],
+      ["Le Hajj", "Le pelerinage a La Mecque. Clique pour lire.", "Le Hajj est obligatoire une fois dans la vie pour celui qui en a les moyens. Il se fait au mois de Dhoul Hijja. Arafat, Mouzdalifa, Mina, lapidation, Tawaf autour de la Kaaba. Le Hajj efface les peches comme le jour de la naissance."],
+      ["La Vie du Prophete", "De La Mecque a Medine. Clique pour lire.", "Le Prophete Mohamed (SAW) est ne a La Mecque en 571. Il a recu la revelation a 40 ans. Il a migre a Medine (Hijra). Il a enseigne le Tawhid, la priere, la patience. Il est mort a Medine a 63 ans. Il est notre modele."],
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text("Cours Islamiques")),
+      appBar: AppBar(title: const Text("Cours Islamiques - Approfondis")),
       body: ListView.builder(
         itemCount: cours.length,
         itemBuilder: (c, i) => Card(
@@ -203,6 +196,10 @@ class CoursPage extends StatelessWidget {
             leading: const Icon(Icons.school, color: Color(0xFF0B6B3A)),
             title: Text(cours[i][0]),
             subtitle: Text(cours[i][1]),
+            onTap: () {
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => CoursDetailPage(titre: cours[i][0], texte: cours[i][2])));
+            },
           ),
         ),
       ),
@@ -210,162 +207,37 @@ class CoursPage extends StatelessWidget {
   }
 }
 
-class QuranPage extends StatelessWidget {
-  const QuranPage({super.key});
+class CoursDetailPage extends StatelessWidget {
+  final String titre;
+  final String texte;
+  const CoursDetailPage({super.key, required this.titre, required this.texte});
   @override
   Widget build(BuildContext context) {
-    final sourates = [
-      "1. Al-Fatiha",
-      "2. Al-Baqara",
-      "3. Aal-e-Imran",
-      "4. An-Nisa",
-      "36. Ya-Sin",
-      "55. Ar-Rahman",
-      "67. Al-Mulk",
-      "112. Al-Ikhlas",
-      "113. Al-Falaq",
-      "114. An-Nas",
-    ];
     return Scaffold(
-      appBar: AppBar(title: const Text("Coran - 114 Sourates")),
+      appBar: AppBar(title: Text(titre)),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Text(texte, style: const TextStyle(fontSize: 17, height: 1.6)),
+      ),
+    );
+  }
+}
+
+class MoisDetailPage extends StatelessWidget {
+  final String mois;
+  const MoisDetailPage({super.key, required this.mois});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(mois)),
       body: ListView.builder(
-        itemCount: sourates.length,
+        itemCount: 30,
         itemBuilder: (c, i) => Card(
           margin: const EdgeInsets.all(8),
           child: ListTile(
             leading: CircleAvatar(
               backgroundColor: const Color(0xFF0B6B3A),
-              child: Text("${i + 1}",
-                  style: const TextStyle(color: Colors.white)),
+              child: Text("${i + 1}", style: const TextStyle(color: Colors.white)),
             ),
-            title: Text(sourates[i]),
-            subtitle: const Text("Lecture en Arabe"),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class QiblaPage extends StatelessWidget {
-  const QiblaPage({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Boussole Qibla")),
-      body: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.explore, size: 120, color: Color(0xFF0B6B3A)),
-            SizedBox(height: 16),
-            Text("Direction de La Mecque",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            Text("Depuis Niamey, Niger : Nord-Est"),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-
-class HadithsPage extends StatelessWidget {
-  const HadithsPage({super.key});
-  @override
-  Widget build(BuildContext context) {
-    final h = [
-      ["1 - Les intentions", "D apres Omar ibn Al-Khattab, le Prophete (SAW) a dit : Les actes ne valent que par les intentions.", "Bukhari / Muslim"],
-      ["2 - Jibril", "D apres Omar ibn Al-Khattab, nous etions assis chez le Prophete (SAW) quand Jibril est venu nous enseigner notre religion.", "Muslim"],
-      ["3 - Les 5 piliers", "D apres Abdallah ibn Omar, le Prophete (SAW) a dit : L Islam est bati sur cinq.", "Bukhari / Muslim"],
-      ["4 - La creation", "D apres Abdallah ibn Masoud, le Prophete (SAW) a dit : Chacun de vous est cree dans le ventre de sa mere.", "Bukhari / Muslim"],
-      ["5 - Rejet des innovations", "D apres Aicha, le Prophete (SAW) a dit : Quiconque introduit dans notre affaire ce qui n en fait pas partie, cela est rejete.", "Bukhari / Muslim"],
-      ["6 - Halal et Haram", "D apres An-Numan ibn Bachir, le Prophete (SAW) a dit : Le Halal est clair et le Haram est clair.", "Bukhari / Muslim"],
-      ["7 - Le conseil", "D apres Tamim Ad-Dari, le Prophete (SAW) a dit : La religion c est le conseil sincere.", "Muslim"],
-      ["8 - Le sang du musulman", "D apres Abdallah ibn Masoud, le Prophete (SAW) a dit : Le sang d un musulman est sacre sauf dans trois cas.", "Bukhari / Muslim"],
-      ["9 - Ne te charge pas", "D apres Abu Hurayra, le Prophete (SAW) a dit : Ce que je vous ai interdit, eloignez-vous en.", "Bukhari / Muslim"],
-      ["10 - Le bon gagne-pain", "D apres Abu Hurayra, le Prophete (SAW) a dit : Allah est Bon et n accepte que le bon.", "Muslim"],
-      ["11 - Eloigne-toi du doute", "D apres Al-Hassan ibn Ali, le Prophete (SAW) a dit : Laisse ce qui te fait douter pour ce qui ne te fait pas douter.", "Tirmidhi"],
-      ["12 - La pudeur", "D apres Abu Masoud, le Prophete (SAW) a dit : Si tu n as pas de pudeur, fais ce que tu veux.", "Bukhari"],
-    ];
-    return Scaffold(
-      appBar: AppBar(title: const Text("Hadiths - 40 Nawawi")),
-      body: ListView.builder(
-        itemCount: h.length,
-        itemBuilder: (c, i) => Card(
-          margin: const EdgeInsets.all(8),
-          child: ListTile(
-            title: Text(h[i][0]),
-            subtitle: Text("${h[i][1]}\n${h[i][2]}"),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class CoursPage extends StatelessWidget {
-  const CoursPage({super.key});
-  @override
-  Widget build(BuildContext context) {
-    final cours = [
-      ["Le Tawhid", "L unicite d Allah, base de l Islam."],
-      ["La Priere", "Comment faire les ablutions et la priere."],
-      ["Le Jeune", "Le Ramadan, ses regles et ses merites."],
-      ["La Zakat", "L aumone obligatoire pour les pauvres."],
-      ["Le Hajj", "Le pelerinage a La Mecque."],
-      ["La Vie du Prophete", "De La Mecque a Medine."],
-    ];
-    return Scaffold(
-      appBar: AppBar(title: const Text("Cours Islamiques")),
-      body: ListView.builder(
-        itemCount: cours.length,
-        itemBuilder: (c, i) => Card(
-          margin: const EdgeInsets.all(8),
-          child: ListTile(
-            leading: const Icon(Icons.school, color: Color(0xFF0B6B3A)),
-            title: Text(cours[i][0]),
-            subtitle: Text(cours[i][1]),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class QuranPage extends StatelessWidget {
-  const QuranPage({super.key});
-  @override
-  Widget build(BuildContext context) {
-    final sourates = [
-      "1. Al-Fatiha",
-      "2. Al-Baqara",
-      "3. Aal-e-Imran",
-      "4. An-Nisa",
-      "36. Ya-Sin",
-      "55. Ar-Rahman",
-      "67. Al-Mulk",
-      "112. Al-Ikhlas",
-      "113. Al-Falaq",
-      "114. An-Nas",
-    ];
-    return Scaffold(
-      appBar: AppBar(title: const Text("Coran - 114 Sourates")),
-      body: ListView.builder(
-        itemCount: sourates.length,
-        itemBuilder: (c, i) => Card(
-          margin: const EdgeInsets.all(8),
-          child: ListTile(
-            leading: CircleAvatar(
-              backgroundColor: const Color(0xFF0B6B3A),
-              child: Text("${i + 1}",
-                  style: const TextStyle(color: Colors.white)),
-            ),
-            title: Text(sourates[i]),
-            subtitle: const Text("Lecture en Arabe"),
-          ),
-        ),
-      ),
-    );
-  }
-}
+            title: Text("Jour ${i + 1} - $mois"),
+            subtitle: Text("Jour ${i + 1} du mois de $mois. Rappel : Priere, Dhikr, Lecture
