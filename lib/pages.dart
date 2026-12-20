@@ -135,6 +135,10 @@ class MoisPage extends StatelessWidget {
           margin: const EdgeInsets.all(8),
           child: ListTile(
             title: Text(mois[i]),
+                        onTap: () {
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => MoisDetailPage(mois: mois[i])));
+            },
             leading: CircleAvatar(
               backgroundColor: const Color(0xFF0B6B3A),
               child: Text("${i + 1}",
