@@ -49,3 +49,6 @@ class NotificationService {
       'Maghrib': p.maghrib,
       'Isha': p.isha,
     };
+    
+  }
+}
