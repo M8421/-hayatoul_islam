@@ -244,4 +244,16 @@ class MoisDetailPage extends StatelessWidget {
               child: Text("${i + 1}", style: const TextStyle(color: Colors.white)),
             ),
             title: Text("Jour ${i + 1} - $mois"),
-            subtitle: Text("Jour ${i + 1} du mois de $mois. Rappel : Priere, Dhikr, Lecture
+            subtitle: Text("Jour ${i + 1} du mois de $mois. Rappel : Priere, Dhikr, Lecture Coran."),
+          ),
+        ),
+      ),
+    );
+  }
+}
+subtitle: Text("Jour ${i + 1} du mois de $mois..."),
+  ),
+),
+);
+}
+}
