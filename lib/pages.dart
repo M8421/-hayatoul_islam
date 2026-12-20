@@ -54,7 +54,7 @@ class HomePage extends StatelessWidget {
                 subtitle: const Text("Direction de la Mecque depuis ta position"),
                 onTap: () {
                   Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => const QiblaPage()));
+                      MaterialPageRoute(builder: (_) => QiblaPage()));
                 },
               ),
             ),
@@ -76,7 +76,7 @@ class HomePage extends StatelessWidget {
                 subtitle: const Text("114 Sourates completes"),
                 onTap: () {
                   Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => const QuranPage()));
+                      MaterialPageRoute(builder: (_) => QuranPage()));
                 },
               ),
             ),
@@ -87,7 +87,7 @@ class HomePage extends StatelessWidget {
                 subtitle: const Text("Modifiables - Niger + Pays Musulmans"),
                 onTap: () {
                   Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => const PrierePage()));
+                      MaterialPageRoute(builder: (_) => PrierePage()));
                 },
               ),
             ),
