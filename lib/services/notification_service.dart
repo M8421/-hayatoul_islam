@@ -23,7 +23,6 @@ class NotificationService {
     const settings = InitializationSettings(android: android);
     await _plugin.initialize(settings);
 
-    // Demande la permission sur Android 13+
     await _plugin
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
@@ -31,7 +30,7 @@ class NotificationService {
   }
 
   static PrayerTimes _getPrieres() {
-    final coords = Coordinates(13.5126, 2.1098); // Niamey
+    final coords = Coordinates(13.5126, 2.1098);
     final params = CalculationMethod.muslim_world_league.getParameters();
     params.madhab = Madhab.shafi;
     return PrayerTimes.today(coords, params);
@@ -54,31 +53,4 @@ class NotificationService {
     int id = 0;
     prieres.forEach((nom, heure) {
       final rappel = heure.subtract(const Duration(minutes: 10));
-      if (rappel.isAfter(now)) {
-        final hadith = hadiths[(jour + id) % hadiths.length];
-        _planifier(id, nom, rappel, hadith);
-        id++;
-      }
-    });
-  }
-
-  static Future<void> _planifier(int id, String nom, DateTime heure, String hadith) async {
-    await _plugin.zonedSchedule(
-      id,
-      '$nom dans 10 minutes',
-      hadith,
-      tz.TZDateTime.from(heure, tz.local),
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'priere_channel',
-          'Heures de prière',
-          importance: Importance.max,
-          priority: Priority.high,
-        ),
-      ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
-    );
-  }
-}
+      if (rappel
