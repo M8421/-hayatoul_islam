@@ -194,6 +194,10 @@ class HomePage extends StatelessWidget {
                 },
               ),
             ),
-            Card(
-              child: ListTile(
-                leading
+             ),
+      ],
+    ),
+  ),
+);
+}
+}
