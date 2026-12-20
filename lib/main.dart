@@ -4,7 +4,7 @@ import "pages.dart";
 import "chat_page.dart";
 import "azan_service.dart";
 import "services/notification_service.dart";
-
+import "quibla_page.dart";
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
