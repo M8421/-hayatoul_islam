@@ -3,7 +3,7 @@ import "package:share_plus/share_plus.dart";
 import "azan_service.dart";
 import "services/notification_service.dart";
 import "chat_page.dart";
-
+import "pages.dart";
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
