@@ -53,7 +53,7 @@ class MainScreen extends StatefulWidget {
 
 class MainScreenState extends State<MainScreen> {
   int index = 0;
-  finalfinal List<Widget> pages = const [
+  final List<Widget> pages = const [
   HomePage(),
   MoisPage(),
   HadithsPage(),
