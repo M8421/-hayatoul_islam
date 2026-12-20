@@ -53,14 +53,16 @@ class MainScreen extends StatefulWidget {
 
 class MainScreenState extends State<MainScreen> {
   int index = 0;
-  final List<Widget> pages = const [
-    HomePage(),
-    HadithsPage(),
-    CoursPage(),
-    QuranPage(),
-    PrierePage(),
-    ChatPage(),
-  ];
+  finalfinal List<Widget> pages = const [
+  HomePage(),
+  MoisPage(),
+  HadithsPage(),
+  CoursPage(),
+  QuranPage(),
+  PrierePage(),
+  ChatPage(),
+  QiblaPage(),
+];    
   @override
   Widget build(BuildContext context) {
     return Scaffold(
