@@ -248,7 +248,9 @@ class MoisDetailPage extends StatelessWidget {
             subtitle: Text("Jour ${i + 1} du mois de $mois. Rappel : Priere, Dhikr, Lecture Coran."),
           ),
         ),
-      ),
+        };
+        }
+        }
       class QuranPage extends StatelessWidget {
   const QuranPage({super.key});
   @override
