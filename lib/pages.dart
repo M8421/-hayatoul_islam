@@ -251,9 +251,3 @@ class MoisDetailPage extends StatelessWidget {
     );
   }
 }
-subtitle: Text("Jour ${i + 1} du mois de $mois..."),
-  ),
-),
-);
-}
-}
