@@ -6,7 +6,6 @@ import 'package:home_widget/home_widget.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart';
 
-// Heures par défaut Ayorou - on les relira à tes heures plus tard
 Map<String, String> heuresPriere = {
   "Fajr": "05:12",
   "Dhuhr": "12:45",
@@ -34,7 +33,6 @@ Future<void> initAzanService() async {
       onStart: onStartAzanService,
       autoStart: true,
       isForegroundMode: true,
-      notificationId: 888,
       initialNotificationTitle: 'Hayatoul Islam est actif',
       initialNotificationContent: 'Prochaine priere : en calcul...',
       foregroundServiceNotificationId: 888,
@@ -53,7 +51,6 @@ void onStartAzanService(ServiceInstance service) async {
     final now = DateTime.now();
     final heureActuelle = DateFormat('HH:mm').format(now);
 
-    // 1. Calcul prochaine priere
     String prochaine = "Fajr";
     String heureProchaine = heuresPriere["Fajr"]!;
     for (var e in heuresPriere.entries) {
@@ -64,16 +61,14 @@ void onStartAzanService(ServiceInstance service) async {
       }
     }
 
-    // 2. Mettre a jour la notification permanente
-    service.setForegroundNotificationInfo(
-      title: "Hayatoul Islam est actif",
-      content: "Prochaine priere : $prochaine - $heureProchaine",
-    );
+    if (service is AndroidServiceInstance) {
+      service.setForegroundNotificationInfo(
+        title: "Hayatoul Islam est actif",
+        content: "Prochaine priere : $prochaine - $heureProchaine",
+      );
+    }
 
-    // 3. Mettre a jour le Widget ecran d'accueil Hijri + Gregorien
     final hijri = HijriCalendar.fromDate(now);
-    final dateGreg = DateFormat('EEEE dd MMMM yyyy', 'fr').format(now);
-    // Si tu veux en francais simple, on laisse le format anglais pour le moment
     await HomeWidget.saveWidgetData<String>('date_greg', DateFormat('dd MMMM yyyy').format(now));
     await HomeWidget.saveWidgetData<String>('date_hijri', "${hijri.hDay} ${hijri.longMonthName} ${hijri.hYear}");
     await HomeWidget.saveWidgetData<String>('prochaine_priere', "$prochaine - $heureProchaine");
@@ -82,7 +77,6 @@ void onStartAzanService(ServiceInstance service) async {
       androidName: 'HayatoulWidgetProvider',
     );
 
-    // 4. Si c'est l'heure d'une priere -> jouer Azan
     if (heuresPriere.containsValue(heureActuelle)) {
       try {
         await player.play(AssetSource("azan.mp3"));
