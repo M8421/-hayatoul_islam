@@ -136,6 +136,7 @@ class HomePage extends StatelessWidget {
               onPressed: () async {
                 await Share.share(
                     "Telecharge Hayatoul Islam - Coran, Hadiths, Cours, Prieres, Chat : https://hayatoul-islam.app");
+              ),
               },
               icon: const Icon(Icons.share),
               label: const Text("Partager l Appli APK"),
@@ -153,7 +154,7 @@ class HomePage extends StatelessWidget {
                 subtitle: const Text("Direction de la Mecque depuis ta position"),
                 onTap: () {
                   Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => const QiblaPage()));
+                      MaterialPageRoute(builder: (_) => QiblaPage()));
                 },
               ),
             ),
@@ -165,7 +166,7 @@ class HomePage extends StatelessWidget {
                 subtitle: const Text("Mouharram, Safar, Rabi... Ramadan"),
                 onTap: () {
                   Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => const MoisPage()));
+                      MaterialPageRoute(builder: (_) => MoisPage()));
                 },
               ),
             ),
