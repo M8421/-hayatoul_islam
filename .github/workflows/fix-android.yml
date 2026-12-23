@@ -1,10 +1,8 @@
 name: Build APK
-
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,28 +21,26 @@ jobs:
         run: |
           rm -rf android
           flutter create --org com.hayatoulislam --project-name hayatoul_islam --platforms=android .
-      - name: Fix Android config for Firebase
+      - name: Fix Android config
         run: |
           python3 << 'PY'
-          import pathlib
+          import pathlib, re
           s = pathlib.Path("android/settings.gradle.kts")
           t = s.read_text()
-          print("--- AVANT settings ---")
-          print(t)
+          # 1. Google-services
           if "google-services" not in t:
-              # On ajoute la version juste après "plugins {", peu importe le reste
               t = t.replace("plugins {", 'plugins {\n    id("com.google.gms.google-services") version "4.4.2" apply false', 1)
-              s.write_text(t)
-              print("--- APRES settings ---")
-              print(s.read_text())
+          # 2. Kotlin 2.1.0 -> 2.2.0, c'est ça qui plante dans ta vidéo
+          t = re.sub(r'id\("org.jetbrains.kotlin.android"\) version "[^"]+"', 'id("org.jetbrains.kotlin.android") version "2.2.0"', t)
+          s.write_text(t)
+          print(s.read_text())
           p = pathlib.Path("android/app/build.gradle.kts")
           t2 = p.read_text()
           if "google-services" not in t2:
               t2 = t2.replace('id("dev.flutter.flutter-gradle-plugin")', 'id("dev.flutter.flutter-gradle-plugin")\n    id("com.google.gms.google-services")', 1)
               p.write_text(t2)
-          print("patched")
+          print("patched kotlin + firebase")
           PY
-      - run: flutter doctor -v
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
