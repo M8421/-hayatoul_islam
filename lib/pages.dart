@@ -353,7 +353,7 @@ class _PrierePageState extends State<PrierePage> {
         ? Coordinates(gpsLat!, gpsLng!)
         : Coordinates(selected.lat, selected.lng);
     final params = CalculationMethod.muslim_world_league.getParameters();
-    final times = PrayerTimes(coords, selectedDate, params);
+    final times = PrayerTimes(coords, DateComponents.from(selectedDate), params);
     final base = {'Fajr': times.fajr, 'Dhuhr': times.dhuhr, 'Asr': times.asr, 'Maghrib': times.maghrib, 'Isha': times.isha};
 
     return Scaffold(
