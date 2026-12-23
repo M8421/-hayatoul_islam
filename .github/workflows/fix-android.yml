@@ -10,52 +10,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.35.4'
           channel: 'stable'
           cache: false
-
       - name: Rebuild Android folder clean
         run: |
           rm -rf android
           flutter create --org com.hayatoulislam --project-name hayatoul_islam --platforms=android .
-
       - name: Fix Android config for Firebase
         run: |
           python3 << 'PY'
           import pathlib
-          # 1. On dit à settings où trouver google-services
           s = pathlib.Path("android/settings.gradle.kts")
           t = s.read_text()
+          print("--- AVANT settings ---")
+          print(t)
           if "google-services" not in t:
-              t = t.replace(
-                  'id("dev.flutter.flutter-gradle-plugin") version "1.0.0" apply false',
-                  'id("dev.flutter.flutter-gradle-plugin") version "1.0.0" apply false\n    id("com.google.gms.google-services") version "4.4.2" apply false'
-              )
+              # On ajoute la version juste après "plugins {", peu importe le reste
+              t = t.replace("plugins {", 'plugins {\n    id("com.google.gms.google-services") version "4.4.2" apply false', 1)
               s.write_text(t)
-          # 2. On l'active dans app
+              print("--- APRES settings ---")
+              print(s.read_text())
           p = pathlib.Path("android/app/build.gradle.kts")
           t2 = p.read_text()
           if "google-services" not in t2:
-              t2 = t2.replace(
-                  'id("dev.flutter.flutter-gradle-plugin")',
-                  'id("dev.flutter.flutter-gradle-plugin")\n    id("com.google.gms.google-services")'
-              )
+              t2 = t2.replace('id("dev.flutter.flutter-gradle-plugin")', 'id("dev.flutter.flutter-gradle-plugin")\n    id("com.google.gms.google-services")', 1)
               p.write_text(t2)
-          print("patched for Firebase")
+          print("patched")
           PY
-
       - run: flutter doctor -v
       - run: flutter pub get
       - run: flutter build apk --release
-
       - uses: actions/upload-artifact@v4
         with:
           name: hayatoul-islam-apk
