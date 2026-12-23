@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:home_widget/home_widget.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart';
 
@@ -20,7 +19,7 @@ Future<void> initAzanService() async {
   const AndroidNotificationChannel channel = AndroidNotificationChannel(
     'hayatoul_azan',
     'Hayatoul Islam - Azan',
-    description: 'Reste actif pour l Azan et le Widget',
+    description: 'Reste actif pour l Azan',
     importance: Importance.low,
   );
 
@@ -68,14 +67,12 @@ void onStartAzanService(ServiceInstance service) async {
       );
     }
 
+    // Widget enlevé pour l'instant, on garde juste l'Azan et la notification
     final hijri = HijriCalendar.fromDate(now);
-    await HomeWidget.saveWidgetData<String>('date_greg', DateFormat('dd MMMM yyyy').format(now));
-    await HomeWidget.saveWidgetData<String>('date_hijri', "${hijri.hDay} ${hijri.longMonthName} ${hijri.hYear}");
-    await HomeWidget.saveWidgetData<String>('prochaine_priere', "$prochaine - $heureProchaine");
-    await HomeWidget.updateWidget(
-      name: 'HayatoulWidgetProvider',
-      androidName: 'HayatoulWidgetProvider',
-    );
+    final dateGreg = DateFormat('dd MMMM yyyy').format(now);
+    final dateHijri = "${hijri.hDay} ${hijri.longMonthName} ${hijri.hYear}";
+    // ignore: unused_local_variable
+    final _info = "$dateGreg - $dateHijri - $prochaine $heureProchaine";
 
     if (heuresPriere.containsValue(heureActuelle)) {
       try {
