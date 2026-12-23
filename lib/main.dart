@@ -1,15 +1,12 @@
 import "package:flutter/material.dart";
-import "package:firebase_core/firebase_core.dart";
 import "pages.dart";
-import "chat_page.dart";
+import "tajwid_page.dart";
 import "azan_service.dart";
 import "services/notification_service.dart";
 import "quibla_page.dart";
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  try {
-    await Firebase.initializeApp();
-  } catch (_) {}
   try {
     await NotificationService.init();
   } catch (_) {}
@@ -31,6 +28,7 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
   @override
@@ -46,7 +44,7 @@ class _MainScreenState extends State<MainScreen> {
     CoursPage(),
     QuranPage(),
     PrierePage(),
-    ChatPage(),
+    TajwidPage(),
     QiblaPage(),
   ];
   @override
@@ -65,7 +63,7 @@ class _MainScreenState extends State<MainScreen> {
           BottomNavigationBarItem(icon: Icon(Icons.school), label: "Cours"),
           BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: "Quran"),
           BottomNavigationBarItem(icon: Icon(Icons.access_time), label: "Priere"),
-          BottomNavigationBarItem(icon: Icon(Icons.chat), label: "Chat"),
+          BottomNavigationBarItem(icon: Icon(Icons.record_voice_over), label: "Tajwid"),
           BottomNavigationBarItem(icon: Icon(Icons.explore), label: "Qibla"),
         ],
       ),
