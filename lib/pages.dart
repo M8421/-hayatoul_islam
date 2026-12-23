@@ -2,6 +2,8 @@ import "package:flutter/material.dart";
 import "package:share_plus/share_plus.dart";
 import "chat_page.dart";
 import "quibla_page.dart";
+import 'package:adhan/adhan.dart';
+import 'package:geolocator/geolocator.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -260,17 +262,6 @@ class MoisDetailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text("Quran")),
       body: const Center(child: Text("Page Quran - bientot")),
-    );
-  }
-}
-
-class PrierePage extends StatelessWidget {
-  const PrierePage({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Priere")),
-      body: const Center(child: Text("Page Priere - bientot")),
     );
   }
 }
