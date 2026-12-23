@@ -3,6 +3,7 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,6 +31,24 @@ jobs:
           t = re.sub(r'id\("org.jetbrains.kotlin.android"\) version "[^"]+"', 'id("org.jetbrains.kotlin.android") version "2.2.0"', t)
           s.write_text(t)
           print("kotlin fixed to 2.2.0")
+          PY
+      - name: Fix desugaring for notifications
+        run: |
+          python3 << 'PY'
+          import pathlib
+          p = pathlib.Path("android/app/build.gradle.kts")
+          t = p.read_text()
+          # 1. Activer desugaring dans compileOptions
+          if "isCoreLibraryDesugaringEnabled" not in t:
+              t = t.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true")
+          # 2. Ajouter la dépendance desugar
+          if "coreLibraryDesugaring" not in t:
+              if "dependencies {" in t:
+                  t = t.replace("dependencies {", 'dependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")')
+              else:
+                  t += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")\n}\n'
+          p.write_text(t)
+          print("desugaring fixed")
           PY
       - run: flutter pub get
       - run: flutter build apk --release
