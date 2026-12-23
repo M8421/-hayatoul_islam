@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 import "package:share_plus/share_plus.dart";
-import "chat_page.dart";
 import "quibla_page.dart";
+import "tajwid_page.dart";
 import 'package:adhan/adhan.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -40,7 +40,7 @@ class HomePage extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: () async {
                 await Share.share(
-                    "Telecharge Hayatoul Islam - Coran, Hadiths, Cours, Prieres, Chat : https://hayatoul-islam.app");
+                    "Telecharge Hayatoul Islam - Coran, Hadiths, Cours, Prieres, Tajwid : https://hayatoul-islam.app");
               },
               icon: const Icon(Icons.share),
               label: const Text("Partager l Appli APK"),
@@ -96,12 +96,12 @@ class HomePage extends StatelessWidget {
             ),
             Card(
               child: ListTile(
-                leading: const Icon(Icons.chat, color: Color(0xFF0B6B3A)),
-                title: const Text("Chat Communaute"),
-                subtitle: const Text("Discuter avec les freres et soeurs"),
+                leading: const Icon(Icons.menu_book, color: Color(0xFF0B6B3A)),
+                title: const Text("Tajwid - Cours de Lecture"),
+                subtitle: const Text("Apprendre a lire le Coran correctement"),
                 onTap: () {
                   Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => const ChatPage()));
+                      MaterialPageRoute(builder: (_) => const TajwidPage()));
                 },
               ),
             ),
@@ -138,7 +138,7 @@ class MoisPage extends StatelessWidget {
           margin: const EdgeInsets.all(8),
           child: ListTile(
             title: Text(mois[i]),
-                        onTap: () {
+            onTap: () {
               Navigator.push(context,
                   MaterialPageRoute(builder: (_) => MoisDetailPage(mois: mois[i])));
             },
@@ -153,6 +153,7 @@ class MoisPage extends StatelessWidget {
     );
   }
 }
+
 class HadithsPage extends StatelessWidget {
   const HadithsPage({super.key});
   @override
@@ -247,21 +248,171 @@ class MoisDetailPage extends StatelessWidget {
               child: Text("${i + 1}", style: const TextStyle(color: Colors.white)),
             ),
             title: Text("Jour ${i + 1} - $mois"),
-                        subtitle: Text("Jour ${i + 1} du mois de $mois. Rappel : Priere, Dhikr, Lecture Coran."),
+            subtitle: Text("Jour ${i + 1} du mois de $mois. Rappel : Priere, Dhikr, Lecture Coran."),
           ),
         ),
       ),
     );
   }
 }
-        
-      class QuranPage extends StatelessWidget {
+
+class QuranPage extends StatelessWidget {
   const QuranPage({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Quran")),
       body: const Center(child: Text("Page Quran - bientot")),
+    );
+  }
+}
+
+// ===== PRIERE - GPS + CORRECTIONS + 8 REGIONS + AUTRES PAYS =====
+class Ville {
+  final String nom;
+  final String pays;
+  final double lat;
+  final double lng;
+  const Ville(this.nom, this.pays, this.lat, this.lng);
+}
+
+class PrierePage extends StatefulWidget {
+  const PrierePage({super.key});
+  @override
+  State<PrierePage> createState() => _PrierePageState();
+}
+
+class _PrierePageState extends State<PrierePage> {
+  final List<Ville> villes = const [
+    Ville('Niamey', 'Niger', 13.5127, 2.1125),
+    Ville('Ayorou', 'Niger', 14.7333, 0.9167),
+    Ville('Agadez', 'Niger', 16.9733, 7.9911),
+    Ville('Diffa', 'Niger', 13.3154, 12.6094),
+    Ville('Dosso', 'Niger', 13.0493, 3.1944),
+    Ville('Maradi', 'Niger', 13.5000, 7.1000),
+    Ville('Tahoua', 'Niger', 14.8892, 5.2664),
+    Ville('Tillabéri', 'Niger', 14.2122, 1.4533),
+    Ville('Zinder', 'Niger', 13.8053, 8.9884),
+    Ville('Abuja', 'Nigeria', 9.0765, 7.3986),
+    Ville('Lagos', 'Nigeria', 6.5244, 3.3792),
+    Ville('Kano', 'Nigeria', 12.0022, 8.5919),
+    Ville('Bamako', 'Mali', 12.6392, -8.0029),
+    Ville('Ouagadougou', 'Burkina Faso', 12.3714, -1.5197),
+    Ville('Cotonou', 'Bénin', 6.3708, 2.3912),
+    Ville('Lomé', 'Togo', 6.1375, 1.2223),
+    Ville('Accra', 'Ghana', 5.6037, -0.1870),
+    Ville('Dakar', 'Sénégal', 14.7167, -17.4677),
+    Ville('Abidjan', "Côte d'Ivoire", 5.3599, -4.0083),
+    Ville('Conakry', 'Guinée', 9.6412, -13.5784),
+    Ville("N'Djamena", 'Tchad', 12.1348, 15.0557),
+    Ville('Yaoundé', 'Cameroun', 3.8480, 11.5021),
+    Ville('Paris', 'France', 48.8566, 2.3522),
+    Ville('La Mecque', 'Arabie Saoudite', 21.3891, 39.8579),
+    Ville('Médine', 'Arabie Saoudite', 24.7136, 46.6753),
+  ];
+
+  late Ville selected = villes[0];
+  DateTime selectedDate = DateTime.now();
+  Map<String, int> offsets = {'Fajr': 0, 'Dhuhr': 0, 'Asr': 0, 'Maghrib': 0, 'Isha': 0};
+
+  double? gpsLat;
+  double? gpsLng;
+  String gpsTexte = 'Position non détectée';
+  bool useGps = false;
+
+  Future<void> _detecterPosition() async {
+    try {
+      LocationPermission perm = await Geolocator.checkPermission();
+      if (perm == LocationPermission.denied) {
+        perm = await Geolocator.requestPermission();
+      }
+      if (perm == LocationPermission.deniedForever || perm == LocationPermission.denied) {
+        setState(() => gpsTexte = 'Permission GPS refusée, choisis ta ville manuellement.');
+        return;
+      }
+      final pos = await Geolocator.getCurrentPosition();
+      setState(() {
+        gpsLat = pos.latitude;
+        gpsLng = pos.longitude;
+        useGps = true;
+        gpsTexte = 'Position : ${pos.latitude.toStringAsFixed(3)}, ${pos.longitude.toStringAsFixed(3)}';
+      });
+    } catch (e) {
+      setState(() => gpsTexte = 'GPS non disponible, choisis ta ville.');
+    }
+  }
+
+  String _fmt(DateTime? d) {
+    if (d == null) return '--:--';
+    return '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final coords = (useGps && gpsLat != null)
+        ? Coordinates(gpsLat!, gpsLng!)
+        : Coordinates(selected.lat, selected.lng);
+    final params = CalculationMethod.muslim_world_league.getParameters();
+    final times = PrayerTimes(coords, selectedDate, params);
+    final base = {'Fajr': times.fajr, 'Dhuhr': times.dhuhr, 'Asr': times.asr, 'Maghrib': times.maghrib, 'Isha': times.isha};
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Prières - Modifiables')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            ElevatedButton.icon(
+              onPressed: _detecterPosition,
+              icon: const Icon(Icons.my_location),
+              label: const Text('Utiliser ma position - Horloge par localisation'),
+            ),
+            Text(gpsTexte),
+            SwitchListTile(title: const Text('Utiliser ma position GPS'), value: useGps, onChanged: (v) => setState(() => useGps = v)),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(children: [
+                  const Text('Ville : ', style: TextStyle(fontWeight: FontWeight.bold)),
+                  Expanded(child: DropdownButton<Ville>(value: selected, isExpanded: true, items: villes.map((v) => DropdownMenuItem(value: v, child: Text('${v.nom} - ${v.pays}'))).toList(), onChanged: (v) { if (v != null) setState(() { selected = v; useGps = false; }); })),
+                ]),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                title: Text('Date : ${selectedDate.day}/${selectedDate.month}/${selectedDate.year}'),
+                subtitle: const Text('Le calcul change chaque jour, ta correction reste.'),
+                trailing: const Icon(Icons.calendar_today),
+                onTap: () async {
+                  final d = await showDatePicker(context: context, initialDate: selectedDate, firstDate: DateTime(2025), lastDate: DateTime(2030));
+                  if (d != null) setState(() => selectedDate = d);
+                },
+              ),
+            ),
+            const SizedBox(height: 10),
+            Expanded(
+              child: ListView(
+                children: base.entries.map((e) {
+                  final corrige = e.value.add(Duration(minutes: offsets[e.key]!));
+                  final off = offsets[e.key]!;
+                  final txtOff = off == 0 ? '+0' : (off > 0 ? '+$off' : '$off');
+                  return Card(
+                    child: ListTile(
+                      title: Text(e.key, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      subtitle: Text('Correction : $txtOff min'),
+                      trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                        IconButton(icon: const Icon(Icons.remove), onPressed: () => setState(() => offsets[e.key] = offsets[e.key]! - 1)),
+                        Text(_fmt(corrige), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                        IconButton(icon: const Icon(Icons.add), onPressed: () => setState(() => offsets[e.key] = offsets[e.key]! + 1)),
+                      ]),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
