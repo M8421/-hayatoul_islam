@@ -21,25 +21,15 @@ jobs:
         run: |
           rm -rf android
           flutter create --org com.hayatoulislam --project-name hayatoul_islam --platforms=android .
-      - name: Fix Android config
+      - name: Fix Kotlin version
         run: |
           python3 << 'PY'
           import pathlib, re
           s = pathlib.Path("android/settings.gradle.kts")
           t = s.read_text()
-          # 1. Google-services
-          if "google-services" not in t:
-              t = t.replace("plugins {", 'plugins {\n    id("com.google.gms.google-services") version "4.4.2" apply false', 1)
-          # 2. Kotlin 2.1.0 -> 2.2.0, c'est ça qui plante dans ta vidéo
           t = re.sub(r'id\("org.jetbrains.kotlin.android"\) version "[^"]+"', 'id("org.jetbrains.kotlin.android") version "2.2.0"', t)
           s.write_text(t)
-          print(s.read_text())
-          p = pathlib.Path("android/app/build.gradle.kts")
-          t2 = p.read_text()
-          if "google-services" not in t2:
-              t2 = t2.replace('id("dev.flutter.flutter-gradle-plugin")', 'id("dev.flutter.flutter-gradle-plugin")\n    id("com.google.gms.google-services")', 1)
-              p.write_text(t2)
-          print("patched kotlin + firebase")
+          print("kotlin fixed to 2.2.0")
           PY
       - run: flutter pub get
       - run: flutter build apk --release
