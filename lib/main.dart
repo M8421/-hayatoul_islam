@@ -1,14 +1,14 @@
 import "package:flutter/material.dart";
 import "pages.dart";
-import "tajwid_page.dart";
+import "models.dart";
 import "azan_service.dart";
 import "services/notification_service.dart";
-import "quibla_page.dart";
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     await NotificationService.init();
+    await AzanService.init();
   } catch (_) {}
   runApp(const MyApp());
 }
@@ -18,53 +18,65 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       title: "Hayatoul Islam",
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primarySwatch: Colors.green,
+        scaffoldBackgroundColor: const Color(0xFFF8F9F8),
         useMaterial3: true,
+        fontFamily: 'Poppins',
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          elevation: 0,
+        ),
       ),
-      home: const MainScreen(),
+      home: const MainTabs(),
     );
   }
 }
 
-class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+class MainTabs extends StatefulWidget {
+  const MainTabs({super.key});
   @override
-  State<MainScreen> createState() => _MainScreenState();
+  State<MainTabs> createState() => _MainTabsState();
 }
 
-class _MainScreenState extends State<MainScreen> {
-  int _index = 0;
-  final List<Widget> pages = [
+class _MainTabsState extends State<MainTabs> {
+  int currentIndex = 0;
+
+  final List<Widget> pages = const [
     HomePage(),
     MoisPage(),
     HadithsPage(),
-    CoursPage(),
-    QuranPage(),
-    PrierePage(),
-    TajwidPage(),
-    QiblaPage(),
+    FiqhPage(),
+    CounterPage(),
+    ProfilePage(),
   ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: pages[_index],
+      body: IndexedStack(
+        index: currentIndex,
+        children: pages,
+      ),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _index,
+        currentIndex: currentIndex,
+        onTap: (index) {
+          setState(() {
+            currentIndex = index;
+          });
+        },
+        selectedItemColor: const Color(0xFF0B4D3A),
+        unselectedItemColor: Colors.grey,
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.green,
-        onTap: (i) => setState(() => _index = i),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Accueil"),
-          BottomNavigationBarItem(icon: Icon(Icons.calendar_month), label: "Mois"),
-          BottomNavigationBarItem(icon: Icon(Icons.book), label: "Hadiths"),
-          BottomNavigationBarItem(icon: Icon(Icons.school), label: "Cours"),
-          BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: "Quran"),
-          BottomNavigationBarItem(icon: Icon(Icons.access_time), label: "Priere"),
-          BottomNavigationBarItem(icon: Icon(Icons.record_voice_over), label: "Tajwid"),
-          BottomNavigationBarItem(icon: Icon(Icons.explore), label: "Qibla"),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
+          BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Coran'),
+          BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: 'Hadiths'),
+          BottomNavigationBarItem(icon: Icon(Icons.balance), label: 'Fikhu'),
+          BottomNavigationBarItem(icon: Icon(Icons.format_list_numbered), label: 'Compteur'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
         ],
       ),
     );
