@@ -60,11 +60,11 @@ class HomePage extends StatelessWidget {
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(children: [
-                _prayerCard('Fajr','04:12',false),
-                _prayerCard('Dhuhr','13:38',false),
-                _prayerCard('Asr','17:52',false),
-                _prayerCard('Maghrib','21:42',true),
-                _prayerCard('Isha','23:15',false),
+                _prayerCard('Fajr','05:30',false),
+                _prayerCard('Dhuhr','13:20',false),
+                _prayerCard('Asr','16:10',false),
+                _prayerCard('Maghrib','18:45',true),
+                _prayerCard('Isha','20:00',false),
               ]),
             ),
             SizedBox(height: 20),
@@ -116,7 +116,9 @@ class HomePage extends StatelessWidget {
           BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Coran'),
           BottomNavigationBarItem(icon: Icon(Icons.mosque), label: 'Prière'),
           BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: 'Hadith'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Fikhu'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
+        ],
         ],
       ),
     );
