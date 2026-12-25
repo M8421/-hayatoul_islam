@@ -16,6 +16,10 @@ dependencies:
   timezone: ^0.9.4
   flutter_timezone: ^2.0.1
   flutter_launcher_icons: ^0.14.3
+  dependencies:
+  flutter:
+    sdk: flutter
+  url_launcher: ^6.2.5
 
 dev_dependencies:
   flutter_test:
