@@ -167,7 +167,84 @@ class HomePage extends StatelessWidget {
   @override
   State<QuranPage> createState() => _QuranPageState();
 }
+class FiqhPage extends StatelessWidget {
+  const FiqhPage({super.key});
 
+  // Quand on appuie, ça ouvre le livre sur fiqhmalikite.fr
+  Future<void> _ouvrirLivre(String url) async {
+    final uri = Uri.parse(url);
+    // ignore: deprecated_member_use
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final livres = [
+      {
+        'titre': 'Al-Akhdari',
+        'sous': 'Mukhtasar Al-Akhdari - Purification & Prière',
+        'lang': 'Arabe + Français - Complet',
+        'url': 'https://fiqhmalikite.fr/livre/mukhtasar-al-akhdari',
+        'couleur': 0xFF0B4D3A,
+      },
+      {
+        'titre': 'Al-Ashmawi',
+        'sous': 'Muqaddima Al-Ashmawiyya - Débutant',
+        'lang': 'Arabe + Français - Complet',
+        'url': 'https://fiqhmalikite.fr/livre/al-muqaddima-al-ashmawiyya',
+        'couleur': 0xFFC9A227,
+      },
+      {
+        'titre': "Al-Iziyya",
+        'sous': "Muqaddima Al-Iziyya - Complet",
+        'lang': 'Arabe + Français - Complet',
+        'url': 'https://fiqhmalikite.fr/livre/al-muqaddima-al-izziyya',
+        'couleur': 0xFF0B4D3A,
+      },
+      {
+        'titre': 'Risala',
+        'sous': 'Risala de Ibn Abi Zayd - Référence',
+        'lang': 'Arabe + Français - Complet',
+        'url': 'https://fiqhmalikite.fr/livre/ar-risala',
+        'couleur': 0xFFC9A227,
+      },
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Livres de Fiqh'),
+        backgroundColor: const Color(0xFF0B4D3A),
+        foregroundColor: Colors.white,
+      ),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: livres.length,
+        itemBuilder: (context, i) {
+          final l = livres[i];
+          return Card(
+            margin: const EdgeInsets.only(bottom: 16),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(16),
+              leading: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE6F2ED),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Icon(Icons.book, color: Color(0xFF0B4D3A), size: 32),
+              ),
+              title: Text(l['titre'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+              subtitle: Text('${l['sous']}\n${l['lang']}'),
+              trailing: const Icon(Icons.open_in_new, color: Color(0xFFC9A227)),
+              onTap: () => _ouvrirLivre(l['url'] as String),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
 class _QuranPageState extends State<QuranPage> {
   // On charge les 114 Sourates depuis internet - Coran complet Hafs
   final List<Map<String,String>> sourates = [
