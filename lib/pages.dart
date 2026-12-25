@@ -5,13 +5,6 @@ import 'package:url_launcher/url_launcher.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
   @override
-  import 'package:flutter/material.dart';
-import 'theme.dart';
-
-// ============ PAGE D'ACCUEIL - STYLE A MODERNE ============
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.bg,
@@ -125,7 +118,6 @@ class HomePage extends StatelessWidget {
           BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: 'Hadith'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Fikhu'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
-        ],
         ],
       ),
     );
@@ -297,16 +289,4 @@ class _SimplePage extends StatelessWidget {
       body: Center(child: Padding(padding: EdgeInsets.all(20), child: Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 16)))),
     );
   }
-}
-class CounterPage extends StatelessWidget { const CounterPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Compteur','Tasbih - Compteur de Dhikr'); } }
 
-class _SimplePage extends StatelessWidget {
-  final String title; final String text;
-  const _SimplePage(this.title, this.text);
-  @override Widget build(BuildContext context){
-    return Scaffold(
-      appBar: AppBar(title: Text(title), backgroundColor: AppTheme.green, foregroundColor: Colors.white),
-      body: Center(child: Padding(padding: EdgeInsets.all(20), child: Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 16)))),
-    );
-  }
-}
