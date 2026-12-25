@@ -159,7 +159,6 @@ class HomePage extends StatelessWidget {
   @override
   State<QuranPage> createState() => _QuranPageState();
 }
-class FiqhPage extends StatelessWidget {
   const FiqhPage({super.key});
 
   // Quand on appuie, ça ouvre le livre sur fiqhmalikite.fr
@@ -289,4 +288,4 @@ class _SimplePage extends StatelessWidget {
       body: Center(child: Padding(padding: EdgeInsets.all(20), child: Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 16)))),
     );
   }
-
+}
