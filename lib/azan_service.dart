@@ -6,11 +6,11 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart';
 
 Map<String, String> heuresPriere = {
-  "Fajr": "05:12",
-  "Dhuhr": "12:45",
-  "Asr": "15:45",
-  "Maghrib": "18:30",
-  "Isha": "19:45",
+  "Fajr": "05:20",
+  "Dhuhr": "13:10",
+  "Asr": "16:05",
+  "Maghrib": "18:40",
+  "Isha": "19:50",
 };
 
 Future<void> initAzanService() async {
