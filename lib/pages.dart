@@ -32,7 +32,6 @@ class HomePage extends StatelessWidget {
                       ],
                     ),
                   ),
-                                  ),
                   IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none, color: AppTheme.green)),
                   IconButton(onPressed: () {}, icon: const Icon(Icons.settings, color: AppTheme.green)),
                 ],
@@ -102,8 +101,8 @@ class HomePage extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),             
-              const SizedBox(height: 18),
+              ),
+                            const SizedBox(height: 18),
               const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -116,11 +115,11 @@ class HomePage extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    _prayerBig('Fajr', '05:20', '05:00', false),
+                    _prayerBig('Fajr', '04:12', '05:00', false),
                     _prayerBig('Dhuhr', '13:38', '04:12', false),
-                    _prayerBig('Asr', '16:02', '04:12', false),
-                    _prayerBig('Maghrib', '19:00', 'En cours', true),
-                    _prayerBig('Isha', '20:05', '08:00', false),
+                    _prayerBig('Asr', '17:52', '04:12', false),
+                    _prayerBig('Maghrib', '21:42', 'En cours', true),
+                    _prayerBig('Isha', '23:15', '05:00', false),
                   ],
                 ),
               ),
@@ -210,8 +209,8 @@ class HomePage extends StatelessWidget {
       ),
     );
   }
- }
-    class QuranPage extends StatefulWidget {
+}
+class QuranPage extends StatefulWidget {
   const QuranPage({super.key});
   @override
   State<QuranPage> createState() => _QuranPageState();
@@ -296,4 +295,3 @@ class _SimplePage extends StatelessWidget {
     );
   }
 }
-              
