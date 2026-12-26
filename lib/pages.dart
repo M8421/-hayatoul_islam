@@ -609,7 +609,11 @@ class _InvocationsPageState extends State<InvocationsPage> {
           final actif = c == filtre;
           return Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text(c), selected: actif, selectedColor: const Color(0xFF0B4D3A), labelStyle: TextStyle(color: actif ? Colors.white : Colors.black), onSelected: (_) => setState(() => filtre = c)));
         }).toList())),
-        Expanded(child: ListView.builder(padding: const EdgeInsets.all(16), itemCount: liste.length,
+      Expanded(child: ListView.builder(padding: const EdgeInsets.all(16), itemCount: liste.length, itemBuilder: (context, i) { final d = liste[i]; return Card(margin: const EdgeInsets.only(bottom: 12), child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(d['titre']!, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))), const SizedBox(height: 8), Text(d['ar']!, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 20)), const SizedBox(height: 8), Text(d['fr']!), const SizedBox(height: 6), Text(d['source']!, style: const TextStyle(color: Colors.grey, fontSize: 12))]))); })),
+      ]),
+    );
+  }
+}
     class CalendarPage extends StatefulWidget {
   const CalendarPage({super.key});
   @override
