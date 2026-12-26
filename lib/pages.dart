@@ -159,6 +159,7 @@ class HomePage extends StatelessWidget {
   @override
   State<QuranPage> createState() => _QuranPageState();
 }
+class FiqhPage extends StatelessWidget {
   const FiqhPage({super.key});
 
   // Quand on appuie, ça ouvre le livre sur fiqhmalikite.fr
@@ -167,7 +168,7 @@ class HomePage extends StatelessWidget {
     // ignore: deprecated_member_use
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
-
+}
   @override
   Widget build(BuildContext context) {
     final livres = [
@@ -274,7 +275,6 @@ class HadithPage extends StatelessWidget { const HadithPage({super.key}); @overr
 class QiblaPage extends StatelessWidget { const QiblaPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Qibla','Direction de la Kaaba depuis Niamey'); } }
 class InvocationsPage extends StatelessWidget { const InvocationsPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Invocations','Duas et Adhkar du matin et du soir'); } }
 class CalendarPage extends StatelessWidget { const CalendarPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Calendrier','Calendrier en mosaïque - Hijri + Grégorien'); } }
-class FiqhPage extends StatelessWidget { const FiqhPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Fiqh','Livres de Fiqh entiers arabe + français'); } }
 class TajwidPage extends StatelessWidget { const TajwidPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Tajwid','Cours de Tajwid complet'); } }
 class MosquePage extends StatelessWidget { const MosquePage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Mosquées','Mosquées près de toi'); } }
 class CounterPage extends StatelessWidget { const CounterPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Compteur','Tasbih - Compteur de Dhikr'); } }
