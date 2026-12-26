@@ -4,6 +4,9 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:math' as Math;
+import 'package:flutter_compass/flutter_compass.dart';
+import 'package:geolocator/geolocator.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -496,8 +499,7 @@ class _HadithPageState extends State<HadithPage> {
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(children: [Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(20)), child: Text(h['calife']!, style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold, fontSize: 12))]),
+                                            Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(20)), child: Text(h['calife']!, style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold, fontSize: 12))),
                       const SizedBox(height: 10),
                       Text(h['titre']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                       const SizedBox(height: 10),
@@ -517,9 +519,164 @@ class _HadithPageState extends State<HadithPage> {
     );
   }
 }
-class QiblaPage extends StatelessWidget { const QiblaPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Qibla','Direction de la Kaaba depuis Niamey'); } }
-class InvocationsPage extends StatelessWidget { const InvocationsPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Invocations','Duas et Adhkar du matin et du soir'); } }
-class CalendarPage extends StatelessWidget { const CalendarPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Calendrier','Calendrier en mosaïque - Hijri + Grégorien'); } }
+class QiblaPage extends StatefulWidget {
+  const QiblaPage({super.key});
+  @override
+  State<QiblaPage> createState() => _QiblaPageState();
+}
+
+class _QiblaPageState extends State<QiblaPage> {
+  double? qibla;
+  double? heading;
+  @override
+  void initState() {
+    super.initState();
+    _init();
+  }
+  Future<void> _init() async {
+    try {
+      LocationPermission p = await Geolocator.checkPermission();
+      if (p == LocationPermission.denied) p = await Geolocator.requestPermission();
+      Position pos = await Geolocator.getCurrentPosition();
+      double lat1 = pos.latitude * 3.14159 / 180;
+      double lon1 = pos.longitude * 3.14159 / 180;
+      double lat2 = 21.4225 * 3.14159 / 180;
+      double lon2 = 39.8262 * 3.14159 / 180;
+      double dLon = lon2 - lon1;
+      double y = Math.sin(dLon);
+      double x = Math.cos(lat1) * Math.tan(lat2) - Math.sin(lat1) * Math.cos(dLon);
+      double brng = Math.atan2(y, x) * 180 / 3.14159;
+      if (mounted) setState(() => qibla = (brng + 360) % 360);
+    } catch (e) {
+      if (mounted) setState(() => qibla = 66.0);
+    }
+    Compass.events?.listen((e) {
+      if (mounted) setState(() => heading = e.heading);
+    });
+  }
+  @override
+  Widget build(BuildContext context) {
+    final rotation = qibla != null && heading != null ? (qibla! - heading!) : 0.0;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Qibla'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('Direction de la Kaaba', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Ayorou, Niger', style: TextStyle(color: Colors.grey)),
+            const SizedBox(height: 20),
+            Container(
+              width: 260,
+              height: 260,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white, boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)]),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Transform.rotate(angle: rotation * 3.14159 / 180, child: const Icon(Icons.navigation, size: 120, color: Color(0xFF0B4D3A))),
+                  const Positioned(top: 12, child: Text('N', style: TextStyle(fontWeight: FontWeight.bold))),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(qibla == null ? 'Calcul...' : '${qibla!.toStringAsFixed(1)}° depuis le Nord', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))),
+            const SizedBox(height: 10),
+            const Padding(padding: EdgeInsets.symmetric(horizontal: 24), child: Text('Tourne ton téléphone jusqu\'à ce que la flèche pointe vers le haut. C\'est la direction de la Mecque.', textAlign: TextAlign.center)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+class InvocationsPage extends StatefulWidget {
+  const InvocationsPage({super.key});
+  @override
+  State<InvocationsPage> createState() => _InvocationsPageState();
+}
+class _InvocationsPageState extends State<InvocationsPage> {
+  String filtre = 'Tous';
+  final List<Map<String,String>> duas = [
+    {'cat':'Matin','titre':'Invocation du matin','ar':'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ','fr':'Nous voici au matin, et la royauté appartient à Allah. Louange à Allah, il n\'y a de divinité qu\'Allah, Unique sans associé.','source':'Muslim'},
+    {'cat':'Matin','titre':'Ayat Al-Kursi','ar':'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ','fr':'Allah, point de divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même.','source':'Sourate Al-Baqara 255'},
+    {'cat':'Repas','titre':'Avant de manger','ar':'بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ','fr':'Au nom d\'Allah et par la bénédiction d\'Allah.','source':'Abu Dawud'},
+    {'cat':'Repas','titre':'Après avoir mangé','ar':'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا','fr':'Louange à Allah qui nous a nourris et abreuvés.','source':'Tirmidhi'},
+    {'cat':'Sommeil','titre':'Avant de dormir','ar':'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا','fr':'En Ton nom, Ô Allah, je meurs et je vis.','source':'Bukhari'},
+    {'cat':'Sommeil','titre':'En se réveillant','ar':'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا','fr':'Louange à Allah qui nous a fait revivre après nous avoir fait mourir.','source':'Bukhari'},
+    {'cat':'Voyage','titre':'Invocation du voyage','ar':'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا','fr':'Gloire à Celui qui a mis ceci à notre service, alors que nous n\'étions pas capables de le dompter.','source':'Coran 43:13'},
+    {'cat':'Quotidien','titre':'En entrant à la maison','ar':'بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا','fr':'Au nom d\'Allah nous entrons, et au nom d\'Allah nous sortons.','source':'Abu Dawud'},
+    {'cat':'Quotidien','titre':'En sortant de la maison','ar':'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ','fr':'Au nom d\'Allah, je place ma confiance en Allah. Il n\'y a de force et de puissance qu\'en Allah.','source':'Abu Dawud'},
+    {'cat':'Quotidien','titre':'Pour ses parents','ar':'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا','fr':'Seigneur, fais-leur miséricorde comme ils m\'ont élevé tout petit.','source':'Coran 17:24'},
+  ];
+  @override
+  Widget build(BuildContext context) {
+    final cats = ['Tous','Matin','Repas','Sommeil','Voyage','Quotidien'];
+    final liste = filtre == 'Tous' ? duas : duas.where((d) => d['cat'] == filtre).toList();
+    return Scaffold(
+      appBar: AppBar(title: const Text('Invocations'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: Column(children: [
+        SizedBox(height: 52, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.all(8), children: cats.map((c) {
+          final actif = c == filtre;
+          return Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text(c), selected: actif, selectedColor: const Color(0xFF0B4D3A), labelStyle: TextStyle(color: actif ? Colors.white : Colors.black), onSelected: (_) => setState(() => filtre = c)));
+        }).toList())),
+        Expanded(child: ListView.builder(padding: const EdgeInsets.all(16), itemCount: liste.length,
+    class CalendarPage extends StatefulWidget {
+  const CalendarPage({super.key});
+  @override
+  State<CalendarPage> createState() => _CalendarPageState();
+}
+class _CalendarPageState extends State<CalendarPage> {
+  DateTime mois = DateTime(DateTime.now().year, DateTime.now().month, 1);
+  String hijri = 'Chargement...';
+  final Map<String,String> fetes = {
+    '2026-2-17':'Ramadan',
+    '2026-3-20':'Aïd Fitr',
+    '2026-5-27':'Aïd Adha',
+    '2026-6-16':'An Hijri',
+    '2026-6-26':'Achoura',
+    '2026-8-26':'Mawlid',
+    '2027-2-6':'Ramadan',
+  };
+  @override
+  void initState() { super.initState(); _loadHijri(); }
+  Future<void> _loadHijri() async {
+    try {
+      final now = DateTime.now();
+      final res = await http.get(Uri.parse('https://api.aladhan.com/v1/gToH/${now.day}-${now.month}-${now.year}')).timeout(const Duration(seconds: 5));
+      if (res.statusCode == 200) {
+        final d = jsonDecode(res.body)['data']['hijri'];
+        if (mounted) setState(() => hijri = '${d['day']} ${d['month']['en']} ${d['year']} AH');
+      }
+    } catch (e) { if (mounted) setState(() => hijri = 'Connecte-toi une fois pour voir Hijri'); }
+  }
+  @override
+  Widget build(BuildContext context) {
+    final nomsMois = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+    final premier = DateTime(mois.year, mois.month, 1);
+    final debut = (premier.weekday + 6) % 7;
+    final joursDansMois = DateTime(mois.year, mois.month + 1, 0).day;
+    final auj = DateTime.now();
+    return Scaffold(
+      appBar: AppBar(title: const Text('Calendrier'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: Column(children: [
+        Container(padding: const EdgeInsets.all(16), color: const Color(0xFF0B4D3A), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          IconButton(icon: const Icon(Icons.arrow_back_ios, color: Colors.white), onPressed: () => setState(() => mois = DateTime(mois.year, mois.month - 1, 1))),
+          Column(children: [Text('${nomsMois[mois.month-1]} ${mois.year}', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)), Text(hijri, style: const TextStyle(color: Colors.white70, fontSize: 12))]),
+          IconButton(icon: const Icon(Icons.arrow_forward_ios, color: Colors.white), onPressed: () => setState(() => mois = DateTime(mois.year, mois.month + 1, 1))),
+        ])),
+        Padding(padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: ['LUN','MAR','MER','JEU','VEN','SAM','DIM'].map((j) => Text(j, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.grey, fontSize: 12))).toList())),
+        Expanded(child: GridView.builder(padding: const EdgeInsets.all(8), gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 7, mainAxisSpacing: 6, crossAxisSpacing: 6), itemCount: debut + joursDansMois, itemBuilder: (context, i) {
+          if (i < debut) return const SizedBox();
+          final jour = i - debut + 1;
+          final key = '${mois.year}-${mois.month}-$jour';
+          final estFete = fetes.containsKey(key);
+          final estAuj = auj.year == mois.year && auj.month == mois.month && auj.day == jour;
+          return Container(decoration: BoxDecoration(color: estFete ? const Color(0xFF0B4D3A) : estAuj ? const Color(0xFFE6F2ED) : Colors.white, borderRadius: BorderRadius.circular(12), border: estAuj ? Border.all(color: const Color(0xFF0B4D3A), width: 2) : null), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Text('$jour', style: TextStyle(fontWeight: FontWeight.bold, color: estFete ? Colors.white : Colors.black)), if (estFete) Text(fetes[key]!, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 7))]));
+        })),
+        Padding(padding: const EdgeInsets.all(16), child: Row(children: [Container(width: 16, height: 16, decoration: BoxDecoration(color: const Color(0xFF0B4D3A), borderRadius: BorderRadius.circular(4))), const SizedBox(width: 8), const Text('Fête islamique', style: TextStyle(fontSize: 12))])),
+      ]),
+    );
+  }
+}                                  
 class TajwidPage extends StatelessWidget { const TajwidPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Tajwid','Cours de Tajwid complet'); } }
 class MosquePage extends StatelessWidget { const MosquePage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Mosquées','Mosquées près de toi'); } }
 class CounterPage extends StatelessWidget { const CounterPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Compteur','Tasbih - Compteur de Dhikr'); } }
