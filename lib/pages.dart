@@ -32,7 +32,78 @@ class HomePage extends StatelessWidget {
                       ],
                     ),
                   ),
-                               const SizedBox(height: 18),
+                                  ),
+                  IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none, color: AppTheme.green)),
+                  IconButton(onPressed: () {}, icon: const Icon(Icons.settings, color: AppTheme.green)),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Assalamu Alaikum,', style: TextStyle(color: Colors.grey, fontSize: 13)),
+                        Text('Bonjour', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                    child: const Row(
+                      children: [
+                        Icon(Icons.location_on, color: AppTheme.gold, size: 18),
+                        SizedBox(width: 4),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Paris', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                            Text('France', style: TextStyle(color: Colors.grey, fontSize: 11)),
+                          ],
+                        ),
+                        Icon(Icons.keyboard_arrow_down, size: 16),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(color: AppTheme.green, borderRadius: BorderRadius.circular(22)),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Vendredi 20 Juin 2026\n27 Dhul-Hijjah 1447H', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                    SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Prochaine prière', style: TextStyle(color: Colors.white70, fontSize: 13)),
+                              Text('Maghrib', style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.bold)),
+                            ],
+                          ),
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text('dans', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                            Text('02:14:36', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                            Text('Il reste', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),             
+              const SizedBox(height: 18),
               const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
