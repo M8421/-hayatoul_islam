@@ -168,7 +168,6 @@ class FiqhPage extends StatelessWidget {
     // ignore: deprecated_member_use
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
-}
   @override
   Widget build(BuildContext context) {
     final livres = [
