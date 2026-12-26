@@ -58,8 +58,8 @@ class HomePage extends StatelessWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Paris', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-                            Text('France', style: TextStyle(color: Colors.grey, fontSize: 11)),
+                            Text('Niamey', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                            Text('Niger', style: TextStyle(color: Colors.grey, fontSize: 11)),
                           ],
                         ),
                         Icon(Icons.keyboard_arrow_down, size: 16),
@@ -115,11 +115,11 @@ class HomePage extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    _prayerBig('Fajr', '04:12', '05:00', false),
-                    _prayerBig('Dhuhr', '13:38', '04:12', false),
-                    _prayerBig('Asr', '17:52', '04:12', false),
-                    _prayerBig('Maghrib', '21:42', 'En cours', true),
-                    _prayerBig('Isha', '23:15', '05:00', false),
+                    _prayerBig('Fajr', '05:30', '05:00', false),
+                    _prayerBig('Dhuhr', '13:20', '04:12', false),
+                    _prayerBig('Asr', '16:07', '04:12', false),
+                    _prayerBig('Maghrib', '19:00', 'En cours', true),
+                    _prayerBig('Isha', '20:05', '05:00', false),
                   ],
                 ),
               ),
