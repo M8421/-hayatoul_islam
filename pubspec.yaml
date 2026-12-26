@@ -32,11 +32,3 @@ flutter:
   assets:
     - assets/azan.mp3
     - assets/logo_hayatoul.webp
-
-  fonts:
-    - family: Amiri
-      fonts:
-        - asset: assets/fonts/Amiri-Regular.ttf
-    - family: ScheherazadeNew
-      fonts:
-        - asset: assets/fonts/ScheherazadeNew-Regular.ttf
