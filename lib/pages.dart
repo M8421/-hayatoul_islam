@@ -542,27 +542,9 @@ class _QiblaPageState extends State<QiblaPage> {
     super.initState();
     _init();
   }
-  Future<void> _init() async {
-    try {
-      LocationPermission p = await Geolocator.checkPermission();
-      if (p == LocationPermission.denied) p = await Geolocator.requestPermission();
-      Position pos = await Geolocator.getCurrentPosition();
-      double lat1 = pos.latitude * 3.14159 / 180;
-      double lon1 = pos.longitude * 3.14159 / 180;
-      double lat2 = 21.4225 * 3.14159 / 180;
-      double lon2 = 39.8262 * 3.14159 / 180;
-      double dLon = lon2 - lon1;
-      double y = Math.sin(dLon);
-      double x = Math.cos(lat1) * Math.tan(lat2) - Math.sin(lat1) * Math.cos(dLon);
-      double brng = Math.atan2(y, x) * 180 / 3.14159;
-      if (mounted) setState(() => qibla = (brng + 360) % 360);
-    } catch (e) {
-      if (mounted) setState(() => qibla = 66.0);
-    }
-    Compass.events?.listen((e) {
-      if (mounted) setState(() => heading = e.heading);
-    });
-  }
+ Future<void> _init() async {
+  if (mounted) setState(() => qibla = 66.0);
+} 
   @override
   Widget build(BuildContext context) {
     final rotation = qibla != null && heading != null ? (qibla! - heading!) : 0.0;
