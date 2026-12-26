@@ -166,19 +166,28 @@ class HomePage extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0,
-        selectedItemColor: AppTheme.green,
-        unselectedItemColor: Colors.grey,
-        type: BottomNavigationBarType.fixed,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
-          BottomNavigationBarItem(icon: Icon(Icons.mosque), label: 'Prière'),
-          BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Coran'),
-          BottomNavigationBarItem(icon: Icon(Icons.bookmark_border), label: 'Favoris'),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profil'),
-        ],
-      ),
+    bottomNavigationBar: BottomNavigationBar(
+  currentIndex: 0,
+  selectedItemColor: AppTheme.green,
+  unselectedItemColor: Colors.grey,
+  type: BottomNavigationBarType.fixed,
+  onTap: (i) {
+    if (i == 0) return;
+    Widget? page;
+    if (i == 1) page = PrayerTimesPage();
+    if (i == 2) page = QuranPage();
+    if (i == 3) page = FavoritesPage();
+    if (i == 4) page = ProfilePage();
+    if (page != null) Navigator.push(context, MaterialPageRoute(builder: (_) => page!));
+  },
+  items: const [
+    BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
+    BottomNavigationBarItem(icon: Icon(Icons.mosque), label: 'Prière'),
+    BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Coran'),
+    BottomNavigationBarItem(icon: Icon(Icons.bookmark_border), label: 'Favoris'),
+    BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profil'),
+  ],
+),  
     );
   }
   Widget _prayerBig(String name, String time, String sub, bool active) {
@@ -825,5 +834,28 @@ class _SimplePage extends StatelessWidget {
       appBar: AppBar(title: Text(title), backgroundColor: AppTheme.green, foregroundColor: Colors.white),
       body: Center(child: Padding(padding: const EdgeInsets.all(20), child: Text(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16)))),
     );
+  }
+}
+
+class PrayerTimesPage extends StatelessWidget {
+  const PrayerTimesPage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final prieres = {'Fajr':'05:15','Lever':'06:35','Dhuhr':'12:30','Asr':'15:45','Maghrib':'18:35','Isha':'19:50'};
+    return Scaffold(appBar: AppBar(title: const Text('Horaires de Prière'), backgroundColor: AppTheme.green, foregroundColor: Colors.white), body: ListView(children: prieres.entries.map((e) => ListTile(leading: const Icon(Icons.mosque, color: Color(0xFF0B4D3A)), title: Text(e.key, style: const TextStyle(fontWeight: FontWeight.bold)), trailing: Text(e.value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)))).toList()));
+  }
+}
+class FavoritesPage extends StatelessWidget {
+  const FavoritesPage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(appBar: AppBar(title: const Text('Favoris'), backgroundColor: AppTheme.green, foregroundColor: Colors.white), body: const Center(child: Padding(padding: EdgeInsets.all(20), child: Text('Pas encore de favoris.\nAppuie sur le coeur dans le Coran pour ajouter ici.', textAlign: TextAlign.center, style: TextStyle(fontSize: 16)))));
+  }
+}
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(appBar: AppBar(title: const Text('Profil'), backgroundColor: AppTheme.green, foregroundColor: Colors.white), body: Padding(padding: const EdgeInsets.all(20), child: Column(children: [const CircleAvatar(radius: 50, backgroundColor: Color(0xFF0B4D3A), child: Icon(Icons.person, size: 60, color: Colors.white)), const SizedBox(height: 16), const Text('Utilisateur', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)), const Text('Ayorou, Niger', style: TextStyle(color: Colors.grey)), const SizedBox(height: 20), ListTile(leading: const Icon(Icons.location_on), title: const Text('Ville'), subtitle: const Text('Ayorou')), ListTile(leading: const Icon(Icons.language), title: const Text('Langue'), subtitle: const Text('Français'))])));
   }
 }
