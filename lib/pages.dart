@@ -677,10 +677,146 @@ class _CalendarPageState extends State<CalendarPage> {
     );
   }
 }                                  
-class TajwidPage extends StatelessWidget { const TajwidPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Tajwid','Cours de Tajwid complet'); } }
-class MosquePage extends StatelessWidget { const MosquePage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Mosquées','Mosquées près de toi'); } }
-class CounterPage extends StatelessWidget { const CounterPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Compteur','Tasbih - Compteur de Dhikr'); } }
-
+  
+  class TajwidPage extends StatefulWidget {
+  const TajwidPage({super.key});
+  @override
+  State<TajwidPage> createState() => _TajwidPageState();
+}
+class _TajwidPageState extends State<TajwidPage> {
+  int index = 0;
+  final List<Map<String,String>> regles = [
+    {'titre':'1. Al-Izhar - La clarté','ar':'إِظْهَار','fr':'Quand après le Noon Sakinah ou Tanwin vient une lettre de la gorge (ء ه ع ح غ خ), on prononce le Noon clairement, sans ghunna.\n\nExemple : مِنْ خَيْرٍ','ex':'مِنْ خَيْرٍ'},
+    {'titre':'2. Al-Idgham - La fusion','ar':'إِدْغَام','fr':'Quand après le Noon vient ي ر م ل و ن, on fusionne les deux lettres. Avec ghunna pour ي ن م و, sans ghunna pour ل ر.\n\nExemple : مَنْ يَعْمَلْ','ex':'مَنْ يَعْمَلْ'},
+    {'titre':'3. Al-Iqlab - La conversion','ar':'إِقْلَاب','fr':'Quand après le Noon vient la lettre ب, on transforme le Noon en Mim avec ghunna.\n\nExemple : مِنْ بَعْدِ','ex':'مِنْ بَعْدِ'},
+    {'titre':'4. Al-Ikhfa - Le camouflage','ar':'إِخْفَاء','fr':'Pour les 15 autres lettres, on cache le Noon, entre Izhar et Idgham, avec ghunna de 2 temps.\n\nExemple : مِنْ شَرِّ','ex':'مِنْ شَرِّ'},
+    {'titre':'5. Al-Madd - L\'allongement','ar':'مَدّ','fr':'Madd Tabii : 2 temps. Madd Muttasil / Munfasil : 4 à 5 temps. Madd Lazim : 6 temps.\n\nExemple : قَالَ - جَاءَ','ex':'قَالَ - جَاءَ'},
+    {'titre':'6. Al-Qalqalah - La résonance','ar':'قَلْقَلَة','fr':'Les lettres ق ط ب ج د, quand elles sont sakinah, on les fait rebondir.\n\nExemple : قُلْ - أَحَدٌ','ex':'قُلْ - أَحَدٌ'},
+    {'titre':'7. Ghunna - Le nasillement','ar':'غُنَّة','fr':'Le son qui sort du nez, 2 temps, pour le Noon et Mim avec Shadda.\n\nExemple : إِنَّ - ثُمَّ','ex':'إِنَّ - ثُمَّ'},
+    {'titre':'8. Tafkhim & Tarqiq','ar':'تَفْخِيم','fr':'Lettres lourdes : خ ص ض غ ط ق ظ - on remplit la bouche. Les autres sont légères.\n\nExemple : خَالِدِينَ','ex':'خَالِدِينَ'},
+  ];
+  @override
+  Widget build(BuildContext context) {
+    final r = regles[index];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Tajwid'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: Column(children: [
+        SizedBox(height: 56, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.all(8), children: List.generate(regles.length, (i) => Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text('${i+1}'), selected: i == index, selectedColor: const Color(0xFF0B4D3A), labelStyle: TextStyle(color: i == index ? Colors.white : Colors.black), onSelected: (_) => setState(() => index = i)))))),
+        Expanded(child: SingleChildScrollView(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Center(child: Text(r['ar']!, style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A)))),
+          const SizedBox(height: 16),
+          Text(r['titre']!, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
+          Text(r['fr']!, style: const TextStyle(fontSize: 16, height: 1.6)),
+          const SizedBox(height: 20),
+          Container(width: double.infinity, padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(16)), child: Text(r['ex']!, textAlign: TextAlign.center, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A)))),
+          const SizedBox(height: 20),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            if (index > 0) ElevatedButton(onPressed: () => setState(() => index--), child: const Text('Précédent')),
+            if (index < regles.length - 1) ElevatedButton(onPressed: () => setState(() => index++), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white), child: const Text('Suivant')),
+          ]),
+        ]))),
+      ]),
+    );
+  }
+}                                       
+class MosquePage extends StatefulWidget {
+  const MosquePage({super.key});
+  @override
+  State<MosquePage> createState() => _MosquePageState();
+}
+class _MosquePageState extends State<MosquePage> {
+  String recherche = '';
+  final List<Map<String,String>> mosquees = [
+    {'nom':'Grande Mosquée d\'Ayorou','lieu':'Centre-ville, Ayorou','desc':'Grande mosquée principale - Prière du Vendredi - Capacité 2000','dist':'Centre'},
+    {'nom':'Mosquée du Marché','lieu':'Marché d\'Ayorou','desc':'Petite mosquée près du marché - 5 prières par jour','dist':'500m'},
+    {'nom':'Mosquée de Tillabéri','lieu':'Tillabéri ville','desc':'Grande mosquée de Tillabéri - Vendredi','dist':'85 km'},
+    {'nom':'Grande Mosquée de Niamey','lieu':'Quartier Plateau, Niamey','desc':'La plus grande du Niger - Vendredi - Capacité 10000','dist':'210 km'},
+    {'nom':'Mosquée de Téra','lieu':'Téra','desc':'Mosquée principale de Téra','dist':'120 km'},
+    {'nom':'Mosquée de Gotheye','lieu':'Gotheye','desc':'Mosquée principale de Gotheye','dist':'70 km'},
+  ];
+  @override
+  Widget build(BuildContext context) {
+    final liste = mosquees.where((m) => m['nom']!.toLowerCase().contains(recherche.toLowerCase()) || m['lieu']!.toLowerCase().contains(recherche.toLowerCase())).toList();
+    return Scaffold(
+      appBar: AppBar(title: const Text('Mosquées à proximité'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: Column(children: [
+        Padding(padding: const EdgeInsets.all(16), child: TextField(decoration: InputDecoration(hintText: 'Rechercher une mosquée...', prefixIcon: const Icon(Icons.search), border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)), filled: true, fillColor: Colors.white), onChanged: (v) => setState(() => recherche = v))),
+        Expanded(child: ListView.builder(padding: const EdgeInsets.symmetric(horizontal: 16), itemCount: liste.length, itemBuilder: (context, i) {
+          final m = liste[i];
+          return Container(margin: const EdgeInsets.only(bottom: 12), padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)), child: Row(children: [
+            Container(width: 56, height: 56, decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(14)), child: const Icon(Icons.mosque, color: Color(0xFF0B4D3A), size: 30)),
+            const SizedBox(width: 12),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(m['nom']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)), Text(m['lieu']!, style: const TextStyle(color: Colors.grey, fontSize: 12)), const SizedBox(height: 4), Text(m['desc']!, style: const TextStyle(fontSize: 12))])),
+            Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: const Color(0xFF0B4D3A), borderRadius: BorderRadius.circular(20)), child: Text(m['dist']!, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold))),
+          ]));
+        })),
+      ]),
+    );
+  }
+}
+class CounterPage extends StatefulWidget {
+  const CounterPage({super.key});
+  @override
+  State<CounterPage> createState() => _CounterPageState();
+}
+class _CounterPageState extends State<CounterPage> {
+  int count = 0;
+  int total = 0;
+  String dhikr = 'SubhanAllah';
+  final Map<String,String> dhikrs = {
+    'SubhanAllah':'سُبْحَانَ اللَّهِ',
+    'Alhamdulillah':'الْحَمْدُ لِلَّهِ',
+    'Allahu Akbar':'اللَّهُ أَكْبَرُ',
+    'Astaghfirullah':'أَسْتَغْفِرُ اللَّهَ',
+    'La ilaha illa Allah':'لَا إِلَهَ إِلَّا اللَّهُ',
+  };
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+  Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (mounted) setState(() {
+      count = prefs.getInt('tasbih_count') ?? 0;
+      total = prefs.getInt('tasbih_total') ?? 0;
+    });
+  }
+  Future<void> _save() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('tasbih_count', count);
+    await prefs.setInt('tasbih_total', total);
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Tasbih'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white, actions: [IconButton(icon: const Icon(Icons.refresh), onPressed: () { setState(() { count = 0; }); _save(); })]),
+      body: Column(children: [
+        SizedBox(height: 56, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.all(8), children: dhikrs.keys.map((k) {
+          final actif = k == dhikr;
+          return Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text(k), selected: actif, selectedColor: const Color(0xFF0B4D3A), labelStyle: TextStyle(color: actif ? Colors.white : Colors.black), onSelected: (_) => setState(() { dhikr = k; count = 0; })));
+        }).toList())),
+        Expanded(child: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Text(dhikrs[dhikr]!, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))),
+          const SizedBox(height: 8),
+          Text(dhikr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 30),
+          Text('$count', style: const TextStyle(fontSize: 72, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))),
+          const Text('Total du jour', style: TextStyle(color: Colors.grey)),
+          Text('$total', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 30),
+          GestureDetector(
+            onTap: () { setState(() { count++; total++; }); _save(); },
+            child: Container(width: 180, height: 180, decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF0B4D3A), boxShadow: [BoxShadow(color: const Color(0xFF0B4D3A).withOpacity(0.3), blurRadius: 20, spreadRadius: 5)]), child: const Center(child: Text('TAP', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold)))),
+          ),
+          const SizedBox(height: 16),
+          const Text('Touche le cercle pour compter', style: TextStyle(color: Colors.grey)),
+        ]))),
+      ]),
+    );
+  }
+}
 class _SimplePage extends StatelessWidget {
   final String title; final String text;
   const _SimplePage(this.title, this.text);
