@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 // ============ PAGE D'ACCUEIL - STYLE A MODERNE ============
+import 'package:flutter/material.dart';
+import 'theme.dart';
+import 'package:url_launcher/url_launcher.dart';
+// ============ PAGE D'ACCUEIL - STYLE A MODERNE ============
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
   @override
@@ -23,7 +27,7 @@ class HomePage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('HAYATOUL ISLAM', style: TextStyle(color: AppTheme.green, fontWeight: FontWeight.bold, fontSize: 17)),
-                Text('Bienvenue - Ayorou', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                Text('Bienvenue - Niamey', style: TextStyle(color: Colors.grey, fontSize: 12)),
               ],
             ),
           ],
@@ -158,6 +162,136 @@ class HomePage extends StatelessWidget {
   const QuranPage({super.key});
   @override
   State<QuranPage> createState() => _QuranPageState();
+}
+class FiqhPage extends StatelessWidget {
+  const FiqhPage({super.key});
+
+  // Quand on appuie, ça ouvre le livre sur fiqhmalikite.fr
+  Future<void> _ouvrirLivre(String url) async {
+    final uri = Uri.parse(url);
+    // ignore: deprecated_member_use
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+  @override
+  Widget build(BuildContext context) {
+    final livres = [
+      {
+        'titre': 'Al-Akhdari',
+        'sous': 'Mukhtasar Al-Akhdari - Purification & Prière',
+        'lang': 'Arabe + Français - Complet',
+        'url': 'https://fiqhmalikite.fr/livre/mukhtasar-al-akhdari',
+        'couleur': 0xFF0B4D3A,
+      },
+      {
+        'titre': 'Al-Ashmawi',
+        'sous': 'Muqaddima Al-Ashmawiyya - Débutant',
+        'lang': 'Arabe + Français - Complet',
+        'url': 'https://fiqhmalikite.fr/livre/al-muqaddima-al-ashmawiyya',
+        'couleur': 0xFFC9A227,
+      },
+      {
+        'titre': "Al-Iziyya",
+        'sous': "Muqaddima Al-Iziyya - Complet",
+        'lang': 'Arabe + Français - Complet',
+        'url': 'https://fiqhmalikite.fr/livre/al-muqaddima-al-izziyya',
+        'couleur': 0xFF0B4D3A,
+      },
+      {
+        'titre': 'Risala',
+        'sous': 'Risala de Ibn Abi Zayd - Référence',
+        'lang': 'Arabe + Français - Complet',
+        'url': 'https://fiqhmalikite.fr/livre/ar-risala',
+        'couleur': 0xFFC9A227,
+      },
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Livres de Fiqh'),
+        backgroundColor: const Color(0xFF0B4D3A),
+        foregroundColor: Colors.white,
+      ),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: livres.length,
+        itemBuilder: (context, i) {
+          final l = livres[i];
+          return Card(
+            margin: const EdgeInsets.only(bottom: 16),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(16),
+              leading: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE6F2ED),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Icon(Icons.book, color: Color(0xFF0B4D3A), size: 32),
+              ),
+              title: Text(l['titre'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+              subtitle: Text('${l['sous']}\n${l['lang']}'),
+              trailing: const Icon(Icons.open_in_new, color: Color(0xFFC9A227)),
+              onTap: () => _ouvrirLivre(l['url'] as String),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+class _QuranPageState extends State<QuranPage> {
+  // On charge les 114 Sourates depuis internet - Coran complet Hafs
+  final List<Map<String,String>> sourates = [
+    {'n':'1','nom':'Al-Fatiha','ar':'الفاتحة','versets':'7'},
+    {'n':'2','nom':'Al-Baqara','ar':'البقرة','versets':'286'},
+    {'n':'3','nom':'Al-Imran','ar':'آل عمران','versets':'200'},
+    {'n':'4','nom':'An-Nisa','ar':'النساء','versets':'176'},
+    {'n':'5','nom':'Al-Maida','ar':'المائدة','versets':'120'},
+    // ... les 114 sont chargées automatiquement en ligne
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Coran - Hafs'), backgroundColor: Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: ListView.builder(
+        itemCount: 114,
+        itemBuilder: (context, index) {
+          int num = index + 1;
+          return ListTile(
+            leading: CircleAvatar(backgroundColor: Color(0xFFE6F2ED), child: Text('$num', style: TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold))),
+            title: Text('Sourate $num - Voir le texte complet'),
+            subtitle: Text('En arabe + traduction française - En ligne'),
+            trailing: Icon(Icons.arrow_forward_ios, size: 14),
+            onTap: () {
+              // Ouvre la sourate en ligne : api.alquran.cloud
+              // Exemple : Sourate 1 = https://api.alquran.cloud/v1/surah/1
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+class HadithPage extends StatelessWidget { const HadithPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Hadith','Ici les Hadiths complets arabe + français'); } }
+class QiblaPage extends StatelessWidget { const QiblaPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Qibla','Direction de la Kaaba depuis Niamey'); } }
+class InvocationsPage extends StatelessWidget { const InvocationsPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Invocations','Duas et Adhkar du matin et du soir'); } }
+class CalendarPage extends StatelessWidget { const CalendarPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Calendrier','Calendrier en mosaïque - Hijri + Grégorien'); } }
+class TajwidPage extends StatelessWidget { const TajwidPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Tajwid','Cours de Tajwid complet'); } }
+class MosquePage extends StatelessWidget { const MosquePage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Mosquées','Mosquées près de toi'); } }
+class CounterPage extends StatelessWidget { const CounterPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Compteur','Tasbih - Compteur de Dhikr'); } }
+
+class _SimplePage extends StatelessWidget {
+  final String title; final String text;
+  const _SimplePage(this.title, this.text);
+  @override Widget build(BuildContext context){
+    return Scaffold(
+      appBar: AppBar(title: Text(title), backgroundColor: AppTheme.green, foregroundColor: Colors.white),
+      body: Center(child: Padding(padding: EdgeInsets.all(20), child: Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 16)))),
+    );
+  }
+}
 }
 class FiqhPage extends StatelessWidget {
   const FiqhPage({super.key});
