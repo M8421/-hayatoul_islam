@@ -396,7 +396,127 @@ class FiqhPage extends StatelessWidget {
     );
   }
 }
-class HadithPage extends StatelessWidget { const HadithPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Hadith','Ici les Hadiths complets arabe + français'); } }
+class HadithPage extends StatefulWidget {
+  const HadithPage({super.key});
+  @override
+  State<HadithPage> createState() => _HadithPageState();
+}
+
+class _HadithPageState extends State<HadithPage> {
+  String filtre = 'Tous';
+  final List<Map<String, String>> hadiths = [
+    {
+      'calife': 'Omar ibn Al-Khattab',
+      'titre': 'Les actes ne valent que par les intentions',
+      'ar': 'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ',
+      'fr': 'Les actes ne valent que par les intentions. Chacun aura selon ce qu\'il a eu comme intention.',
+      'source': 'Bukhari n°1 - Muslim n°1907',
+    },
+    {
+      'calife': 'Abou Bakr As-Siddiq',
+      'titre': 'Ne méprise pas le bien',
+      'ar': 'لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا',
+      'fr': 'Ne méprise aucune bonne action, même si c\'est de rencontrer ton frère avec un visage souriant.',
+      'source': 'Muslim n°2626',
+    },
+    {
+      'calife': 'Othman ibn Affan',
+      'titre': 'Le meilleur d\'entre vous',
+      'ar': 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',
+      'fr': 'Le meilleur d\'entre vous est celui qui apprend le Coran et l\'enseigne.',
+      'source': 'Bukhari n°5027',
+    },
+    {
+      'calife': 'Ali ibn Abi Talib',
+      'titre': 'La science est meilleure que l\'argent',
+      'ar': 'الْعِلْمُ خَيْرٌ مِنَ الْمَالِ',
+      'fr': 'La science est meilleure que l\'argent. La science te protège, alors que c\'est toi qui protèges l\'argent.',
+      'source': 'Parole de Ali - rapportée par Ibn Abdel Barr',
+    },
+    {
+      'calife': 'Abou Bakr As-Siddiq',
+      'titre': 'Restez fermes sur la vérité',
+      'ar': 'الصِّدْقُ أَمَانَةٌ وَالْكَذِبُ خِيَانَةٌ',
+      'fr': 'La véracité est un dépôt, et le mensonge est une trahison.',
+      'source': 'Parole d\'Abou Bakr - Histoire des Califes',
+    },
+    {
+      'calife': 'Omar ibn Al-Khattab',
+      'titre': 'Juge-toi toi-même',
+      'ar': 'حَاسِبُوا أَنْفُسَكُمْ قَبْلَ أَنْ تُحَاسَبُوا',
+      'fr': 'Jugez-vous vous-mêmes avant d\'être jugés, et pesez vos actes avant qu\'ils soient pesés.',
+      'source': 'Parole d\'Omar - Tirmidhi',
+    },
+    {
+      'calife': 'Othman ibn Affan',
+      'titre': 'La pudeur est de la foi',
+      'ar': 'الْحَيَاءُ مِنَ الْإِيمَانِ',
+      'fr': 'La pudeur fait partie de la foi. Othman était connu pour sa grande pudeur.',
+      'source': 'Bukhari - Muslim',
+    },
+    {
+      'calife': 'Ali ibn Abi Talib',
+      'titre': 'Le silence est une sagesse',
+      'ar': 'إِذَا تَمَّ الْعَقْلُ نَقَصَ الْكَلَامُ',
+      'fr': 'Quand l\'intelligence est complète, la parole diminue. Le sage parle peu.',
+      'source': 'Parole de Ali - Nahj Al-Balagha',
+    },
+  ];
+    @override
+  Widget build(BuildContext context) {
+    final filtres = ['Tous', 'Abou Bakr As-Siddiq', 'Omar ibn Al-Khattab', 'Othman ibn Affan', 'Ali ibn Abi Talib'];
+    final liste = filtre == 'Tous' ? hadiths : hadiths.where((h) => h['calife'] == filtre).toList();
+    return Scaffold(
+      appBar: AppBar(title: const Text('Hadiths des 4 Califes'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: Column(
+        children: [
+          SizedBox(
+            height: 52,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.all(8),
+              children: filtres.map((f) {
+                final actif = f == filtre;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(label: Text(f == 'Tous' ? 'Tous' : f.split(' ')[0] + ' ' + f.split(' ')[1]), selected: actif, selectedColor: const Color(0xFF0B4D3A), labelStyle: TextStyle(color: actif ? Colors.white : Colors.black), onSelected: (_) => setState(() => filtre = f)),
+                );
+              }).toList(),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: liste.length,
+              itemBuilder: (context, i) {
+                final h = liste[i];
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 16),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(children: [Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(20)), child: Text(h['calife']!, style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold, fontSize: 12))]),
+                      const SizedBox(height: 10),
+                      Text(h['titre']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      const SizedBox(height: 10),
+                      Text(h['ar']!, textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))),
+                      const SizedBox(height: 10),
+                      Text(h['fr']!, style: const TextStyle(fontSize: 14)),
+                      const SizedBox(height: 8),
+                      Text(h['source']!, style: const TextStyle(color: Colors.grey, fontSize: 11, fontStyle: FontStyle.italic)),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 class QiblaPage extends StatelessWidget { const QiblaPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Qibla','Direction de la Kaaba depuis Niamey'); } }
 class InvocationsPage extends StatelessWidget { const InvocationsPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Invocations','Duas et Adhkar du matin et du soir'); } }
 class CalendarPage extends StatelessWidget { const CalendarPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Calendrier','Calendrier en mosaïque - Hijri + Grégorien'); } }
