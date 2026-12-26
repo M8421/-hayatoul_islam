@@ -396,29 +396,6 @@ class FiqhPage extends StatelessWidget {
     );
   }
 }
-
-class _QuranPageState extends State<QuranPage> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Coran - Hafs'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
-      body: ListView.builder(
-        itemCount: 114,
-        itemBuilder: (context, index) {
-          int num = index + 1;
-          return ListTile(
-            leading: CircleAvatar(backgroundColor: const Color(0xFFE6F2ED), child: Text('$num', style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold))),
-            title: Text('Sourate $num - Voir le texte complet'),
-            subtitle: const Text('En arabe + traduction française - En ligne'),
-            trailing: const Icon(Icons.arrow_forward_ios, size: 14),
-            onTap: () {},
-          );
-        },
-      ),
-    );
-  }
-}
-
 class HadithPage extends StatelessWidget { const HadithPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Hadith','Ici les Hadiths complets arabe + français'); } }
 class QiblaPage extends StatelessWidget { const QiblaPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Qibla','Direction de la Kaaba depuis Niamey'); } }
 class InvocationsPage extends StatelessWidget { const InvocationsPage({super.key}); @override Widget build(BuildContext c){ return _SimplePage('Invocations','Duas et Adhkar du matin et du soir'); } }
