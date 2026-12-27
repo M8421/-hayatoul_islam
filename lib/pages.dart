@@ -9,6 +9,9 @@ import 'package:flutter_compass/flutter_compass.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:quran/quran.dart' as quran;
+import 'package:adhan/adhan.dart' as adhan;
+import 'package:intl/intl.dart';
+import 'package:hijri/hijri_calendar.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -318,122 +321,61 @@ class FiqhPage extends StatelessWidget {
 }
 class HadithPage extends StatefulWidget {
   const HadithPage({super.key});
-  @override
-  State<HadithPage> createState() => _HadithPageState();
+  @override State<HadithPage> createState() => _HadithPageState();
 }
-
 class _HadithPageState extends State<HadithPage> {
   String filtre = 'Tous';
   final List<Map<String, String>> hadiths = [
-    {
-      'calife': 'Omar ibn Al-Khattab',
-      'titre': 'Les actes ne valent que par les intentions',
-      'ar': 'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ',
-      'fr': 'Les actes ne valent que par les intentions. Chacun aura selon ce qu\'il a eu comme intention.',
-      'source': 'Bukhari n°1 - Muslim n°1907',
-    },
-    {
-      'calife': 'Abou Bakr As-Siddiq',
-      'titre': 'Ne méprise pas le bien',
-      'ar': 'لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا',
-      'fr': 'Ne méprise aucune bonne action, même si c\'est de rencontrer ton frère avec un visage souriant.',
-      'source': 'Muslim n°2626',
-    },
-    {
-      'calife': 'Othman ibn Affan',
-      'titre': 'Le meilleur d\'entre vous',
-      'ar': 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',
-      'fr': 'Le meilleur d\'entre vous est celui qui apprend le Coran et l\'enseigne.',
-      'source': 'Bukhari n°5027',
-    },
-    {
-      'calife': 'Ali ibn Abi Talib',
-      'titre': 'La science est meilleure que l\'argent',
-      'ar': 'الْعِلْمُ خَيْرٌ مِنَ الْمَالِ',
-      'fr': 'La science est meilleure que l\'argent. La science te protège, alors que c\'est toi qui protèges l\'argent.',
-      'source': 'Parole de Ali - rapportée par Ibn Abdel Barr',
-    },
-    {
-      'calife': 'Abou Bakr As-Siddiq',
-      'titre': 'Restez fermes sur la vérité',
-      'ar': 'الصِّدْقُ أَمَانَةٌ وَالْكَذِبُ خِيَانَةٌ',
-      'fr': 'La véracité est un dépôt, et le mensonge est une trahison.',
-      'source': 'Parole d\'Abou Bakr - Histoire des Califes',
-    },
-    {
-      'calife': 'Omar ibn Al-Khattab',
-      'titre': 'Juge-toi toi-même',
-      'ar': 'حَاسِبُوا أَنْفُسَكُمْ قَبْلَ أَنْ تُحَاسَبُوا',
-      'fr': 'Jugez-vous vous-mêmes avant d\'être jugés, et pesez vos actes avant qu\'ils soient pesés.',
-      'source': 'Parole d\'Omar - Tirmidhi',
-    },
-    {
-      'calife': 'Othman ibn Affan',
-      'titre': 'La pudeur est de la foi',
-      'ar': 'الْحَيَاءُ مِنَ الْإِيمَانِ',
-      'fr': 'La pudeur fait partie de la foi. Othman était connu pour sa grande pudeur.',
-      'source': 'Bukhari - Muslim',
-    },
-    {
-      'calife': 'Ali ibn Abi Talib',
-      'titre': 'Le silence est une sagesse',
-      'ar': 'إِذَا تَمَّ الْعَقْلُ نَقَصَ الْكَلَامُ',
-      'fr': 'Quand l\'intelligence est complète, la parole diminue. Le sage parle peu.',
-      'source': 'Parole de Ali - Nahj Al-Balagha',
-    },
+    {'theme': 'Foi', 'titre': 'Les intentions', 'ar': 'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ', 'fr': 'Le Prophète ﷺ a dit : « Les actes ne valent que par les intentions. »', 'source': 'Bukhari n°1 - Muslim n°1907'},
+    {'theme': 'Prière', 'titre': 'Priez comme vous m\'avez vu prier', 'ar': 'صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي', 'fr': 'Le Prophète ﷺ a dit : « Priez comme vous m\'avez vu prier. »', 'source': 'Bukhari n°631'},
+    {'theme': 'Coran', 'titre': 'Le meilleur d\'entre vous', 'ar': 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ', 'fr': 'Le Prophète ﷺ a dit : « Le meilleur d\'entre vous est celui qui apprend le Coran et l\'enseigne. »', 'source': 'Bukhari n°5027'},
+    {'theme': 'Purification', 'titre': 'La pureté est la moitié de la foi', 'ar': 'الطُّهُورُ شَطْرُ الْإِيمَانِ', 'fr': 'Le Prophète ﷺ a dit : « La pureté est la moitié de la foi. »', 'source': 'Muslim n°223'},
+    {'theme': 'Ramadan', 'titre': 'Celui qui jeûne Ramadan', 'ar': 'مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ', 'fr': 'Le Prophète ﷺ a dit : « Celui qui jeûne Ramadan avec foi et en espérant la récompense, ses péchés passés lui sont pardonnés. »', 'source': 'Bukhari n°38 - Muslim n°760'},
+    {'theme': 'Jeûne', 'titre': 'Le jeûne est un bouclier', 'ar': 'الصِّيَامُ جُنَّةٌ', 'fr': 'Le Prophète ﷺ a dit : « Le jeûne est un bouclier. Quand l\'un de vous jeûne, qu\'il ne dise pas de gros mots et ne crie pas. »', 'source': 'Bukhari n°1904'},
+    {'theme': 'Aumône', 'titre': 'L\'aumône n\'enlève rien', 'ar': 'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ', 'fr': 'Le Prophète ﷺ a dit : « L\'aumône ne diminue en rien la richesse. »', 'source': 'Muslim n°2588'},
+    {'theme': 'Pèlerinage', 'titre': 'Le Hajj accepté', 'ar': 'الْحَجُّ الْمَبْرُورُ لَيْسَ لَهُ جَزَاءٌ إِلَّا الْجَنَّةُ', 'fr': 'Le Prophète ﷺ a dit : « Le Hajj accepté n\'a pas d\'autre récompense que le Paradis. »', 'source': 'Bukhari n°1773 - Muslim n°1349'},
+    {'theme': 'Patience', 'titre': 'La patience est une lumière', 'ar': 'وَالصَّبْرُ ضِيَاءٌ', 'fr': 'Le Prophète ﷺ a dit : « La patience est une lumière. »', 'source': 'Muslim n°223'},
+    {'theme': 'Repentir', 'titre': 'Allah accepte le repentir', 'ar': 'إِنَّ اللَّهَ يَقْبَلُ تَوْبَةَ الْعَبْدِ مَا لَمْ يُغَرْغِرْ', 'fr': 'Le Prophète ﷺ a dit : « Certes, Allah accepte le repentir du serviteur tant que l\'âme n\'est pas arrivée à la gorge. »', 'source': 'Tirmidhi n°3537'},
+    {'theme': 'Invocation', 'titre': 'L\'invocation est l\'adoration', 'ar': 'الدُّعَاءُ هُوَ الْعِبَادَةُ', 'fr': 'Le Prophète ﷺ a dit : « L\'invocation, c\'est l\'adoration. »', 'source': 'Tirmidhi n°3372'},
+    {'theme': 'Gratitude', 'titre': 'Celui qui ne remercie pas', 'ar': 'مَنْ لَا يَشْكُرِ النَّاسَ لَا يَشْكُرِ اللَّهَ', 'fr': 'Le Prophète ﷺ a dit : « Celui qui ne remercie pas les gens ne remercie pas Allah. »', 'source': 'Tirmidhi n°1954'},
+    {'theme': 'Confiance', 'titre': 'Place ta confiance en Allah', 'ar': 'لَوْ أَنَّكُمْ تَتَوَكَّلُونَ عَلَى اللَّهِ حَقَّ تَوَكُّلِهِ', 'fr': 'Le Prophète ﷺ a dit : « Si vous placiez vraiment votre confiance en Allah, Il vous donnerait votre subsistance comme Il la donne à l\'oiseau qui part le matin le ventre vide et revient le soir le ventre plein. »', 'source': 'Tirmidhi n°2344'},
+    {'theme': 'Crainte d\'Allah', 'titre': 'Crains Allah où que tu sois', 'ar': 'اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ', 'fr': 'Le Prophète ﷺ a dit : « Crains Allah où que tu sois. Fais suivre la mauvaise action par une bonne, elle l\'effacera. Et comporte-toi bien avec les gens. »', 'source': 'Tirmidhi n°1987'},
+    {'theme': 'Amour d\'Allah', 'titre': 'Les plus aimés d\'Allah', 'ar': 'أَحَبُّ النَّاسِ إِلَى اللَّهِ أَنْفَعُهُمْ لِلنَّاسِ', 'fr': 'Le Prophète ﷺ a dit : « Les gens les plus aimés d\'Allah sont les plus utiles aux gens. »', 'source': 'Tabarani'},
+    {'theme': 'Bon comportement', 'titre': 'Je n\'ai été envoyé que...', 'ar': 'إِنَّمَا بُعِثْتُ لِأُتَمِّمَ مَكَارِمَ الْأَخْلَاقِ', 'fr': 'Le Prophète ﷺ a dit : « Je n\'ai été envoyé que pour parfaire les nobles caractères. »', 'source': 'Ahmad n°8952'},
+    {'theme': 'Pudeur', 'titre': 'La pudeur est de la foi', 'ar': 'الْحَيَاءُ مِنَ الْإِيمَانِ', 'fr': 'Le Prophète ﷺ a dit : « La pudeur fait partie de la foi, et la foi est au Paradis. »', 'source': 'Bukhari - Muslim'},
+    {'theme': 'Vérité', 'titre': 'La véracité mène au bien', 'ar': 'عَلَيْكُمْ بِالصِّدْقِ فَإِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ', 'fr': 'Le Prophète ﷺ a dit : « Attachez-vous à la véracité, car la véracité mène au bien, et le bien mène au Paradis. »', 'source': 'Bukhari n°6094 - Muslim n°2607'},
+    {'theme': 'Humilité', 'titre': 'Celui qui s\'humilie pour Allah', 'ar': 'مَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ اللَّهُ', 'fr': 'Le Prophète ﷺ a dit : « Personne ne s\'humilie pour Allah sans qu\'Allah l\'élève. »', 'source': 'Muslim n°2588'},
+    {'theme': 'Générosité', 'titre': 'Le généreux est proche d\'Allah', 'ar': 'السَّخِيُّ قَرِيبٌ مِنَ اللَّهِ', 'fr': 'Le Prophète ﷺ a dit : « Le généreux est proche d\'Allah, proche du Paradis, proche des gens. »', 'source': 'Tirmidhi n°1961'},
+    {'theme': 'Justice', 'titre': 'Les justes seront...', 'ar': 'إِنَّ الْمُقْسِطِينَ عِنْدَ اللَّهِ عَلَى مَنَابِرَ مِنْ نُورٍ', 'fr': 'Le Prophète ﷺ a dit : « Les justes seront auprès d\'Allah sur des chaires de lumière. »', 'source': 'Muslim n°1827'},
+    {'theme': 'Miséricorde', 'titre': 'Celui qui ne fait pas miséricorde', 'ar': 'مَنْ لَا يَرْحَمُ لَا يُرْحَمُ', 'fr': 'Le Prophète ﷺ a dit : « Celui qui ne fait pas miséricorde, on ne lui fera pas miséricorde. »', 'source': 'Bukhari n°5997'},
+    {'theme': 'Pardon', 'titre': 'Pardonne et tu seras pardonné', 'ar': 'ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ', 'fr': 'Le Prophète ﷺ a dit : « Faites miséricorde à ceux qui sont sur terre, Celui qui est au ciel vous fera miséricorde. »', 'source': 'Tirmidhi n°1924'},
+    {'theme': 'Parents', 'titre': 'Le Paradis sous les pieds des mères', 'ar': 'الْجَنَّةُ تَحْتَ أَقْدَامِ الْأُمَّهَاتِ', 'fr': 'Le Prophète ﷺ a dit : « Le Paradis est sous les pieds des mères. »', 'source': 'Nassai n°3104'},
+    {'theme': 'Famille', 'titre': 'Le meilleur envers sa famille', 'ar': 'خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ', 'fr': 'Le Prophète ﷺ a dit : « Le meilleur d\'entre vous est le meilleur envers sa famille. »', 'source': 'Tirmidhi n°3895'},
+    {'theme': 'Mariage', 'titre': 'Ô jeunes, mariez-vous', 'ar': 'يَا مَعْشَرَ الشَّبَابِ مَنِ اسْتَطَاعَ مِنْكُمُ الْبَاءَةَ فَلْيَتَزَوَّجْ', 'fr': 'Le Prophète ﷺ a dit : « Ô jeunes ! Celui d\'entre vous qui en a les moyens, qu\'il se marie. »', 'source': 'Bukhari n°5066 - Muslim n°1400'},
+    {'theme': 'Enfants', 'titre': 'Embrassez vos enfants', 'ar': 'مَنْ لَا يَرْحَمُ صَغِيرَنَا', 'fr': 'Le Prophète ﷺ a dit : « Celui qui ne fait pas miséricorde à nos petits ne fait pas partie de nous. »', 'source': 'Tirmidhi n°1919'},
+    {'theme': 'Voisin', 'titre': 'Jibril et le voisin', 'ar': 'مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ', 'fr': 'Le Prophète ﷺ a dit : « Jibril n\'a cessé de me recommander le voisin au point que j\'ai cru qu\'il allait en faire un héritier. »', 'source': 'Bukhari n°6014'},
+    {'theme': 'Amitié', 'titre': 'L\'homme est sur la religion de son ami', 'ar': 'الْمَرْءُ عَلَى دِينِ خَلِيلِهِ', 'fr': 'Le Prophète ﷺ a dit : « L\'homme est sur la religion de son ami. Que chacun regarde qui il prend pour ami. »', 'source': 'Abou Dawoud n°4833'},
+    {'theme': 'Fraternité', 'titre': 'Aime pour ton frère', 'ar': 'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ', 'fr': 'Le Prophète ﷺ a dit : « Aucun de vous ne croira vraiment jusqu\'à ce qu\'il aime pour son frère ce qu\'il aime pour lui-même. »', 'source': 'Bukhari n°13'},
+    {'theme': 'Orphelin', 'titre': 'Moi et celui qui s\'occupe de l\'orphelin', 'ar': 'أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا', 'fr': 'Le Prophète ﷺ a dit : « Moi et celui qui s\'occupe de l\'orphelin, nous serons au Paradis comme ça. » Et il joignit ses deux doigts.', 'source': 'Bukhari n°5304'},
+    {'theme': 'Pauvre', 'titre': 'Les pauvres entreront avant', 'ar': 'يَدْخُلُ الْفُقَرَاءُ الْجَنَّةَ قَبْلَ الْأَغْنِيَاءِ', 'fr': 'Le Prophète ﷺ a dit : « Les pauvres entreront au Paradis avant les riches de 500 ans. »', 'source': 'Tirmidhi n°2351'},
+    {'theme': 'Malade', 'titre': 'Visite le malade', 'ar': 'عُودُوا الْمَرِيضَ', 'fr': 'Le Prophète ﷺ a dit : « Visitez le malade, nourrissez l\'affamé, libérez le prisonnier. »', 'source': 'Bukhari n°5649'},
+    {'theme': 'Travail', 'titre': 'Allah aime le travail bien fait', 'ar': 'إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ', 'fr': 'Le Prophète ﷺ a dit : « Certes, Allah aime que lorsque l\'un de vous fait un travail, il le fasse avec perfection. »', 'source': 'Tabarani'},
+    {'theme': 'Commerce', 'titre': 'Le commerçant véridique', 'ar': 'التَّاجِرُ الصَّدُوقُ الْأَمِينُ مَعَ النَّبِيِّينَ', 'fr': 'Le Prophète ﷺ a dit : « Le commerçant véridique et honnête sera avec les prophètes, les véridiques et les martyrs. »', 'source': 'Tirmidhi n°1209'},
+    {'theme': 'Science', 'titre': 'Chercher la science', 'ar': 'طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ', 'fr': 'Le Prophète ﷺ a dit : « Chercher la science est une obligation pour chaque musulman. »', 'source': 'Ibn Majah n°224'},
+    {'theme': 'Langue', 'titre': 'Dis du bien ou tais-toi', 'ar': 'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ', 'fr': 'Le Prophète ﷺ a dit : « Celui qui croit en Allah et au Jour Dernier, qu\'il dise du bien ou qu\'il se taise. »', 'source': 'Bukhari n°6018'},
+    {'theme': 'Colère', 'titre': 'Ne te fâche pas', 'ar': 'لَا تَغْضَبْ', 'fr': 'Le Prophète ﷺ a dit : « Ne te fâche pas. »', 'source': 'Bukhari n°6116'},
+    {'theme': 'Mort', 'titre': 'Souvenez-vous de la mort', 'ar': 'أَكْثِرُوا ذِكْرَ هَاذِمِ اللَّذَّاتِ', 'fr': 'Le Prophète ﷺ a dit : « Souvenez-vous beaucoup de celle qui coupe les plaisirs : la mort. »', 'source': 'Tirmidhi n°2307'},
+    {'theme': 'Paradis', 'titre': 'Ce que l\'œil n\'a jamais vu', 'ar': 'فِيهَا مَا لَا عَيْنٌ رَأَتْ وَلَا أُذُنٌ سَمِعَتْ', 'fr': 'Le Prophète ﷺ a dit : « Au Paradis, il y a ce qu\'aucun œil n\'a vu, qu\'aucune oreille n\'a entendu, et qu\'aucun cœur n\'a imaginé. »', 'source': 'Bukhari n°3244 - Muslim n°2824'},
   ];
-    @override
-  Widget build(BuildContext context) {
-    final filtres = ['Tous', 'Abou Bakr As-Siddiq', 'Omar ibn Al-Khattab', 'Othman ibn Affan', 'Ali ibn Abi Talib'];
-    final liste = filtre == 'Tous' ? hadiths : hadiths.where((h) => h['calife'] == filtre).toList();
+  @override Widget build(BuildContext context) {
+    final filtres = ['Tous', ...hadiths.map((h) => h['theme']!).toSet().toList()];
+    final liste = filtre == 'Tous' ? hadiths : hadiths.where((h) => h['theme'] == filtre).toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('Hadiths des 4 Califes'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
-      body: Column(
-        children: [
-          SizedBox(
-            height: 52,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.all(8),
-              children: filtres.map((f) {
-                final actif = f == filtre;
-                return Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(label: Text(f == 'Tous' ? 'Tous' : f.split(' ')[0] + ' ' + f.split(' ')[1]), selected: actif, selectedColor: const Color(0xFF0B4D3A), labelStyle: TextStyle(color: actif ? Colors.white : Colors.black), onSelected: (_) => setState(() => filtre = f)),
-                );
-              }).toList(),
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: liste.length,
-              itemBuilder: (context, i) {
-                final h = liste[i];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [  
-                                         Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(20)), child: Text(h['calife']!, style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold, fontSize: 12))),
-                      const SizedBox(height: 10),
-                      Text(h['titre']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      const SizedBox(height: 10),
-                      Text(h['ar']!, textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))),
-                      const SizedBox(height: 10),
-                      Text(h['fr']!, style: const TextStyle(fontSize: 14)),
-                      const SizedBox(height: 8),
-                      Text(h['source']!, style: const TextStyle(color: Colors.grey, fontSize: 11, fontStyle: FontStyle.italic)),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text('Hadiths - 40 Sujets (${hadiths.length})'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: Column(children: [
+        SizedBox(height: 52, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.all(8), children: filtres.map((f) { final actif = f == filtre; return Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text(f), selected: actif, selectedColor: const Color(0xFF0B4D3A), labelStyle: TextStyle(color: actif ? Colors.white : Colors.black), onSelected: (_) => setState(() => filtre = f))); }).toList())),
+        Expanded(child: ListView.builder(padding: const EdgeInsets.all(16), itemCount: liste.length, itemBuilder: (context, i) { final h = liste[i]; return Container(margin: const EdgeInsets.only(bottom: 16), padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(20)), child: Text(h['theme']!, style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold, fontSize: 12))), const SizedBox(height: 10), Text(h['titre']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), const SizedBox(height: 10), Text(h['ar']!, textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))), const SizedBox(height: 10), Text(h['fr']!, style: const TextStyle(fontSize: 14, height: 1.5)), const SizedBox(height: 8), Text(h['source']!, style: const TextStyle(color: Colors.grey, fontSize: 11, fontStyle: FontStyle.italic))]))); })),
+      ]),
     );
   }
 }
@@ -523,11 +465,7 @@ class _InvocationsPageState extends State<InvocationsPage> {
     );
   }
 }
-    class CalendarPage extends StatefulWidget {
-  const CalendarPage({super.key});
-  @override
-  State<CalendarPage> createState() => _CalendarPageState();
-}
+    
 class _CalendarPageState extends State<CalendarPage> {
   DateTime mois = DateTime(DateTime.now().year, DateTime.now().month, 1);
   String hijri = 'Chargement...';
@@ -542,16 +480,12 @@ class _CalendarPageState extends State<CalendarPage> {
   };
   @override
   void initState() { super.initState(); _loadHijri(); }
-  Future<void> _loadHijri() async {
-    try {
-      final now = DateTime.now();
-      final res = await http.get(Uri.parse('https://api.aladhan.com/v1/gToH/${now.day}-${now.month}-${now.year}')).timeout(const Duration(seconds: 5));
-      if (res.statusCode == 200) {
-        final d = jsonDecode(res.body)['data']['hijri'];
-        if (mounted) setState(() => hijri = '${d['day']} ${d['month']['en']} ${d['year']} AH');
-      }
-    } catch (e) { if (mounted) setState(() => hijri = 'Connecte-toi une fois pour voir Hijri'); }
+  void _loadHijri() {
+  final now = DateTime.now();
+  final h = HijriCalendar.fromDate(now);
+  if (mounted) setState(() => hijri = '${h.hDay} ${h.longMonthName} ${h.hYear} AH');
   }
+  
   @override
   Widget build(BuildContext context) {
     final nomsMois = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
@@ -731,13 +665,60 @@ class _SimplePage extends StatelessWidget {
     );
   }
 }
-
-class PrayerTimesPage extends StatelessWidget {
+class PrayerTimesPage extends StatefulWidget {
   const PrayerTimesPage({super.key});
-  @override
-  Widget build(BuildContext context) {
-    final prieres = {'Fajr':'05:15','Lever':'06:35','Dhuhr':'12:30','Asr':'15:45','Maghrib':'18:35','Isha':'19:50'};
-    return Scaffold(appBar: AppBar(title: const Text('Horaires de Prière'), backgroundColor: AppTheme.green, foregroundColor: Colors.white), body: ListView(children: prieres.entries.map((e) => ListTile(leading: const Icon(Icons.mosque, color: Color(0xFF0B4D3A)), title: Text(e.key, style: const TextStyle(fontWeight: FontWeight.bold)), trailing: Text(e.value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)))).toList()));
+  @override State<PrayerTimesPage> createState() => _PrayerTimesPageState();
+}
+class _PrayerTimesPageState extends State<PrayerTimesPage> {
+  String pays = 'Niger';
+  String ville = 'Ayorou';
+  final Map<String, Map<String, List<double>>> data = {
+    'Niger': {
+      'Ayorou': [14.73, 0.92],
+      'Niamey': [13.51, 2.11],
+      'Dosso': [13.04, 3.19],
+      'Tillabéri': [14.21, 1.45],
+      'Téra': [14.01, 0.75],
+      'Gotheye': [13.85, 1.00],
+    },
+    'Nigeria': {
+      'Sokoto': [13.06, 5.24],
+      'Kano': [12.00, 8.52],
+      'Abuja': [9.08, 7.49],
+    },
+    'Mali': {
+      'Gao': [16.27, -0.04],
+      'Bamako': [12.64, -8.00],
+      'Tombouctou': [16.77, -3.00],
+    },
+    'Burkina Faso': {
+      'Ouagadougou': [12.37, -1.52],
+      'Dori': [14.03, -0.03],
+    },
+  };
+
+  String fmt(DateTime d) => DateFormat('HH:mm').format(d);
+
+  @override Widget build(BuildContext context) {
+    final coords = data[pays]![ville]!;
+    final params = adhan.CalculationMethod.muslim_world_league.getParameters();
+    final pt = adhan.PrayerTimes(adhan.Coordinates(coords[0], coords[1]), adhan.DateComponents.from(DateTime.now()), params);
+    final prieres = {'Fajr': pt.fajr, 'Lever': pt.sunrise, 'Dhuhr': pt.dhuhr, 'Asr': pt.asr, 'Maghrib': pt.maghrib, 'Isha': pt.isha};
+    return Scaffold(
+      appBar: AppBar(title: const Text('Horaires de Prière'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: Column(children: [
+        Padding(padding: const EdgeInsets.all(16), child: Row(children: [
+          Expanded(child: DropdownButton<String>(value: pays, isExpanded: true, items: data.keys.map((p) => DropdownMenuItem(value: p, child: Text(p))).toList(), onChanged: (v) { if (v == null) return; setState(() { pays = v; ville = data[v]!.keys.first; }); })),
+          const SizedBox(width: 12),
+          Expanded(child: DropdownButton<String>(value: ville, isExpanded: true, items: data[pays]!.keys.map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(), onChanged: (v) { if (v == null) return; setState(() => ville = v); })),
+        ])),
+        Text('$ville - $pays', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))),
+        const SizedBox(height: 8),
+        const Text('Méthode : Ligue Islamique Mondiale - Calcul local, sans internet', style: TextStyle(color: Colors.grey, fontSize: 12)),
+        const SizedBox(height: 12),
+        Expanded(child: ListView(children: prieres.entries.map((e) => Card(margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4), child: ListTile(leading: const Icon(Icons.mosque, color: Color(0xFF0B4D3A)), title: Text(e.key, style: const TextStyle(fontWeight: FontWeight.bold)), trailing: Text(fmt(e.value), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold))))).toList())),
+      ]),
+    );
   }
 }
 class FavoritesPage extends StatelessWidget {
