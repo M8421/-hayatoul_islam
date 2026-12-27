@@ -44,7 +44,7 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                   IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none, color: AppTheme.green)),
-                  IconButton(onPressed: () {}, icon: const Icon(Icons.settings, color: AppTheme.green)),
+                  IconButton(onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsPage())); }, icon: const Icon(Icons.settings, color: AppTheme.green)),
                 ],
               ),
               const SizedBox(height: 16),
@@ -150,6 +150,7 @@ class HomePage extends StatelessWidget {
                   _menuCard(context, Icons.favorite, 'Invocations', 'Duas & Adhkar', InvocationsPage()),
                   _menuCard(context, Icons.calendar_month, 'Calendrier', 'Dates & fêtes', CalendarPage()),
                   _menuCard(context, Icons.balance, 'Fiqh', 'Règles & avis', FiqhPage()),
+                  _menuCard(context, Icons.record_voice_over, 'Tajwid', 'Règles de lecture', TajwidPage()),
                 ],
               ),
               const SizedBox(height: 16),
@@ -808,22 +809,71 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 }
 
-class TajwidPage extends StatelessWidget {
+class TajwidPage extends StatefulWidget {
   const TajwidPage({super.key});
+  @override State<TajwidPage> createState() => _TajwidPageState();
+}
+class _TajwidPageState extends State<TajwidPage> {
+  double taille = 24;
+  bool afficherTraduction = true;
+  final regles = [
+    {'titre': '1. Nun Sakinah - Idhar', 'ex': 'مِنْ خَيْرٍ', 'desc': 'Après Nun Sakinah vient : ء ه ع ح غ خ, on prononce clairement.'},
+    {'titre': '2. Idgham avec Ghunna', 'ex': 'مَنْ يَعْمَلْ', 'desc': 'Après Nun Sakinah, si vient : ي ن م و, on fusionne avec ghunna 2 temps.'},
+    {'titre': '3. Iqlab', 'ex': 'مِنْ بَعْدِ', 'desc': 'Si après Nun Sakinah vient ب, on transforme Nun en Mim avec ghunna.'},
+    {'titre': '4. Ikhfa', 'ex': 'مِنْ شَرِّ', 'desc': 'Pour les 15 autres lettres, on cache le Nun avec ghunna.'},
+    {'titre': '5. Mim Sakinah - Ikhfa Shafawi', 'ex': 'هُمْ بِهِ', 'desc': 'Si après Mim Sakinah vient ب, on cache avec ghunna.'},
+    {'titre': '6. Qalqalah', 'ex': 'قُطْبُ جَدٍ', 'desc': 'Lettres : ق ط ب ج د. Quand elles ont soukoun, elles rebondissent.'},
+    {'titre': '7. Madd', 'ex': 'قَالَ - يَقُولُ', 'desc': 'Alif, Waw, Ya après fatha, damma, kasra : on prolonge 2 temps.'},
+    {'titre': '8. Ghunna', 'ex': 'إِنَّ - ثُمَّ', 'desc': 'Nun ou Mim avec shadda : ghunna 2 temps, obligatoire.'},
+  ];
+  final lettres = [
+    {'l': 'ا', 'nom': 'Alif', 'son': 'A', 'sortie': 'Fond de la gorge'},
+    {'l': 'ب', 'nom': 'Ba', 'son': 'B', 'sortie': 'Les 2 lèvres'},
+    {'l': 'ت', 'nom': 'Ta', 'son': 'T', 'sortie': 'Bout de la langue + dents'},
+    {'l': 'ث', 'nom': 'Tha', 'son': 'Th (think)', 'sortie': 'Bout de la langue entre les dents'},
+    {'l': 'ج', 'nom': 'Jim', 'son': 'Dj', 'sortie': 'Milieu de la langue'},
+    {'l': 'ح', 'nom': 'Ha', 'son': 'H profond', 'sortie': 'Milieu de la gorge'},
+    {'l': 'خ', 'nom': 'Kha', 'son': 'Kh (râcler)', 'sortie': 'Fond de la gorge'},
+    {'l': 'د', 'nom': 'Dal', 'son': 'D', 'sortie': 'Bout de la langue + dents'},
+    {'l': 'ذ', 'nom': 'Dhal', 'son': 'Dh (this)', 'sortie': 'Bout de la langue entre les dents'},
+    {'l': 'ر', 'nom': 'Ra', 'son': 'R roulé', 'sortie': 'Bout de la langue'},
+    {'l': 'ز', 'nom': 'Zay', 'son': 'Z', 'sortie': 'Bout de la langue + dents'},
+    {'l': 'س', 'nom': 'Sin', 'son': 'S', 'sortie': 'Bout de la langue + dents'},
+    {'l': 'ش', 'nom': 'Shin', 'son': 'Ch', 'sortie': 'Milieu de la langue'},
+    {'l': 'ص', 'nom': 'Sad', 'son': 'S épais', 'sortie': 'Bout de la langue + dents'},
+    {'l': 'ض', 'nom': 'Dad', 'son': 'D épais', 'sortie': 'Côté de la langue'},
+    {'l': 'ط', 'nom': 'Ta', 'son': 'T épais', 'sortie': 'Bout de la langue + dents'},
+    {'l': 'ظ', 'nom': 'Za', 'son': 'Z épais', 'sortie': 'Bout de la langue entre les dents'},
+    {'l': 'ع', 'nom': 'Ayn', 'son': 'Ayn profond', 'sortie': 'Milieu de la gorge'},
+    {'l': 'غ', 'nom': 'Ghayn', 'son': 'Gh (r)', 'sortie': 'Fond de la gorge'},
+    {'l': 'ف', 'nom': 'Fa', 'son': 'F', 'sortie': 'Lèvre + dents'},
+    {'l': 'ق', 'nom': 'Qaf', 'son': 'Q profond', 'sortie': 'Fond de la langue'},
+    {'l': 'ك', 'nom': 'Kaf', 'son': 'K', 'sortie': 'Fond de la langue'},
+    {'l': 'ل', 'nom': 'Lam', 'son': 'L', 'sortie': 'Bout de la langue'},
+    {'l': 'م', 'nom': 'Mim', 'son': 'M', 'sortie': 'Les 2 lèvres'},
+    {'l': 'ن', 'nom': 'Nun', 'son': 'N', 'sortie': 'Bout de la langue'},
+    {'l': 'و', 'nom': 'Waw', 'son': 'W / Ou', 'sortie': 'Les 2 lèvres rondes'},
+    {'l': 'ه', 'nom': 'Ha', 'son': 'H léger', 'sortie': 'Fond de la gorge'},
+    {'l': 'ي', 'nom': 'Ya', 'son': 'Y / I', 'sortie': 'Milieu de la langue'},
+  ];
   @override Widget build(BuildContext context) {
-    final regles = [
-      {'titre': '1. Nun Sakinah & Tanwin - Idhar', 'ex': 'مِنْ خَيْرٍ - مِنْهُمْ', 'desc': 'Quand après Nun Sakinah vient : ء ه ع ح غ خ, on prononce clairement, sans ghunna.', 'couleur': 0xFF0B4D3A},
-      {'titre': '2. Idgham avec Ghunna', 'ex': 'مَنْ يَعْمَلْ - مِنْ نُورٍ', 'desc': 'Après Nun Sakinah, si vient : ي ن م و, on fusionne avec ghunna 2 temps.', 'couleur': 0xFF8B4513},
-      {'titre': '3. Iqlab', 'ex': 'مِنْ بَعْدِ - سَمِيعٌ بَصِيرٌ', 'desc': 'Si après Nun Sakinah vient ب, on transforme Nun en Mim avec ghunna.', 'couleur': 0xFF1A5276},
-      {'titre': '4. Ikhfa', 'titre2': '', 'ex': 'مِنْ شَرِّ - كُنْتُمْ', 'desc': 'Pour les 15 autres lettres, on cache le Nun avec ghunna, entre Idhar et Idgham.', 'couleur': 0xFF6C3483},
-      {'titre': '5. Mim Sakinah - Ikhfa Shafawi', 'ex': 'هُمْ بِهِ - لَهُمْ بِهَا', 'desc': 'Si après Mim Sakinah vient ب, on cache avec ghunna.', 'couleur': 0xFFB9770E},
-      {'titre': '6. Qalqalah', 'ex': 'قُطْبُ جَدٍ - ق ط ب ج د', 'desc': 'Lettres : ق ط ب ج د. Quand elles ont soukoun, elles rebondissent : Aq, At, Ab, Aj, Ad.', 'couleur': 0xFF922B21},
-      {'titre': '7. Madd - Prolongation', 'ex': 'قَالَ - يَقُولُ - قِيلَ', 'desc': 'Alif, Waw, Ya après fatha, damma, kasra : on prolonge 2 temps minimum.', 'couleur': 0xFF0B4D3A},
-      {'titre': '8. Ghunna - Mim & Nun Mushaddad', 'ex': 'إِنَّ - ثُمَّ - مُحَمَّدٌ', 'desc': 'Nun ou Mim avec shadda : ghunna 2 temps, obligatoire.', 'couleur': 0xFF1A5276},
-    ];
     return Scaffold(
       appBar: AppBar(title: const Text('Tajwid - Règles'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
-      body: ListView.builder(padding: const EdgeInsets.all(16), itemCount: regles.length, itemBuilder: (context, i) { final r = regles[i]; return Container(margin: const EdgeInsets.only(bottom: 16), padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(r['titre'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF0B4D3A))), const SizedBox(height: 8), Text(r['ex'] as String, textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)), const SizedBox(height: 8), Text(r['desc'] as String, style: const TextStyle(fontSize: 14, height: 1.5))])); }),
+      body: Column(children: [
+        Container(padding: const EdgeInsets.all(12), color: const Color(0xFFE6F2ED), child: Column(children: [
+          Row(children: [const Text('Taille arabe : ', style: TextStyle(fontWeight: FontWeight.bold)), Expanded(child: Slider(value: taille, min: 18, max: 34, divisions: 8, onChanged: (v) => setState(() => taille = v)))]),
+          SwitchListTile(title: const Text('Afficher la traduction'), value: afficherTraduction, onChanged: (v) => setState(() => afficherTraduction = v)),
+        ])),
+        Expanded(child: ListView(padding: const EdgeInsets.all(16), children: [
+          ...regles.map((r) => Container(margin: const EdgeInsets.only(bottom: 16), padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(r['titre']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF0B4D3A))), const SizedBox(height: 8), Text(r['ex']!, textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: TextStyle(fontSize: taille, fontWeight: FontWeight.bold)), if (afficherTraduction) ...[const SizedBox(height: 8), Text(r['desc']!, style: const TextStyle(fontSize: 14, height: 1.5))]]))),
+          const SizedBox(height: 10),
+          const Text('📖 Les 28 Lettres Arabes - Alphabet', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF0B4D3A))),
+          const SizedBox(height: 4),
+          const Text('Apprends chaque lettre, son nom, son son et d\'où elle sort (Makhraj).', style: TextStyle(color: Colors.grey, fontSize: 13)),
+          const SizedBox(height: 12),
+          ...lettres.map((e) => Container(margin: const EdgeInsets.only(bottom: 10), padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)), child: Row(children: [Container(width: 56, height: 56, decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(28)), child: Center(child: Text(e['l']!, style: TextStyle(fontSize: taille, fontWeight: FontWeight.bold, color: const Color(0xFF0B4D3A))))), const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(e['nom']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)), Text('Son : ${e['son']!}', style: const TextStyle(fontSize: 13)), Text('Sortie : ${e['sortie']!}', style: const TextStyle(fontSize: 12, color: Colors.grey))]))]))),
+        ])),
+      ]),
     );
   }
 }
