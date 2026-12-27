@@ -735,3 +735,95 @@ class ProfilePage extends StatelessWidget {
     return Scaffold(appBar: AppBar(title: const Text('Profil'), backgroundColor: AppTheme.green, foregroundColor: Colors.white), body: Padding(padding: const EdgeInsets.all(20), child: Column(children: [const CircleAvatar(radius: 50, backgroundColor: Color(0xFF0B4D3A), child: Icon(Icons.person, size: 60, color: Colors.white)), const SizedBox(height: 16), const Text('Utilisateur', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)), const Text('Ayorou, Niger', style: TextStyle(color: Colors.grey)), const SizedBox(height: 20), ListTile(leading: const Icon(Icons.location_on), title: const Text('Ville'), subtitle: const Text('Ayorou')), ListTile(leading: const Icon(Icons.language), title: const Text('Langue'), subtitle: const Text('Français'))])));
   }
 }
+
+
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({super.key});
+  @override State<SettingsPage> createState() => _SettingsPageState();
+}
+class _SettingsPageState extends State<SettingsPage> {
+  String pays = 'Niger';
+  String ville = 'Niamey';
+  String methode = 'Muslim World League';
+  bool azanFajr = true, azanDhuhr = true, azanAsr = true, azanMaghrib = true, azanIsha = true;
+  bool notifHadith = true;
+  final Map<String, List<String>> villes = {
+    'Niger': ['Niamey', 'Ayorou', 'Tillabéri', 'Dosso', 'Maradi', 'Zinder', 'Tahoua', 'Agadez'],
+    'Mali': ['Bamako', 'Kayes', 'Ségou', 'Mopti'],
+    'Burkina Faso': ['Ouagadougou', 'Bobo-Dioulasso'],
+    'Nigeria': ['Kano', 'Abuja', 'Lagos', 'Sokoto'],
+    'France': ['Paris', 'Lyon', 'Marseille'],
+  };
+  @override void initState() { super.initState(); _charger(); }
+  Future<void> _charger() async {
+    final p = await SharedPreferences.getInstance();
+    setState(() {
+      pays = p.getString('pays') ?? 'Niger';
+      ville = p.getString('ville') ?? 'Niamey';
+      methode = p.getString('methode') ?? 'Muslim World League';
+      azanFajr = p.getBool('azanFajr') ?? true;
+      azanDhuhr = p.getBool('azanDhuhr') ?? true;
+      azanAsr = p.getBool('azanAsr') ?? true;
+      azanMaghrib = p.getBool('azanMaghrib') ?? true;
+      azanIsha = p.getBool('azanIsha') ?? true;
+      notifHadith = p.getBool('notifHadith') ?? true;
+    });
+  }
+  Future<void> _sauver() async {
+    final p = await SharedPreferences.getInstance();
+    await p.setString('pays', pays);
+    await p.setString('ville', ville);
+    await p.setString('methode', methode);
+    await p.setBool('azanFajr', azanFajr);
+    await p.setBool('azanDhuhr', azanDhuhr);
+    await p.setBool('azanAsr', azanAsr);
+    await p.setBool('azanMaghrib', azanMaghrib);
+    await p.setBool('azanIsha', azanIsha);
+    await p.setBool('notifHadith', notifHadith);
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Paramètres enregistrés ✅')));
+  }
+  @override Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Paramètres'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: ListView(padding: const EdgeInsets.all(16), children: [
+        const Text('📍 Localisation', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<String>(value: pays, decoration: const InputDecoration(labelText: 'Pays', border: OutlineInputBorder()), items: villes.keys.map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(), onChanged: (v) => setState(() { pays = v!; ville = villes[v]!.first; })),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(value: ville, decoration: const InputDecoration(labelText: 'Ville', border: OutlineInputBorder()), items: villes[pays]!.map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(), onChanged: (v) => setState(() => ville = v!)),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(value: methode, decoration: const InputDecoration(labelText: 'Méthode de calcul', border: OutlineInputBorder()), items: const [DropdownMenuItem(value: 'Muslim World League', child: Text('Muslim World League')), DropdownMenuItem(value: 'Egyptian', child: Text('Egyptian - Égypte')), DropdownMenuItem(value: 'Diyanet', child: Text('Diyanet - Turquie'))], onChanged: (v) => setState(() => methode = v!)),
+        const SizedBox(height: 20),
+        const Text('🔔 Azan à l\'heure de prière', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        SwitchListTile(title: const Text('Azan Fajr'), value: azanFajr, onChanged: (v) => setState(() => azanFajr = v)),
+        SwitchListTile(title: const Text('Azan Dhuhr'), value: azanDhuhr, onChanged: (v) => setState(() => azanDhuhr = v)),
+        SwitchListTile(title: const Text('Azan Asr'), value: azanAsr, onChanged: (v) => setState(() => azanAsr = v)),
+        SwitchListTile(title: const Text('Azan Maghrib'), value: azanMaghrib, onChanged: (v) => setState(() => azanMaghrib = v)),
+        SwitchListTile(title: const Text('Azan Isha'), value: azanIsha, onChanged: (v) => setState(() => azanIsha = v)),
+        SwitchListTile(title: const Text('Rappel Hadith avant chaque prière'), value: notifHadith, onChanged: (v) => setState(() => notifHadith = v)),
+        const SizedBox(height: 20),
+        ElevatedButton(onPressed: _sauver, style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 14)), child: const Text('Enregistrer')),
+      ]),
+    );
+  }
+}
+
+class TajwidPage extends StatelessWidget {
+  const TajwidPage({super.key});
+  @override Widget build(BuildContext context) {
+    final regles = [
+      {'titre': '1. Nun Sakinah & Tanwin - Idhar', 'ex': 'مِنْ خَيْرٍ - مِنْهُمْ', 'desc': 'Quand après Nun Sakinah vient : ء ه ع ح غ خ, on prononce clairement, sans ghunna.', 'couleur': 0xFF0B4D3A},
+      {'titre': '2. Idgham avec Ghunna', 'ex': 'مَنْ يَعْمَلْ - مِنْ نُورٍ', 'desc': 'Après Nun Sakinah, si vient : ي ن م و, on fusionne avec ghunna 2 temps.', 'couleur': 0xFF8B4513},
+      {'titre': '3. Iqlab', 'ex': 'مِنْ بَعْدِ - سَمِيعٌ بَصِيرٌ', 'desc': 'Si après Nun Sakinah vient ب, on transforme Nun en Mim avec ghunna.', 'couleur': 0xFF1A5276},
+      {'titre': '4. Ikhfa', 'titre2': '', 'ex': 'مِنْ شَرِّ - كُنْتُمْ', 'desc': 'Pour les 15 autres lettres, on cache le Nun avec ghunna, entre Idhar et Idgham.', 'couleur': 0xFF6C3483},
+      {'titre': '5. Mim Sakinah - Ikhfa Shafawi', 'ex': 'هُمْ بِهِ - لَهُمْ بِهَا', 'desc': 'Si après Mim Sakinah vient ب, on cache avec ghunna.', 'couleur': 0xFFB9770E},
+      {'titre': '6. Qalqalah', 'ex': 'قُطْبُ جَدٍ - ق ط ب ج د', 'desc': 'Lettres : ق ط ب ج د. Quand elles ont soukoun, elles rebondissent : Aq, At, Ab, Aj, Ad.', 'couleur': 0xFF922B21},
+      {'titre': '7. Madd - Prolongation', 'ex': 'قَالَ - يَقُولُ - قِيلَ', 'desc': 'Alif, Waw, Ya après fatha, damma, kasra : on prolonge 2 temps minimum.', 'couleur': 0xFF0B4D3A},
+      {'titre': '8. Ghunna - Mim & Nun Mushaddad', 'ex': 'إِنَّ - ثُمَّ - مُحَمَّدٌ', 'desc': 'Nun ou Mim avec shadda : ghunna 2 temps, obligatoire.', 'couleur': 0xFF1A5276},
+    ];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Tajwid - Règles'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
+      body: ListView.builder(padding: const EdgeInsets.all(16), itemCount: regles.length, itemBuilder: (context, i) { final r = regles[i]; return Container(margin: const EdgeInsets.only(bottom: 16), padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(r['titre'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF0B4D3A))), const SizedBox(height: 8), Text(r['ex'] as String, textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)), const SizedBox(height: 8), Text(r['desc'] as String, style: const TextStyle(fontSize: 14, height: 1.5))])); }),
+    );
+  }
+}
