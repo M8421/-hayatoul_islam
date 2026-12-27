@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math' as Math;
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -508,7 +509,8 @@ class _HadithPageState extends State<HadithPage> {
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                                            Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(20)), child: Text(h['calife']!, style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold, fontSize: 12))),
+                                   children: [  
+                                         Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(20)), child: Text(h['calife']!, style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold, fontSize: 12))),
                       const SizedBox(height: 10),
                       Text(h['titre']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                       const SizedBox(height: 10),
