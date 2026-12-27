@@ -228,54 +228,56 @@ class HomePage extends StatelessWidget {
 }
 class QuranPage extends StatefulWidget {
   const QuranPage({super.key});
-  @override
-  State<QuranPage> createState() => _QuranPageState();
+  @override State<QuranPage> createState() => _QuranPageState();
+}
+class _QuranPageState extends State<QuranPage> {
+  String recherche = "";
+  @override Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Coran - Hors-ligne")),
+      body: Column(children: [
+        Padding(padding: const EdgeInsets.all(12), child: TextField(decoration: const InputDecoration(hintText: "Rechercher une sourate...", prefixIcon: Icon(Icons.search), border: OutlineInputBorder()), onChanged: (v) => setState(() => recherche = v.toLowerCase()))),
+        Expanded(child: ListView.builder(itemCount: 114, itemBuilder: (context, i) {
+          int n = i + 1;
+          String nomFr = quran.getSurahNameEnglish(n);
+          String nomAr = quran.getSurahName(n);
+          if (recherche.isNotEmpty && !nomFr.toLowerCase().contains(recherche)) return const SizedBox.shrink();
+          return Card(margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), child: ListTile(
+            leading: CircleAvatar(backgroundColor: const Color(0xFF0B4D3A), child: Text("$n", style: const TextStyle(color: Colors.white))),
+            title: Text("$n. $nomFr", style: const TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text("${quran.getVerseCount(n)} versets"),
+            trailing: Text(nomAr, style: const TextStyle(fontSize: 22)),
+            onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => SurahPage(num: n, name: nomFr))); },
+          ));
+        })),
+      ]),
+    );
+  }
 }
 
-class _QuranPageState extends State<QuranPage> {
-  final List<Map<String, dynamic>> sourates = [
-    {'n': 1, 'nom': 'Al-Fatiha', 'ar': 'الفاتحة', 'versets': 7, 'type': 'Mecquoise'},
-    {'n': 2, 'nom': 'Al-Baqara', 'ar': 'البقرة', 'versets': 286, 'type': 'Médinoise'},
-    {'n': 3, 'nom': 'Al-Imran', 'ar': 'آل عمران', 'versets': 200, 'type': 'Médinoise'},
-    {'n': 4, 'nom': 'An-Nisa', 'ar': 'النساء', 'versets': 176, 'type': 'Médinoise'},
-    {'n': 5, 'nom': 'Al-Maida', 'ar': 'المائدة', 'versets': 120, 'type': 'Médinoise'},
-    {'n': 6, 'nom': "Al-An'am", 'ar': 'الأنعام', 'versets': 165, 'type': 'Mecquoise'},
-    {'n': 7, 'nom': "Al-A'raf", 'ar': 'الأعراف', 'versets': 206, 'type': 'Mecquoise'},
-    {'n': 8, 'nom': "Al-Anfal", 'ar': 'الأنفال', 'versets': 75, 'type': 'Médinoise'},
-    {'n': 9, 'nom': 'At-Tawba', 'ar': 'التوبة', 'versets': 129, 'type': 'Médinoise'},
-    {'n': 10, 'nom': 'Yunus', 'ar': 'يونس', 'versets': 109, 'type': 'Mecquoise'},
-  ];
-
-  @override
-  Widget build(BuildContext context) {
+class SurahPage extends StatelessWidget {
+  final int num; final String name;
+  const SurahPage({super.key, required this.num, required this.name});
+  @override Widget build(BuildContext context) {
+    int count = quran.getVerseCount(num);
     return Scaffold(
-      appBar: AppBar(title: const Text('Coran - Hafs'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
-      body: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            margin: const EdgeInsets.all(16),
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(16)),
-            child: const Column(
-              children: [
-                Icon(Icons.wifi_off, color: Color(0xFF0B4D3A)),
-                SizedBox(height: 8),
-                Text('Lecture hors-ligne', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                Text('Ouvre une sourate 1 fois avec internet, elle reste enregistrée après.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Colors.grey)),
-              ],
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: 114,
-              itemBuilder: (context, index) {
-                int num = index + 1;
-                String nom = num <= sourates.length ? sourates[index]['nom'] : 'Sourate $num';
-                String ar = num <= sourates.length ? sourates[index]['ar'] : 'سورة';
-                int v = num <= sourates.length ? sourates[index]['versets'] : 0;
-                return ListTile(
-                  leading: CircleAvatar(backgroundColor: const Color(0xFFE6F2ED), child: Text('$num', style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold))),
+      appBar: AppBar(title: Text("$num. $name")),
+      body: ListView.builder(padding: const EdgeInsets.all(16), itemCount: count + 1, itemBuilder: (c, i) {
+        if (i == 0) {
+          return Padding(padding: const EdgeInsets.only(bottom: 20), child: Column(children: [
+            Text(quran.getSurahName(num), textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            if (num != 1 && num != 9) Text(quran.getBasmala(), textAlign: TextAlign.center, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 24)),
+            const Divider(),
+          ]));
+        }
+        int v = i;
+        return Padding(padding: const EdgeInsets.only(bottom: 16), child: Text("${quran.getVerse(num, v)}  [$v]", textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 24, height: 1.9)));
+      }),
+    );
+  }
+}
+(backgroundColor: const Color(0xFFE6F2ED), child: Text('$num', style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold))),
                   title: Text('$nom', style: const TextStyle(fontWeight: FontWeight.bold)),
                   subtitle: Text(v == 0 ? 'Ouvrir pour voir le texte complet' : '$v versets - Ouvrir pour voir le texte complet'),
                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [Text(ar, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))), const SizedBox(width: 8), const Icon(Icons.arrow_forward_ios, size: 14)]),
@@ -321,55 +323,6 @@ class _QuranDetailPageState extends State<QuranDetailPage> {
       String data = await _get('https://api.alquran.cloud/v1/surah/${widget.num}/quran-uthmani');
       String dataFr = await _get('https://api.alquran.cloud/v1/surah/${widget.num}/fr.hamidullah');
       await prefs.setString(key, data);
-      await prefs.setString(keyFr, dataFr);
-      final j = jsonDecode(data)['data']['ayahs'] as List;
-      final jFr = jsonDecode(dataFr)['data']['ayahs'] as List;
-      setState(() { ayahs = j; ayahsFr = jFr; loading = false; offline = false; message = 'Enregistré pour hors-ligne ✅'; });
-    } catch (e) {
-      final cache = prefs.getString(key);
-      final cacheFr = prefs.getString(keyFr);
-      if (cache != null && cacheFr != null) {
-        final j = jsonDecode(cache)['data']['ayahs'] as List;
-        final jFr = jsonDecode(cacheFr)['data']['ayahs'] as List;
-        setState(() { ayahs = j; ayahsFr = jFr; loading = false; offline = true; message = 'Lecture hors-ligne - sans internet'; });
-      } else {
-        setState(() { loading = false; message = 'Pas de connexion. Ouvre cette sourate 1 fois avec internet pour la sauvegarder.'; });
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('${widget.num}. ${widget.nom}'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
-      body: loading ? const Center(child: CircularProgressIndicator(color: Color(0xFF0B4D3A)))
-        : ayahs.isEmpty ? Center(child: Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [const Icon(Icons.wifi_off, size: 48, color: Colors.grey), const SizedBox(height: 12), Text(message, textAlign: TextAlign.center), const SizedBox(height: 16), ElevatedButton(onPressed: () { setState(() { loading = true; }); _charger(); }, child: const Text('Réessayer'))])) )
-        : ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: ayahs.length + 1,
-            itemBuilder: (context, i) {
-              if (i == 0) {
-                return Container(margin: const EdgeInsets.only(bottom: 16), padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: offline ? Colors.orange.shade50 : const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(12)), child: Text(message, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)));
-              }
-              final a = ayahs[i - 1];
-              final f = ayahsFr.length >= i ? ayahsFr[i - 1] : {'text': ''};
-              return Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Row(children: [CircleAvatar(radius: 14, backgroundColor: const Color(0xFFE6F2ED), child: Text('${a['numberInSurah']}', style: const TextStyle(fontSize: 12, color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold)))]),
-                  const SizedBox(height: 8),
-                  Text(a['text'] ?? '', textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 24, height: 1.8, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 8),
-                  Text(f['text'] ?? '', style: const TextStyle(fontSize: 14, color: Colors.black87)),
-                ]),
-              );
-            },
-          ),
-    );
-  }
-}
 
 class FiqhPage extends StatelessWidget {
   const FiqhPage({super.key});
