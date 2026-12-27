@@ -8,6 +8,7 @@ import 'dart:math' as Math;
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
+import 'package:quran/quran.dart' as quran;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -277,53 +278,6 @@ class SurahPage extends StatelessWidget {
     );
   }
 }
-(backgroundColor: const Color(0xFFE6F2ED), child: Text('$num', style: const TextStyle(color: Color(0xFF0B4D3A), fontWeight: FontWeight.bold))),
-                  title: Text('$nom', style: const TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: Text(v == 0 ? 'Ouvrir pour voir le texte complet' : '$v versets - Ouvrir pour voir le texte complet'),
-                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [Text(ar, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))), const SizedBox(width: 8), const Icon(Icons.arrow_forward_ios, size: 14)]),
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => QuranDetailPage(num: num, nom: nom))),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-class QuranDetailPage extends StatefulWidget {
-  final int num; final String nom;
-  const QuranDetailPage({super.key, required this.num, required this.nom});
-  @override
-  State<QuranDetailPage> createState() => _QuranDetailPageState();
-}
-
-class _QuranDetailPageState extends State<QuranDetailPage> {
-  List<dynamic> ayahs = [];
-  List<dynamic> ayahsFr = [];
-  bool loading = true;
-  bool offline = false;
-  String message = '';
-
-  @override
-  void initState() { super.initState(); _charger(); }
-
-  Future<String> _get(String url) async {
-    final client = HttpClient();
-    final req = await client.getUrl(Uri.parse(url));
-    final res = await req.close();
-    return await res.transform(utf8.decoder).join();
-  }
-
-  Future<void> _charger() async {
-    final prefs = await SharedPreferences.getInstance();
-    final key = 'quran_surah_${widget.num}';
-    final keyFr = 'quran_surah_${widget.num}_fr';
-    try {
-      String data = await _get('https://api.alquran.cloud/v1/surah/${widget.num}/quran-uthmani');
-      String dataFr = await _get('https://api.alquran.cloud/v1/surah/${widget.num}/fr.hamidullah');
-      await prefs.setString(key, data);
-
 class FiqhPage extends StatelessWidget {
   const FiqhPage({super.key});
   Future<void> _ouvrirLivre(String url) async {
