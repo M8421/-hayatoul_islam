@@ -478,6 +478,22 @@ class _CalendarPageState extends State<CalendarPage> {
     '2026-6-26':'Achoura',
     '2026-8-26':'Mawlid',
     '2027-2-6':'Ramadan',
+    '2028-1-28':'Début Ramadan',
+'2028-2-26':'Aid Fitr',
+'2028-5-5':'Aid Adha',
+'2028-5-25':'Nouvel An Hijri',
+'2028-8-3':'Mawlid',
+'2029-1-16':'Début Ramadan',
+'2029-2-14':'Aid Fitr',
+'2029-4-24':'Aid Adha',
+'2029-5-14':'Nouvel An Hijri',
+'2029-7-24':'Mawlid',
+'2030-1-5':'Début Ramadan',
+'2030-2-4':'Aid Fitr',
+'2030-4-13':'Aid Adha',
+'2030-5-3':'Nouvel An Hijri',
+'2030-7-13':'Mawlid',
+'2030-12-26':'Début Ramadan',
   };
   @override
   void initState() { super.initState(); _loadHijri(); }
