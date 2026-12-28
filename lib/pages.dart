@@ -237,22 +237,27 @@ class QuranPage extends StatefulWidget {
 }
 class _QuranPageState extends State<QuranPage> {
   String recherche = "";
+  final List<Map<String,String>> sourates = [
+    {'fr':'Al-Fatiha','ar':'الفاتحة','versets':'7'},
+    {'fr':'Al-Baqara','ar':'البقرة','versets':'286'},
+    {'fr':'Al-Imran','ar':'آل عمران','versets':'200'},
+    {'fr':'An-Nisa','ar':'النساء','versets':'176'},
+    {'fr':'Al-Maida','ar':'المائدة','versets':'120'},
+  ];
   @override Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Coran - Hors-ligne")),
+      appBar: AppBar(title: const Text("Coran")),
       body: Column(children: [
         Padding(padding: const EdgeInsets.all(12), child: TextField(decoration: const InputDecoration(hintText: "Rechercher une sourate...", prefixIcon: Icon(Icons.search), border: OutlineInputBorder()), onChanged: (v) => setState(() => recherche = v.toLowerCase()))),
-        Expanded(child: ListView.builder(itemCount: 114, itemBuilder: (context, i) {
-          int n = i + 1;
-          String nomFr = quran.getSurahNameEnglish(n);
-          String nomAr = quran.getSurahName(n);
-          if (recherche.isNotEmpty && !nomFr.toLowerCase().contains(recherche)) return const SizedBox.shrink();
+        Expanded(child: ListView.builder(itemCount: sourates.length, itemBuilder: (context, i) {
+          final s = sourates[i];
+          if (recherche.isNotEmpty && !s['fr']!.toLowerCase().contains(recherche)) return const SizedBox.shrink();
           return Card(margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), child: ListTile(
-            leading: CircleAvatar(backgroundColor: const Color(0xFF0B4D3A), child: Text("$n", style: const TextStyle(color: Colors.white))),
-            title: Text("$n. $nomFr", style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text("${quran.getVerseCount(n)} versets"),
-            trailing: Text(nomAr, style: const TextStyle(fontSize: 22)),
-            onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => SurahPage(num: n, name: nomFr))); },
+            leading: CircleAvatar(backgroundColor: const Color(0xFF0B4D3A), child: Text("${i+1}", style: const TextStyle(color: Colors.white))),
+            title: Text("${i+1}. ${s['fr']}", style: const TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text("${s['versets']} versets"),
+            trailing: Text(s['ar']!, style: const TextStyle(fontSize: 22)),
+            onTap: () { Navigator.push(context, MaterialPageRoute(builder: (_) => SurahPage(num: i+1, name: s['fr']!))); },
           ));
         })),
       ]),
@@ -260,24 +265,45 @@ class _QuranPageState extends State<QuranPage> {
   }
 }
 
-class SurahPage extends StatelessWidget {
+class SurahPage extends StatefulWidget {
   final int num; final String name;
   const SurahPage({super.key, required this.num, required this.name});
+  @override State<SurahPage> createState() => _SurahPageState();
+}
+class _SurahPageState extends State<SurahPage> {
+  List<String> versets = [];
+  bool chargement = true;
+  @override void initState() { super.initState(); _charger(); }
+  Future<void> _charger() async {
+    final prefs = await SharedPreferences.getInstance();
+    final cle = 'sourate_${widget.num}';
+    final deja = prefs.getStringList(cle);
+    if (deja != null) { versets = deja; setState(() => chargement = false); return; }
+    if (widget.num == 1) {
+      versets = ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','الرَّحْمَٰنِ الرَّحِيمِ','مَالِكِ يَوْمِ الدِّينِ','إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ','صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'];
+    } else {
+      try {
+        final res = await http.get(Uri.parse('https://api.alquran.cloud/v1/surah/${widget.num}'));
+        final data = jsonDecode(res.body)['data']['ayahs'] as List;
+        versets = data.map((e) => e['text'].toString()).toList();
+      } catch (e) { versets = ['Connecte-toi une 1ère fois à internet pour télécharger cette sourate.']; }
+    }
+    await prefs.setStringList(cle, versets);
+    setState(() => chargement = false);
+  }
   @override Widget build(BuildContext context) {
-    int count = quran.getVerseCount(num);
     return Scaffold(
-      appBar: AppBar(title: Text("$num. $name")),
-      body: ListView.builder(padding: const EdgeInsets.all(16), itemCount: count + 1, itemBuilder: (c, i) {
+      appBar: AppBar(title: Text("${widget.num}. ${widget.name}")),
+      body: chargement ? const Center(child: CircularProgressIndicator()) : ListView.builder(padding: const EdgeInsets.all(16), itemCount: versets.length + 1, itemBuilder: (c, i) {
         if (i == 0) {
           return Padding(padding: const EdgeInsets.only(bottom: 20), child: Column(children: [
-            Text(quran.getSurahName(num), textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+            Text(widget.name, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            if (num != 1 && num != 9) Text('بسم الله الرحمن الرحيم', textAlign: TextAlign.center, textDirection: ui.TextDirection.rtl, style: const TextStyle(fontSize: 24)),
+            if (widget.num != 1 && widget.num != 9) const Text('بسم الله الرحمن الرحيم', textAlign: TextAlign.center, textDirection: ui.TextDirection.rtl, style: TextStyle(fontSize: 24)),
             const Divider(),
           ]));
         }
-        int v = i;
-        return Padding(padding: const EdgeInsets.only(bottom: 16), child: Text("${quran.getVerse(num, v)}  [$v]", textAlign: TextAlign.right, textDirection: ui.TextDirection.rtl, style: const TextStyle(fontSize: 24, height: 1.9)));
+        return Padding(padding: const EdgeInsets.only(bottom: 16), child: Text("${versets[i-1]}  [${i}]", textAlign: TextAlign.right, textDirection: ui.TextDirection.rtl, style: const TextStyle(fontSize: 24, height: 1.9)));
       }),
     );
   }
