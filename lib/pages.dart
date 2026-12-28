@@ -641,7 +641,7 @@ class _CounterPageState extends State<CounterPage> {
           return Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text(k), selected: actif, selectedColor: const Color(0xFF0B4D3A), labelStyle: TextStyle(color: actif ? Colors.white : Colors.black), onSelected: (_) => setState(() { dhikr = k; count = 0; })));
         }).toList())),
         Expanded(child: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text(dhikrs[dhikr]!, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))),
+          Text(dhikrs[dhikr]!, textDirection: ui.TextDirection.rtl, style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A))),
           const SizedBox(height: 8),
           Text(dhikr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 30),
