@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'theme.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -8,7 +9,7 @@ import 'dart:math' as Math;
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
-import 'package:quran_data_kit/quran_data_kit.dart' as quran hide TextDirection;
+import 'package:quran/quran.dart' as quran;
 import 'package:adhan/adhan.dart' as adhan;
 import 'package:intl/intl.dart';
 import 'package:hijri/hijri_calendar.dart';
@@ -272,7 +273,7 @@ class SurahPage extends StatelessWidget {
           return Padding(padding: const EdgeInsets.only(bottom: 20), child: Column(children: [
             Text(quran.getSurahName(num), textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            if (num != 1 && num != 9) Text(quran.getBasmala(), textAlign: TextAlign.center, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 24)),
+            if (num != 1 && num != 9) Text('بسم الله الرحمن الرحيم', textAlign: TextAlign.center, textDirection: ui.TextDirection.rtl, style: const TextStyle(fontSize: 24)),
             const Divider(),
           ]));
         }
