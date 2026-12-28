@@ -466,7 +466,12 @@ class _InvocationsPageState extends State<InvocationsPage> {
     );
   }
 }
-    
+class CalendarPage extends StatefulWidget {
+  const CalendarPage({super.key});
+  @override
+  State<CalendarPage> createState() => _CalendarPageState();
+}
+
 class _CalendarPageState extends State<CalendarPage> {
   DateTime mois = DateTime(DateTime.now().year, DateTime.now().month, 1);
   String hijri = 'Chargement...';
