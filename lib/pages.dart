@@ -516,50 +516,7 @@ class _CalendarPageState extends State<CalendarPage> {
     );
   }
 }                                  
-  
-  class TajwidPage extends StatefulWidget {
-  const TajwidPage({super.key});
-  @override
-  State<TajwidPage> createState() => _TajwidPageState();
-}
-class _TajwidPageState extends State<TajwidPage> {
-  int index = 0;
-  final List<Map<String,String>> regles = [
-    {'titre':'1. Al-Izhar - La clarté','ar':'إِظْهَار','fr':'Quand après le Noon Sakinah ou Tanwin vient une lettre de la gorge (ء ه ع ح غ خ), on prononce le Noon clairement, sans ghunna.\n\nExemple : مِنْ خَيْرٍ','ex':'مِنْ خَيْرٍ'},
-    {'titre':'2. Al-Idgham - La fusion','ar':'إِدْغَام','fr':'Quand après le Noon vient ي ر م ل و ن, on fusionne les deux lettres. Avec ghunna pour ي ن م و, sans ghunna pour ل ر.\n\nExemple : مَنْ يَعْمَلْ','ex':'مَنْ يَعْمَلْ'},
-    {'titre':'3. Al-Iqlab - La conversion','ar':'إِقْلَاب','fr':'Quand après le Noon vient la lettre ب, on transforme le Noon en Mim avec ghunna.\n\nExemple : مِنْ بَعْدِ','ex':'مِنْ بَعْدِ'},
-    {'titre':'4. Al-Ikhfa - Le camouflage','ar':'إِخْفَاء','fr':'Pour les 15 autres lettres, on cache le Noon, entre Izhar et Idgham, avec ghunna de 2 temps.\n\nExemple : مِنْ شَرِّ','ex':'مِنْ شَرِّ'},
-    {'titre':'5. Al-Madd - L\'allongement','ar':'مَدّ','fr':'Madd Tabii : 2 temps. Madd Muttasil / Munfasil : 4 à 5 temps. Madd Lazim : 6 temps.\n\nExemple : قَالَ - جَاءَ','ex':'قَالَ - جَاءَ'},
-    {'titre':'6. Al-Qalqalah - La résonance','ar':'قَلْقَلَة','fr':'Les lettres ق ط ب ج د, quand elles sont sakinah, on les fait rebondir.\n\nExemple : قُلْ - أَحَدٌ','ex':'قُلْ - أَحَدٌ'},
-    {'titre':'7. Ghunna - Le nasillement','ar':'غُنَّة','fr':'Le son qui sort du nez, 2 temps, pour le Noon et Mim avec Shadda.\n\nExemple : إِنَّ - ثُمَّ','ex':'إِنَّ - ثُمَّ'},
-    {'titre':'8. Tafkhim & Tarqiq','ar':'تَفْخِيم','fr':'Lettres lourdes : خ ص ض غ ط ق ظ - on remplit la bouche. Les autres sont légères.\n\nExemple : خَالِدِينَ','ex':'خَالِدِينَ'},
-  ];
-  @override
-  Widget build(BuildContext context) {
-    final r = regles[index];
-    return Scaffold(
-      appBar: AppBar(title: const Text('Tajwid'), backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white),
-      body: Column(children: [
-        SizedBox(height: 56, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.all(8), children: List.generate(regles.length, (i) => Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text('${i+1}'), selected: i == index, selectedColor: const Color(0xFF0B4D3A), labelStyle: TextStyle(color: i == index ? Colors.white : Colors.black), onSelected: (_) => setState(() => index = i)))))),
-        Expanded(child: SingleChildScrollView(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Text(r['ar']!, style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A)))),
-          const SizedBox(height: 16),
-          Text(r['titre']!, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 12),
-          Text(r['fr']!, style: const TextStyle(fontSize: 16, height: 1.6)),
-          const SizedBox(height: 20),
-          Container(width: double.infinity, padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: const Color(0xFFE6F2ED), borderRadius: BorderRadius.circular(16)), child: Text(r['ex']!, textAlign: TextAlign.center, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xFF0B4D3A)))),
-          const SizedBox(height: 20),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            if (index > 0) ElevatedButton(onPressed: () => setState(() => index--), child: const Text('Précédent')),
-            if (index < regles.length - 1) ElevatedButton(onPressed: () => setState(() => index++), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0B4D3A), foregroundColor: Colors.white), child: const Text('Suivant')),
-          ]),
-        ]))),
-      ]),
-    );
-  }
-}                                       
-class MosquePage extends StatefulWidget {
+  class MosquePage extends StatefulWidget {
   const MosquePage({super.key});
   @override
   State<MosquePage> createState() => _MosquePageState();
