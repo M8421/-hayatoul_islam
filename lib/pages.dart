@@ -8,7 +8,7 @@ import 'dart:math' as Math;
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
-import 'package:quran/quran.dart' as quran;
+import 'package:quran_data_kit/quran_data_kit.dart' as quran;
 import 'package:adhan/adhan.dart' as adhan;
 import 'package:intl/intl.dart';
 import 'package:hijri/hijri_calendar.dart';
